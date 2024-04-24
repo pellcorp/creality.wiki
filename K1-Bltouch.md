@@ -196,6 +196,9 @@ You need to do z offset, use the Calibrate Probe tool from Fluidd or Mainsail fo
 
 - https://www.youtube.com/watch?v=x8IswCfezDc
 
+- https://github.com/pellcorp/printers/tree/master/k1
+
 # Special Thanks
 
 Special thanks to everyone in the mod discord, but special thanks to Mr.Ferro, Fernando, StarCom, Dramler and ZeyHex for their investigation of pins and recommended config.
+
