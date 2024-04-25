@@ -1,5 +1,3 @@
-# Bqui Microprobe V2
-
 [https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3](https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3)
 
 Brackets, firmware, manual:
