@@ -18,6 +18,11 @@ Much of the prtouch code in the creality klipper fork is not open source so we c
 
 I printed the model in ABS, according to the instructions on the printables page without supports.   I do not know if ABS is required, but I have a printer setup for abs so it was easy to do.
 
+## Alternative Mounting Adaptor
+
+I have not tried this one as yet:
+https://makerworld.com/en/models/403351
+
 ## Do I need to root my k1?
 
 Rooting your K1 is a prerequisite:
