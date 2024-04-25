@@ -10,7 +10,7 @@ The process to achieve this requires the following:
 - install fluid
 - install guppyscreen
 - remove creality print web service and configure fluidd on the default port
-- disable a bunch of services including the master-server which can kill your printer within 10k hours due to excessive writes to the flash storage (this was not the reason I did the change, but a recent post to reddit highlights the master-server hammering flash storage with thousands of log messages per hour)
+- disable a bunch of creality services to give the anemic main board a bit of breathing room
 
 I do this all via my installation script: https://github.com/pellcorp/printers/blob/master/k1/install.sh
 
@@ -30,4 +30,5 @@ TODO - lots of steps to document!
 
 # References
 
-- https://www.reddit.com/r/crealityk1/comments/1c9nqem/massive_amount_of_writes_to_the_internal_emmc/
+A recent post to reddit highlights the master-server hammering flash storage with thousands of log messages per hour:
+https://www.reddit.com/r/crealityk1/comments/1c9nqem/massive_amount_of_writes_to_the_internal_emmc/
