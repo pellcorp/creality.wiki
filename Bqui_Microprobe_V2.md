@@ -1,0 +1,328 @@
+# Bqui Microprobe V2
+
+[https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3](https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3)
+
+Brackets, firmware, manual:
+
+[https://github.com/bigtreetech/MicroProbe/tree/master](https://github.com/bigtreetech/MicroProbe/tree/master)
+
+[https://www.youtube.com/watch?v=UZB3LEJat6k](https://www.youtube.com/watch?v=UZB3LEJat6k)
+
+[https://www.youtube.com/watch?v=q6ffmH99hRA](https://www.youtube.com/watch?v=q6ffmH99hRA)
+![image-1.png](image/image-1.png)
+
+![image.png](image/image.png)
+
+Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LIDAR) side of the printhead and only the external cover of the printhead has to be removed.
+![image-2.png](image/image-2.png)
+
+Cable / connectors
+
+Connector: Molex Picoblade
+
+Designation "Micro JST SH 1.25" is [incorrect](https://www.reddit.com/r/AskElectronics/comments/m6mibq/comment/gr6w1m0).
+
+[https://www.bastelgarage.ch/0-1m-creality-cr-touch-bl-touch-adapterkabel-sprite-extruder](https://www.bastelgarage.ch/0-1m-creality-cr-touch-bl-touch-adapterkabel-sprite-extruder)
+
+[https://www.amazon.de/-/en/Crimped-Compatible-PicoBlade-Pixhawk-Silicone/dp/B08RMQP6YP](https://www.amazon.de/-/en/Crimped-Compatible-PicoBlade-Pixhawk-Silicone/dp/B08RMQP6YP)
+
+Installation:
+
+- Make sure the build plate is at a low position, to allow a safe probe trigger test.
+- Add Klippy modules (may not be needed for microprobe)
+
+```
+cd /usr/share/klipper/klippy/extras/
+mv probe.py probe.py.orig
+wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/probe.py
+wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/bltouch.py
+mv screws_tilt_adjust.py screws_tilt_adjust.py.orig
+wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/screws_tilt_adjust.py
+wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/safe_z_home.py
+```
+
+- Remove/comment out [prtouch_v2] and [bed_mesh] config sections in printer.cfg
+- Source: Discord, Projects||Mods > Connecting BLTouch ... @loche37
+    Add config sections to printer.cfg
+
+```
+[gcode_macro PROBE_DOWN]
+gcode:
+  SET_PIN PIN=probe_enable VALUE=1
+
+[gcode_macro PROBE_UP]
+gcode:
+  SET_PIN PIN=probe_enable VALUE=0
+
+[output_pin probe_enable]
+pin: nozzle_mcu: PA8  # Set to the control pin on your board
+value: 0
+
+[probe]
+pin: ^!nozzle_mcu: PA9  # NOTE FOR V2 users: Set this to ^!PC14 to set the low level trigger 
+deactivate_on_each_sample: False
+x_offset: -36.0
+y_offset: 0
+z_offset: 0
+samples: 3
+samples_tolerance: 0.05
+samples_tolerance_retries: 3
+activate_gcode:
+  PROBE_DOWN
+  G4 P500
+deactivate_gcode:
+  PROBE_UP
+
+[bed_mesh]
+speed: 150
+mesh_min: 5,5
+mesh_max: 215,215
+#probe_count:5,5
+probe_count: 10,10
+#fade_start: 5.0
+fade_start: 3.0
+#fade_end: 50.0
+fade_end: 10.0
+horizontal_move_z: 8
+algorithm: bicubic
+bicubic_tension: 0.1
+```
+
+Note: Personal config
+
+```
+[probe]
+pin: ^!nozzle_mcu: PA9  # V2 users: Set this to ^!PIN_NAME to trigger on low
+deactivate_on_each_sample: False
+x_offset: -33.0   # microprobe is 36mm to the left from the nozzle in the original bracket design
+y_offset: 0.0
+#z_offset: 0.650  #initial value from PROBE_CALIBRATE
+#z_offset: 4
+#z_offset: 8
+#z_offset: 0.49  # Tested to have the best flow at the default flow setting for Hyper PLA
+speed: 1        # Speed (in mm/s) of the Z axis when probing. The default is 5mm/s.
+lift_speed: 20  # Speed (in mm/s) of the Z axis when lifting the probe between samples. The default is to use the same value as the 'speed' parameter.
+#sample_retract_dist: 2.0   # Not defined by default. The distance (in mm) to lift the toolhead between each sample (if sampling more than once). The default is 2mm.
+samples: 3
+samples_tolerance: 0.05
+samples_tolerance_retries: 3
+activate_gcode:
+  PROBE_DOWN
+  G4 P500
+deactivate_gcode:
+  PROBE_UP
+
+[bed_mesh]
+#speed: 150
+speed: 20
+mesh_min: 5,5
+mesh_max: 262,295
+#probe_count: 5,5
+probe_count: 15,15
+#fade_start: 5.0
+#fade_end: 50.0
+fade_start: 1.0
+fade_end: 10.0
+horizontal_move_z: 5   # how high will the head rise between probing points
+algorithm: bicubic
+bicubic_tension: 0.5
+```
+
+Note: Original reference Biqu config from the manual for a SKR 3 mainboard based printer:
+
+```
+[output_pin probe_enable]
+pin: PE5 # The control IO on the SKR 3 is PE5
+value: 0 # Probe default retracted
+
+# Probe deploy command
+[gcode_macro Probe_Deploy]
+gcode:
+  SET_PIN PIN=probe_enable VALUE=1 
+
+# Probe stow command
+[gcode_macro Probe_Stow]
+gcode:
+  SET_PIN PIN=probe_enable VALUE=0 
+
+[probe]
+pin: ^PC13 # The detection IO on the SKR 3 is PC13, V1 should be ^PC13 means high-level triggered, V2 should be ^!PC13 means low -level triggered. 
+deactivate_on_each_sample: False
+x_offset: 0.0 # Actual installed offset of MicroProbe
+y_offset: 0.0 # Actual installed offset of MicroProbe
+z_offset: 0.0 # Actual installed offset of MicroProbe
+speed: 5.0
+activate_gcode:
+  Probe_Deploy 
+  G4 P500 # Allow 500 milliseconds for the probe to deploy 
+deactivate_gcode:
+  Probe_Stow
+
+[bed_mesh]
+speed: 50
+horizontal_move_z: 5
+mesh_min: 10, 10
+mesh_max: 220, 220
+probe_count: 5, 5
+```
+
+- Modify [stepper_z] config section
+
+```
+[stepper_z]
+#position_endstop: 0
+endstop_pin: probe:z_virtual_endstop
+```
+
+- Comment out the nozzle-cleaning-fan-control.cfg include
+
+```
+#[include Helper-Script/nozzle-cleaning-fan-control.cfg]
+```
+
+- Modify gcode_macro.cfg
+
+```
+[gcode_macro PRINTER_PARAM]
+variable_z_safe_g28: 10.0   # original value: 3.0
+
+[gcode_macro START_PRINT]
+#CX_NOZZLE_CLEAR
+```
+
+- nozzle-cleaning-fan-control.cfg -> /usr/data/helper-script/files/nozzle-cleaning-fan-control/nozzle-cleaning-fan-control.cfg
+    Modify /usr/data/printer_data/config/Helper-Script/nozzle-cleaning-fan-control.cfg. It may be necessary to use vi and edit the file directly on the system. Mainsail showed the file as readonly and it is a symbolic link:
+
+```
+#[prtouch_v2_fan]
+#max_speed: 0.5
+```
+
+- To prevent the error "Communication timeout during homing z" edit /usr/share/klipper/klippy/[mcu.py](http://mcu.py) and change the value of TRSYNC_TIMEOUT form 0.025 to 0.05 or 0.075
+
+```
+TRSYNC_TIMEOUT = 0.075
+TRSYNC_SINGLE_MCU_TIMEOUT = 0.750
+```
+
+- Reboot printer (turn it off and on - klipper restart is not enough)
+- Issue G28 command to home Z-axis and when the build plate starts moving, trigger the probe with a finger. **If the build plate doesn't stop moving turn off power**!
+- Calibrate Z-offset:
+    - Issue G28 command and make sure the plate stops at the probe. **Be ready to cut power in case it doesn't.**
+    - Lower the build plate by a few cm, and issue the PROBE_CALIBRATE command. The probe will deploy, do a few sample detects and then retract the probe tip and raise the nozzle a bit.
+    - Place an A4 sheet or a PostIt under the nozzle
+    - Use Mainsail UI (on your phone/tablet for convenience) to control the nozzle height using negative values to lower the nozzle or positive values to rise it. 
+    - Move the nozzle down until it just presses against the paper with some friction but does not damage the paper.
+    - Click ACCEPT then issue the command SAVE_CONFIG.
+- Calibrate (measure) the X and Y offset using a PostIt (its glue strip helps prevent it from moving around the plate) and update x_offset and y_offset values
+- Correct START_PRINT and END_PRINT macros in gcode_macro.cfg **(to be reviewed!)** :
+
+```
+[gcode_macro START_PRINT]
+variable_prepare: 0
+gcode:
+  WAIT_TEMP_END
+  CLEAR_PAUSE
+  {% set g28_extruder_temp = printer.custom_macro.g28_ext_temp %}
+  {% set bed_temp = printer.custom_macro.default_bed_temp %}
+  {% set extruder_temp = printer.custom_macro.default_extruder_temp %}
+
+  {% if 'BED_TEMP' in params|upper and (params.BED_TEMP|float) %}
+    {% set bed_temp = params.BED_TEMP %}
+  {% endif %}
+
+  {% if 'EXTRUDER_TEMP' in params|upper and (params.EXTRUDER_TEMP|float) %}
+    {% set extruder_temp = params.EXTRUDER_TEMP %}
+    {% set g28_extruder_temp = extruder_temp|float * 0.7 %}
+  {% endif %}
+
+  {% if printer['gcode_macro START_PRINT'].prepare|int == 0 %}
+    {action_respond_info("print not prepared\n")}
+    PRINT_PREPARE_CLEAR
+    SAVE_GCODE_STATE NAME=myMoveState
+
+    M190 S{bed_temp}
+    M109 S{g28_extruder_temp}
+    G28                  # Home all axis
+    BED_MESH_CALIBRATE   # Measure bed mesh
+    G90                  # use absolute coordinates
+    M82                  # absolute extrusion mode
+    G0 X12 Y12 Z40 F9000 # homing position
+    M109 S{extruder_temp}  # full extruder temp
+    G92 E0                 # Reset Extruder
+
+    PRINT_DRAW_ONE_LINE
+
+    RESTORE_GCODE_STATE NAME=myMoveState
+  {% else %}
+    PRINT_PREPARE_CLEAR
+  {% endif %}
+
+[gcode_macro END_PRINT]
+gcode:
+  Qmode_exit             # Exit quiet mode if it was enabled
+  EXCLUDE_OBJECT_RESET  
+  {% set act_z = printer.toolhead.position.z|float %}
+  {% set max_z = printer["gcode_macro PRINTER_PARAM"].max_z_position|float %}
+  PRINT_PREPARE_CLEAR
+  M220 S100
+  M204 S500
+  TURN_OFF_HEATERS
+  M107 P1
+  M107 P2
+  G91               # relative positioning
+  G1 E-1.0 F180     # short retract at 1mm/s
+  G1 E-4.0 F4000    # fast retract at 2mm/s
+  G1 F360 Z+2       # short and fast move up
+  G90               # absolute positioning
+  {% set y_park = printer.toolhead.axis_maximum.y/2 %}
+  {% set x_park = printer.toolhead.axis_maximum.x|float - 10.0 %}
+  {action_respond_info("y_park = %s \n" % (y_park))}
+  {action_respond_info("x_park = %s \n" % (x_park ))}
+  G1 X{x_park} Y{y_park} F500                         # moving towards the side blower fan and smoothly approach it :)
+  
+  {% if act_z < (max_z / 2) %}
+    G91             # relative positioning
+    {action_respond_info("act_z = %s \n" % (act_z))}
+    {action_respond_info("max_z = %s \n" % (max_z / 2))}
+    G1 Z{max_z / 2}
+    G90             # absolute positioning
+  {% endif %}
+
+  SET_VELOCITY_LIMIT ACCEL=5000 ACCEL_TO_DECEL=2500
+  ; BEEP
+  END_PRINT_POINT
+  WAIT_TEMP_START
+  M84               # disable motors
+```
+
+Tuning
+
+- Probing speed
+
+On a K1/Max a faster lift_speed may counter the backlash on the Z-axis belts. Going too fast is likely making the bed bounce back in the opposite direction. Find the best speeds for probing by varying the probe_speed and lift_speed parameters. BIQU Microprobe is an optical probe and as a rule slow probe_speed will give better results. Start with probe_speed=1 and vary the lift_speed values to find the optimal lift_speed first.
+
+```
+PROBE_ACCURACY probe_speed=1 lift_speed=15
+```
+
+In this case lift_speed of 15mm/s seems optimal.
+![WhatsApp_Image_2024-04-04_at_22-21-48_3611af7a.jpg](image/WhatsApp_Image_2024-04-04_at_22-21-48_3611af7a.jpg)
+
+After determining the optimal lift_speed, different probe_speed values can be tested until the sweet spot is found. Here 1.0mm/s works most reliably, however the slow speed will make the meshing process take longer.
+![WhatsApp_Image_2024-04-04_at_22-21-33_41db855b.jpg](image/WhatsApp_Image_2024-04-04_at_22-21-33_41db855b.jpg)
+
+- Probing and heat saturation
+
+The standard K1/Max bed is made of relatively thin aluminium and may have internal stress from the manufacturing process. This means that during heating the bed will change shape as the material adjusts to the new temperature. The K1 Max bed has been shown to take about 10 minutes to settle after it has reached the print temperature. After 8 minutes the centre of the bed can still fluctuate by as much as 0.5mm. Probing a bed that has not settled will yield a poor bed mesh that does not reflect the actual state of the bed during printing. This will cause the first layer to not have a well controlled flow and will yield unstable first layer results. It is recommended to let the bed settle for about 15 minutes.
+
+Trobleshooting
+
+- lower the bed by 1mm before probing. Note: probably can be fixed by configuring safe_homing or some other probe parameter - not sure which one.
+    msg: "Probe triggered prior to movement"
+- Increase the timeout in /usr/share/klipper/klippy/[mcu.py](http://mcu.py) as per installation instructions and restart the printer (not just klippy).
+    msg: "Communication timeout during homing z"
+- Comment out the nozzle-cleaning-fan-control.cfg include from printer.cfg as per installation instructions.
+    msg:"Internal error during ready callback: 'ProbeEndstopWrapper' object has no attribute 'set_fan_speed"
+- Make sure the bed_mesh is configured to use the bicubic algorithm and try increasing the bicubic_tension up to 0.5. Higher values will make the mesh more flat, lower values will better follow a very irregular (not flat) print surface.
+    Large prints that include the edge of the bed have holes / waves in the first layer
