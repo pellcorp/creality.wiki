@@ -1,3 +1,5 @@
+This guide was provided by Ales Omahen (@Havoc on discord)
+
 [https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3](https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3)
 
 Brackets, firmware, manual:
