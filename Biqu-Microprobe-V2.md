@@ -1,32 +1,34 @@
 This guide was provided by Ales Omahen (@Havoc on discord)
 
-[https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3](https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3)
+https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3
 
-Brackets, firmware, manual:
+## Brackets, firmware, manual
 
-[https://github.com/bigtreetech/MicroProbe/tree/master](https://github.com/bigtreetech/MicroProbe/tree/master)
+- https://github.com/bigtreetech/MicroProbe/tree/master
 
-[https://www.youtube.com/watch?v=UZB3LEJat6k](https://www.youtube.com/watch?v=UZB3LEJat6k)
+- https://www.youtube.com/watch?v=UZB3LEJat6k
 
-[https://www.youtube.com/watch?v=q6ffmH99hRA](https://www.youtube.com/watch?v=q6ffmH99hRA)
+- https://www.youtube.com/watch?v=q6ffmH99hRA
+
 ![image-1.png](image/image-1.png)
 
 ![image.png](image/image.png)
 
 Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LIDAR) side of the printhead and only the external cover of the printhead has to be removed.
+
 ![image-2.png](image/image-2.png)
 
-Cable / connectors
+## Cable / connectors
 
 Connector: Molex Picoblade
 
 Designation "Micro JST SH 1.25" is [incorrect](https://www.reddit.com/r/AskElectronics/comments/m6mibq/comment/gr6w1m0).
 
-[https://www.bastelgarage.ch/0-1m-creality-cr-touch-bl-touch-adapterkabel-sprite-extruder](https://www.bastelgarage.ch/0-1m-creality-cr-touch-bl-touch-adapterkabel-sprite-extruder)
+- https://www.bastelgarage.ch/0-1m-creality-cr-touch-bl-touch-adapterkabel-sprite-extruder
 
-[https://www.amazon.de/-/en/Crimped-Compatible-PicoBlade-Pixhawk-Silicone/dp/B08RMQP6YP](https://www.amazon.de/-/en/Crimped-Compatible-PicoBlade-Pixhawk-Silicone/dp/B08RMQP6YP)
+- https://www.amazon.de/-/en/Crimped-Compatible-PicoBlade-Pixhawk-Silicone/dp/B08RMQP6YP
 
-Installation:
+## Installation
 
 - Make sure the build plate is at a low position, to allow a safe probe trigger test.
 - Add Klippy modules (may not be needed for microprobe)
@@ -296,7 +298,7 @@ gcode:
   M84               # disable motors
 ```
 
-Tuning
+## Tuning
 
 - Probing speed
 
@@ -316,7 +318,7 @@ After determining the optimal lift_speed, different probe_speed values can be te
 
 The standard K1/Max bed is made of relatively thin aluminium and may have internal stress from the manufacturing process. This means that during heating the bed will change shape as the material adjusts to the new temperature. The K1 Max bed has been shown to take about 10 minutes to settle after it has reached the print temperature. After 8 minutes the centre of the bed can still fluctuate by as much as 0.5mm. Probing a bed that has not settled will yield a poor bed mesh that does not reflect the actual state of the bed during printing. This will cause the first layer to not have a well controlled flow and will yield unstable first layer results. It is recommended to let the bed settle for about 15 minutes.
 
-Trobleshooting
+## Troubleshooting
 
 - lower the bed by 1mm before probing. Note: probably can be fixed by configuring safe_homing or some other probe parameter - not sure which one.
     msg: "Probe triggered prior to movement"
