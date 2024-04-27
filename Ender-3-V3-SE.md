@@ -3,7 +3,7 @@ https://schnoog.eu/hobbies/3dprinting/ender-3-v3-se-klippered
 
 ## Vanilla Klipper
 
-I decided as I the auto offset needed manual tweaking anyway, I wanted to go manual klipper, so that is what I am running now.
+I decided as the auto offset needed manual tweaking anyway, I wanted to go vanilla klipper, so that is what I am running now.
 
 ## Configuration
 
