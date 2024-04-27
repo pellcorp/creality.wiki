@@ -58,4 +58,6 @@ https://www.printables.com/model/694446-ender-3-v3-se-ke-d3d-y-rails
 Alternative part for rear rail mount:
 https://www.printables.com/model/721192
 
+More details and bill of materials:
+https://github.com/DerrickDarrell/Creality-Ender-3-V3-SE-KE/tree/main/SE%2BKE%20Y%20Rails%20Conversion
 
