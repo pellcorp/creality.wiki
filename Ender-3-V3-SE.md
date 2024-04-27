@@ -1,12 +1,18 @@
 ## Klipper
 
-I don't mind manually doing z-offset, so I actually use vanilla klipper now
 
 ## References
 
 I originally used this guide to get my Ender 3 V3 SE klippered with a rpi 3+ I have.
-
 https://schnoog.eu/hobbies/3dprinting/ender-3-v3-se-klippered
+
+However, I decided as I the auto offset needed manual tweaking anyway, I wanted to go
+manual klipper, so that is what I am running now.
+
+## Configuration
+
+All the config files are located here:
+https://github.com/pellcorp/printers/tree/master/ender3v3se
 
 ## Fan Shroud
 
@@ -14,7 +20,36 @@ I like a simplistic fan shroud, so I used this one:
 
 https://www.printables.com/model/637754-ender-3-v3-se-lightweight-fan-shroud/comments
 
-## Configuration
+## RPI Mount
 
-All the config files are located here:
-https://github.com/pellcorp/printers/tree/master/ender3v3se
+I created a mount for my favourite rpi case
+
+https://www.printables.com/model/807446-ender-3-v3-se-mount-for-malolos-raspberry-pi-3-cas
+
+## ADXL Mount
+
+I use a kusba on my Ender 3 V1, so I created a mount for that for my V3 SE as well
+
+https://www.printables.com/model/799562-ender-3-v3-se-kusba-accelerometer-mount
+
+## CYD Klipper 3.5" Touch Screen
+
+I also created a mount for a CYD Klipper touch screen
+
+https://www.printables.com/model/799326-ender-3-v3-se-cyd-35-inch-case
+
+## CYD Klipper 2.8" Screen
+
+I originally was using a 2.8" screen with a stylus and have a case for that too
+
+https://www.printables.com/model/795427-ender-3-v3-se-cyd-case
+
+## Buck Converter to power the Rpi and Screen from the printer
+
+I installed a buck converter and connected it to 24v output on the power supply, and power both the rpi and CYD Klipper screen, I have mounted the buck in a plastic case inside the base of the printer and routed the cables out either side of the printer.
+
+## CYD-Klipper Access Point
+
+To make it possible to use the printer and CYD-Klipper in my workshop and the house via ethernet, I added a hostapd based wifi access point for the CYD-Klipper screen to use, this means I don't have to worry about switching wifi networks if I move the printer.
+
+https://github.com/pellcorp/printers/tree/master/ender3v3se/klipper/wifiap
