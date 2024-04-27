@@ -49,7 +49,7 @@ To make it possible to use the printer and CYD-Klipper in my workshop and the ho
 
 https://github.com/pellcorp/printers/tree/master/ender3v3se/klipper/wifiap
 
-## Future Mods
+## Y Axis Linear Rails
 
 I have the hardware and printed parts for the linear rails on y mod, just have been side tracked by K1 things for the moment, hope to get back to it soon.
 
