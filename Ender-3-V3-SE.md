@@ -67,6 +67,12 @@ To make it possible to use the printer and CYD-Klipper in my workshop and the ho
 
 https://github.com/pellcorp/printers/tree/master/ender3v3se/klipper/wifiap
 
+## Y Rods fix
+
+I did the Creality Ender 3 V3 KE: Intro and Lightning-Fast Y Rods Fix! as found here, will become obselete when I do the Y Axis rails conversion.
+
+https://www.youtube.com/watch?v=XPIOSdJCF5U
+
 ## Y Axis Linear Rails
 
 I have the hardware and printed parts for the linear rails on y mod, just have been side tracked by K1 things for the moment, hope to get back to it soon.
