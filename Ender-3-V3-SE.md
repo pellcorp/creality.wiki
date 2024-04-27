@@ -1,8 +1,3 @@
-## Klipper
-
-
-## References
-
 I originally used this guide to get my Ender 3 V3 SE klippered with a rpi 3+ I have.
 https://schnoog.eu/hobbies/3dprinting/ender-3-v3-se-klippered
 
@@ -12,7 +7,7 @@ manual klipper, so that is what I am running now.
 ## Configuration
 
 All the config files are located here:
-https://github.com/pellcorp/printers/tree/master/ender3v3se
+https://github.com/pellcorp/printers/tree/master/ender3v3se/klipper
 
 ## Fan Shroud
 
@@ -53,3 +48,14 @@ I installed a buck converter and connected it to 24v output on the power supply,
 To make it possible to use the printer and CYD-Klipper in my workshop and the house via ethernet, I added a hostapd based wifi access point for the CYD-Klipper screen to use, this means I don't have to worry about switching wifi networks if I move the printer.
 
 https://github.com/pellcorp/printers/tree/master/ender3v3se/klipper/wifiap
+
+## Future Mods
+
+I have the hardware and printed parts for the linear rails on y mod, just have been side tracked by K1 things for the moment, hope to get back to it soon.
+
+https://www.printables.com/model/694446-ender-3-v3-se-ke-d3d-y-rails
+
+Alternative part for rear rail mount:
+https://www.printables.com/model/721192
+
+
