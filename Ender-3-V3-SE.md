@@ -1,13 +1,31 @@
 I originally used this guide to get my Ender 3 V3 SE klippered with a rpi 3+ I have.
 https://schnoog.eu/hobbies/3dprinting/ender-3-v3-se-klippered
 
-However, I decided as I the auto offset needed manual tweaking anyway, I wanted to go
-manual klipper, so that is what I am running now.
+## Vanilla Klipper
+
+I decided as I the auto offset needed manual tweaking anyway, I wanted to go manual klipper, so that is what I am running now.
 
 ## Configuration
 
 All the config files are located here:
 https://github.com/pellcorp/printers/tree/master/ender3v3se/klipper
+
+## Filament Runout Sensor
+
+I purchased the official kit from creality, and started off following this guide:
+https://www.youtube.com/watch?v=0ZpSC0e8nKw&t=435s
+
+However this youtube video does not correctly route the cable in the guide underneath the top bar, so I did that myself and followed the youtube guide for routing it into the electronics bay.
+
+I had to add the following config to printer.cfg after setting this up:
+
+```
+[filament_switch_sensor FilamentSensor]
+switch_pin: !PC15
+pause_on_runout: True
+pause_delay: 3.0
+runout_gcode: PAUSE
+```
 
 ## Fan Shroud
 
