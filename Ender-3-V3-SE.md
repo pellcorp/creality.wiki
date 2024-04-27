@@ -75,8 +75,6 @@ https://www.youtube.com/watch?v=XPIOSdJCF5U
 
 ## Y Axis Linear Rails
 
-I have the hardware and printed parts for the linear rails on y mod, just have been side tracked by K1 things for the moment, hope to get back to it soon.
-
 https://www.printables.com/model/694446-ender-3-v3-se-ke-d3d-y-rails
 
 Alternative part for rear rail mount:
@@ -85,3 +83,9 @@ https://www.printables.com/model/721192
 More details and bill of materials:
 https://github.com/DerrickDarrell/Creality-Ender-3-V3-SE-KE/tree/main/SE%2BKE%20Y%20Rails%20Conversion
 
+### Changes to BOM
+
+I did not have the right bolts in a couple of cases, but I think my replacements will be fine
+
+- Swapped M3x8mm SHCS bolts for M3x10mm BHCS + 2mm nut
+- Swapped M3x14mm bolts for M3x16mm with some washers
