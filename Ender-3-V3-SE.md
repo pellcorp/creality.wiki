@@ -69,7 +69,7 @@ https://github.com/pellcorp/printers/tree/master/ender3v3se/klipper/wifiap
 
 ## Y Rods fix
 
-I did the Creality Ender 3 V3 KE: Intro and Lightning-Fast Y Rods Fix! as found here, will become obselete when I do the Y Axis rails conversion.
+I did the Creality Ender 3 V3 KE: Intro and Lightning-Fast Y Rods Fix! as found here, is obselete by the Y Axis rails conversion.
 
 https://www.youtube.com/watch?v=XPIOSdJCF5U
 
