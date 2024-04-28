@@ -2,12 +2,6 @@ This page will describe the steps I applied in order to remove as much of the cr
 
 **WARNING:** This page is not a step by step guide, its more of a document to share what I did, and perhaps you might find inspiration for your own journey, certainly it is not a good idea to run this script blind, as there is the possibility of bricking your printer by failing to setup the ssh service to restart, and if you also screw up starting guppyscreen or moonraker, you can't even recover from the lack of ssh by using the command line gcode plugin.
 
-The process to achieve this requires the following:
-
-- install guppyscreen
-- remove creality print web service and configure fluidd on the default port
-- disable a bunch of creality services to give the anemic main board a bit of breathing room
-
 I do this all via my installation script: https://github.com/pellcorp/printers/blob/master/k1/install.sh
 
 # Root the printer
@@ -16,9 +10,13 @@ Rooting the printer is not optional
 
 https://guilouz.github.io/Creality-K1-Series/firmwares/install-and-update-rooted-firmware/#enable-root-access
 
-# Install moonraker, nginx and fluidd
+# Install moonraker and nginx and fluidd
 
-I have customised stuff from Guilouz to fit my needs, refer to `install_moonraker` and `install_fluid` functions in my install.sh script.
+Refer to `install_moonraker` function in my install.sh script.
+
+# Install fluid and make it listen on port 80
+
+Refer to `install_fluid` functions in my install.sh script.
 
 # Install K1 Klipper
 
