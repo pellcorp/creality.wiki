@@ -20,8 +20,6 @@ I originally had an 8 bit board, with custom marlin 1 (after installing a boot l
 
 I purchased the dual z kit at the same time as buying the original creality direct drive kit
 
-
-
 # Y axis linear rails
 
 As an OG ender 3 the y axis was a bit wobbly and I wanted to improve that, so I ended up purchasing this kit from aliexpress:
@@ -30,12 +28,24 @@ https://www.aliexpress.com/item/1005004862196921.html
 
 I actually had to enlarge the holes on the ender 3 bed plate to prevent binding, but after that its been nothing but awesome
 
+## Alignment blocks
+
+I tweaked some alignment blocks to make it easier to install the rails
+
+https://www.printables.com/model/725297-mgn12-alignment-block-for-2040
+
 # X axis linear rail
 
 I don't really think this was worth the upgrade, certainly not as much as the y axis, which was substantial benefit, but I ended up installing it anyway, it actually created a lot of problems for me, especially when I had to try and make it work with the Sprite Extruder SE as well, I ended up having to design a few things.
 
 So I used this kit:
 https://www.amazon.com.au/gp/product/B0C7P3QHBY
+
+## Alignment blocks
+
+I tweaked some alignment blocks to make it easier to install the rails
+
+https://www.printables.com/model/735881-mgn12-alignment-block-for-2020
 
 ## Sprite Extruder SE mount for X Axis
 
