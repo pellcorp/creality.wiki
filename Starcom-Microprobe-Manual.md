@@ -4,9 +4,13 @@ Mr.Ferro (aka Starcom) has started a discord channel for the bltouch / btt micro
 
 [FAQ_v1.1_-_Use_microprobe_for_K1_EN-1.pdf](downloads/FAQ_v1.1_-_Use_microprobe_for_K1_EN-1.pdf)
 
-## Step File
+## Model File
 
 The manual has a russian telegram link for this STL / Step which is not easily accessible, 
 
 Mr.Ferro (aka Starcom) recently released the model to printables:
 https://www.printables.com/model/860045-microprobe-v2-adapter-for-k1-series
+
+### Print orientation
+
+![](image/biqu-side-probe-orientation.png)
