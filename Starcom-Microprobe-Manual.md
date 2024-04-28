@@ -13,4 +13,6 @@ https://www.printables.com/model/860045-microprobe-v2-adapter-for-k1-series
 
 ### Print orientation
 
+According to Mr.Ferro, should be printed in this orientation:
+
 ![](image/biqu-side-probe-orientation.png)
