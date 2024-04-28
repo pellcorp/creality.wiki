@@ -6,6 +6,7 @@ Mr.Ferro (aka Starcom) has started a discord channel for the bltouch / btt micro
 
 ## Step File
 
-The manual has a russian telegram link for this STL / Step which is not easily accessible, so I dug out the step from the discord channel so I could post it here, I did not author the step, I merely added it to this repo to make it easier to find.
+The manual has a russian telegram link for this STL / Step which is not easily accessible, 
 
-[CR_K1_C_MAX_BIQU_MicroProbe_v2_Adapter_v5_by_StarCom_Lab.step](downloads/CR_K1_C_MAX_BIQU_MicroProbe_v2_Adapter_v5_by_StarCom_Lab.step)
+Mr.Ferro (aka Starcom) recently released the model to printables:
+https://www.printables.com/model/860045-microprobe-v2-adapter-for-k1-series
