@@ -2,7 +2,6 @@
 
 The K1 has a cr touch mount point and a port on the nozzle pcb for a touch probe.   With a 3d print, a bltouch also works.
 
-
 # Why would you do this?
 
 By default on a k1, the nozzle and strain guages are used for leveling.  In order to do accurate leveling, you need to heat the nozzle up, wipe the nozzle, cool the nozzle down so it does not ooze and then do the leveling.    This process takes a long time, and I suspect the cooler nozzle might actually lead to some discrepancies in the levelling data too.   
@@ -120,7 +119,7 @@ probe_count: 12,12
 algorithm: bicubic
 bicubic_tension: 0.1
 ```
-**Note:** These are the defaults as taken from the discord, but if you need to do a large print probing the bad, even with adaptive bed mesh is going to take longer than the old prtouch code, so you should experiment with **probe_count**, **speed**, **lift_speed** and **samples**.  There is a trade off between speed and accuracy, I actually have changed the speed and lift_speed to 10, samples to 2, and probe count to 6,6, but you need to experiment to find the optimal combination for your use case.
+**Note:** These are the defaults as taken from the discord, but if you need to do a large print probing the bed, even with adaptive bed mesh is going to take longer than the old prtouch code, so you should experiment with **probe_count**, **speed**, **lift_speed** and **samples**.  There is a trade off between speed and accuracy, I actually have changed the speed and lift_speed to 10, samples to 2, and probe count to 6,6, but you need to experiment to find the optimal combination for your use case.
 
 
 #### Screw Tilt Adjust Configuration
@@ -146,7 +145,7 @@ screw_thread: CW-M4
 
 #### Z Axis configuration
 
-In the **[stepper_z]**, you need to replace the **endstop_pin: tmc2209_stepper_z:virtual_endstop** with **endstop_pin: probe:z_virtual_endstop** and disable the **position_endstop**, so it should look like this:
+In the **[stepper_z]**, you need to replace the `endstop_pin: tmc2209_stepper_z:virtual_endstop` with `endstop_pin: probe:z_virtual_endstop` and disable the `position_endstop:`, so it should look like this:
 
 ```
 [stepper_z]
