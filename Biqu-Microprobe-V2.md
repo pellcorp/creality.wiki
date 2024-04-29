@@ -1,4 +1,4 @@
-This guide was provided by Ales Omahen (@Havoc on discord)
+This guide was provided by Ales Omahen (@Havoc on discord). With many thanks to the guys Dramler, Mr.Ferro (aka StarCom) and ZeyHex as pioneers of this topic! This guide and media are based on the original instructions provided by Mr.Ferro.
 
 https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3
 
