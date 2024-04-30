@@ -5,7 +5,7 @@ Manufacturer's product listing:
 
 https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3
 
-It is not important which package you purchase. The provided mounting kits cannot be used on the K1 series of printers. In my experience, the package usually does not include the 150mm cable listed as part of the delivery, with the correct connectors needed for the K1 installation.
+It is not important which package you purchase. The provided mounting kits cannot be used on the K1 series of printers. Please note that the package usually does not include the 150mm cable listed as part of the delivery, with the correct connectors needed for the K1 installation.
 
 ## Brackets, firmware, manual
 
