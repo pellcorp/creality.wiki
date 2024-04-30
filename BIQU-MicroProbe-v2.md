@@ -66,53 +66,7 @@ wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/
 ```
 
 - Remove/comment out [prtouch_v2] and [bed_mesh] config sections in printer.cfg
-- Source: Discord, Projects||Mods > Connecting BLTouch ... @loche37
-    Add config sections to printer.cfg
-
-```
-[gcode_macro PROBE_DOWN]
-gcode:
-  SET_PIN PIN=probe_enable VALUE=1
-
-[gcode_macro PROBE_UP]
-gcode:
-  SET_PIN PIN=probe_enable VALUE=0
-
-[output_pin probe_enable]
-pin: nozzle_mcu: PA8  # Set to the control pin on your board
-value: 0
-
-[probe]
-pin: ^!nozzle_mcu: PA9  # NOTE FOR V2 users: Set this to ^!PC14 to set the low level trigger 
-deactivate_on_each_sample: False
-x_offset: -36.0
-y_offset: 0
-z_offset: 0
-samples: 3
-samples_tolerance: 0.05
-samples_tolerance_retries: 3
-activate_gcode:
-  PROBE_DOWN
-  G4 P500
-deactivate_gcode:
-  PROBE_UP
-
-[bed_mesh]
-speed: 150
-mesh_min: 5,5
-mesh_max: 215,215
-#probe_count:5,5
-probe_count: 10,10
-#fade_start: 5.0
-fade_start: 3.0
-#fade_end: 50.0
-fade_end: 10.0
-horizontal_move_z: 8
-algorithm: bicubic
-bicubic_tension: 0.1
-```
-
-Note: Personal config
+- Add config sections to printer.cfg
 
 ```
 [probe]
@@ -120,10 +74,7 @@ pin: ^!nozzle_mcu: PA9  # V2 users: Set this to ^!PIN_NAME to trigger on low
 deactivate_on_each_sample: False
 x_offset: -33.0   # microprobe is 36mm to the left from the nozzle in the original bracket design
 y_offset: 0.0
-#z_offset: 0.650  #initial value from PROBE_CALIBRATE
-#z_offset: 4
-#z_offset: 8
-#z_offset: 0.49  # Tested to have the best flow at the default flow setting for Hyper PLA
+z_offset: 0.0
 speed: 1        # Speed (in mm/s) of the Z axis when probing. The default is 5mm/s.
 lift_speed: 20  # Speed (in mm/s) of the Z axis when lifting the probe between samples. The default is to use the same value as the 'speed' parameter.
 #sample_retract_dist: 2.0   # Not defined by default. The distance (in mm) to lift the toolhead between each sample (if sampling more than once). The default is 2mm.
@@ -141,54 +92,14 @@ deactivate_gcode:
 speed: 20
 mesh_min: 5,5
 mesh_max: 262,295
-#probe_count: 5,5
 probe_count: 15,15
-#fade_start: 5.0
-#fade_end: 50.0
 fade_start: 1.0
 fade_end: 10.0
 horizontal_move_z: 5   # how high will the head rise between probing points
 algorithm: bicubic
 bicubic_tension: 0.5
 ```
-
-Note: Original reference Biqu config from the manual for a SKR 3 mainboard based printer:
-
-```
-[output_pin probe_enable]
-pin: PE5 # The control IO on the SKR 3 is PE5
-value: 0 # Probe default retracted
-
-# Probe deploy command
-[gcode_macro Probe_Deploy]
-gcode:
-  SET_PIN PIN=probe_enable VALUE=1 
-
-# Probe stow command
-[gcode_macro Probe_Stow]
-gcode:
-  SET_PIN PIN=probe_enable VALUE=0 
-
-[probe]
-pin: ^PC13 # The detection IO on the SKR 3 is PC13, V1 should be ^PC13 means high-level triggered, V2 should be ^!PC13 means low -level triggered. 
-deactivate_on_each_sample: False
-x_offset: 0.0 # Actual installed offset of MicroProbe
-y_offset: 0.0 # Actual installed offset of MicroProbe
-z_offset: 0.0 # Actual installed offset of MicroProbe
-speed: 5.0
-activate_gcode:
-  Probe_Deploy 
-  G4 P500 # Allow 500 milliseconds for the probe to deploy 
-deactivate_gcode:
-  Probe_Stow
-
-[bed_mesh]
-speed: 50
-horizontal_move_z: 5
-mesh_min: 10, 10
-mesh_max: 220, 220
-probe_count: 5, 5
-```
+Other [reference configurations](#reference-probe-configurations).
 
 - Modify [stepper_z] config section
 
@@ -212,14 +123,6 @@ variable_z_safe_g28: 10.0   # original value: 3.0
 
 [gcode_macro START_PRINT]
 #CX_NOZZLE_CLEAR
-```
-
-- nozzle-cleaning-fan-control.cfg -> /usr/data/helper-script/files/nozzle-cleaning-fan-control/nozzle-cleaning-fan-control.cfg
-    Modify /usr/data/printer_data/config/Helper-Script/nozzle-cleaning-fan-control.cfg. It may be necessary to use vi and edit the file directly on the system. Mainsail showed the file as readonly and it is a symbolic link:
-
-```
-#[prtouch_v2_fan]
-#max_speed: 0.5
 ```
 
 - To prevent the error "Communication timeout during homing z" edit /usr/share/klipper/klippy/mcu.py and change the value of TRSYNC_TIMEOUT from 0.025 to 0.05 or even 0.075.
@@ -361,6 +264,91 @@ The standard K1/Max bed is made of relatively thin aluminium and may have intern
     msg:"Internal error during ready callback: 'ProbeEndstopWrapper' object has no attribute 'set_fan_speed"
 - Make sure the bed_mesh is configured to use the bicubic algorithm and try increasing the bicubic_tension up to 0.5. Higher values will make the mesh more flat, lower values will better follow a very irregular (not flat) print surface.
     Large prints that include the edge of the bed have holes / waves in the first layer
+
+## Reference probe configurations
+Source: [Discord](https://discord.com/channels/1154500511777693819/1181890048933773312) @loche37
+
+```
+[gcode_macro PROBE_DOWN]
+gcode:
+  SET_PIN PIN=probe_enable VALUE=1
+
+[gcode_macro PROBE_UP]
+gcode:
+  SET_PIN PIN=probe_enable VALUE=0
+
+[output_pin probe_enable]
+pin: nozzle_mcu: PA8  # Set to the control pin on your board
+value: 0
+
+[probe]
+pin: ^!nozzle_mcu: PA9  # NOTE FOR V2 users: Set this to ^!PC14 to set the low level trigger 
+deactivate_on_each_sample: False
+x_offset: -36.0
+y_offset: 0
+z_offset: 0
+samples: 3
+samples_tolerance: 0.05
+samples_tolerance_retries: 3
+activate_gcode:
+  PROBE_DOWN
+  G4 P500
+deactivate_gcode:
+  PROBE_UP
+
+[bed_mesh]
+speed: 150
+mesh_min: 5,5
+mesh_max: 215,215
+#probe_count:5,5
+probe_count: 10,10
+#fade_start: 5.0
+fade_start: 3.0
+#fade_end: 50.0
+fade_end: 10.0
+horizontal_move_z: 8
+algorithm: bicubic
+bicubic_tension: 0.1
+```
+
+
+Note: Original reference Biqu config from the manual for a SKR 3 mainboard based printer (DO NOT USE ON K1, unless you have installed a SKR3 mainboard):
+
+```
+[output_pin probe_enable]
+pin: PE5 # The control IO on the SKR 3 is PE5
+value: 0 # Probe default retracted
+
+# Probe deploy command
+[gcode_macro Probe_Deploy]
+gcode:
+  SET_PIN PIN=probe_enable VALUE=1 
+
+# Probe stow command
+[gcode_macro Probe_Stow]
+gcode:
+  SET_PIN PIN=probe_enable VALUE=0 
+
+[probe]
+pin: ^PC13 # The detection IO on the SKR 3 is PC13, V1 should be ^PC13 means high-level triggered, V2 should be ^!PC13 means low -level triggered. 
+deactivate_on_each_sample: False
+x_offset: 0.0 # Actual installed offset of MicroProbe
+y_offset: 0.0 # Actual installed offset of MicroProbe
+z_offset: 0.0 # Actual installed offset of MicroProbe
+speed: 5.0
+activate_gcode:
+  Probe_Deploy 
+  G4 P500 # Allow 500 milliseconds for the probe to deploy 
+deactivate_gcode:
+  Probe_Stow
+
+[bed_mesh]
+speed: 50
+horizontal_move_z: 5
+mesh_min: 10, 10
+mesh_max: 220, 220
+probe_count: 5, 5
+```
 
 ## Credits
 This guide was provided by Ales Omahen (@Havoc on discord). With many thanks to the guys Dramler, Mr.Ferro (aka StarCom) and ZeyHex as pioneers of this topic! This guide and media are based on the [original instructions](downloads/FAQ_v1.1_-_Use_microprobe_for_K1_EN-1.pdf) provided by Mr.Ferro.
