@@ -1,6 +1,12 @@
 This guide was provided by Ales Omahen (@Havoc on discord). With many thanks to the guys Dramler, Mr.Ferro (aka StarCom) and ZeyHex as pioneers of this topic! This guide and media are based on the [original instructions](downloads/FAQ_v1.1_-_Use_microprobe_for_K1_EN-1.pdf) provided by Mr.Ferro.
 
+## BIQU MicroProbe v2
+
+Manufacturer's product listing:
+
 https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3
+
+It is not important which package you purchase. The provided mounting kits cannot be used on the K1 series of printers. In my experience, the package usually does not include the 150mm cable listed as part of the delivery, with the correct connectors needed for the K1 installation.
 
 ## Brackets, firmware, manual
 
@@ -11,7 +17,7 @@ https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-end
 
 ## Cable / connectors
 
-The probe and the TOUCH port on the Nozzle MCU board both mate with a 5-pin Molex Picoblade connector. A 5 pin cable is needed to connect the probe to the TOUCH port.
+The probe and the TOUCH port on the Nozzle MCU board both mate with a 5-pin Molex Picoblade connector. A 5-pin cable is needed to connect the probe to the TOUCH port.
 
 Some sellers may call the connector "Micro JST SH 1.25" but that is [incorrect](https://www.reddit.com/r/AskElectronics/comments/m6mibq/comment/gr6w1m0). Several premade cables are compatible. Most notably the Creality cable for their CR Touch probe:
 - https://www.aliexpress.us/item/1005004960067376.html
@@ -313,6 +319,17 @@ gcode:
   END_PRINT_POINT
   WAIT_TEMP_START
   M84               # disable motors
+```
+
+## Adaptive meshing
+
+To make use of the adaptive meshing for all prints a parameter needs to be provided to the BED_MESH_CALIBRATE command. Look for the BED_MESH_CALIBRATE command in the START_PRINT g-code macro:
+```
+BED_MESH_CALIBRATE
+```
+and append the ADAPTIVE=1 parameter:
+```
+BED_MESH_CALIBRATE ADAPTIVE=1
 ```
 
 ## Tuning
