@@ -1,4 +1,5 @@
-This guide was provided by Ales Omahen (@Havoc on discord). With many thanks to the guys Dramler, Mr.Ferro (aka StarCom) and ZeyHex as pioneers of this topic! This guide and media are based on the [original instructions](downloads/FAQ_v1.1_-_Use_microprobe_for_K1_EN-1.pdf) provided by Mr.Ferro.
+
+![image](https://github.com/pellcorp/creality/assets/7646213/4cd5383c-78dc-4dc0-9046-d34a7b48b1f9)
 
 Manufacturer's product listing:
 
@@ -360,3 +361,6 @@ The standard K1/Max bed is made of relatively thin aluminium and may have intern
     msg:"Internal error during ready callback: 'ProbeEndstopWrapper' object has no attribute 'set_fan_speed"
 - Make sure the bed_mesh is configured to use the bicubic algorithm and try increasing the bicubic_tension up to 0.5. Higher values will make the mesh more flat, lower values will better follow a very irregular (not flat) print surface.
     Large prints that include the edge of the bed have holes / waves in the first layer
+
+## Credits
+This guide was provided by Ales Omahen (@Havoc on discord). With many thanks to the guys Dramler, Mr.Ferro (aka StarCom) and ZeyHex as pioneers of this topic! This guide and media are based on the [original instructions](downloads/FAQ_v1.1_-_Use_microprobe_for_K1_EN-1.pdf) provided by Mr.Ferro.
