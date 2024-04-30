@@ -221,6 +221,24 @@ gcode:
   END_PRINT_POINT
   WAIT_TEMP_START
   M84               # disable motors
+
+[gcode_macro PRINT_DRAW_ONE_LINE]
+description: Print a 0.3mm thick 180mm vertical line on the left edge of the build surface.
+gcode:
+  {% set start_x = params.X|default(-1.0)|float %}
+  {% set start_y = params.Y|default(20.0)|float %}
+  {% set len     = params.LEN|default(180.0)|float %}
+  {% set end_x = end_x %}
+  {% set end_y = start_y + len %}
+  G90                             # use Absolute Positioning
+  G1 Z2.0 F3000                   # Move Z-Axis up a little to prevent scratching of the build surface
+  G1 X{ start_x + 0.1 } Y{ start_y } Z0.3 F5000.0     # Move to start position
+  G1 X{ start_x + 0.1 } Y{ end_y } Z0.3 F1500.0 E15   # Draw the first line
+  G1 X{ start_x + 0.4 } Y{ end_y } Z0.3 F5000.0       # Move to the side a little
+  G1 X{ start_x + 0.4 } Y{ start_y } Z0.3 F1500.0 E30 # Draw the second line
+  G92 E0                          # Reset Extruder
+  G1 Z2.0 F3000                   # Move Z-Axis up a little to prevent scratching of the build surface
+  G1 X5 Y20 Z0.3 F5000.0          # Move over to prevent blob squish
 ```
 
 ## Adaptive meshing
