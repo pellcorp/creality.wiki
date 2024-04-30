@@ -1,14 +1,28 @@
-This guide was provided by Ales Omahen (@Havoc on discord). With many thanks to the guys Dramler, Mr.Ferro (aka StarCom) and ZeyHex as pioneers of this topic! This guide and media are based on the original instructions provided by Mr.Ferro.
+This guide was provided by Ales Omahen (@Havoc on discord). With many thanks to the guys Dramler, Mr.Ferro (aka StarCom) and ZeyHex as pioneers of this topic! This guide and media are based on the [original instructions](downloads/FAQ_v1.1_-_Use_microprobe_for_K1_EN-1.pdf) provided by Mr.Ferro.
 
 https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3
 
 ## Brackets, firmware, manual
 
+- https://www.printables.com/model/860045-microprobe-v2-adapter-for-k1-series
 - https://github.com/bigtreetech/MicroProbe/tree/master
-
 - https://www.youtube.com/watch?v=UZB3LEJat6k
-
 - https://www.youtube.com/watch?v=q6ffmH99hRA
+
+## Cable / connectors
+
+Connector: 5-pin Molex Picoblade
+
+Some sellers may call it the "Micro JST SH 1.25" but that is [incorrect](https://www.reddit.com/r/AskElectronics/comments/m6mibq/comment/gr6w1m0). Several premade cables are compatible. Most notably the Creality cable for their CR Touch probe:
+- https://www.aliexpress.us/item/1005004960067376.html
+- https://www.amazon.com/dp/B0BKPFY24M/
+- https://www.bastelgarage.ch/0-1m-creality-cr-touch-bl-touch-adapterkabel-sprite-extruder
+
+Alternatively, two pre-crimped cables can be soldered together:
+- https://www.amazon.de/dp/B0BNF6J1RJ
+
+Or a cable built from pre-crimped wires and connector housings:
+- https://www.amazon.de/dp/B08RMQP6YP
 
 ![image-1.png](image/image-1.png)
 
@@ -18,28 +32,19 @@ Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LI
 
 ![image-2.png](image/image-2.png)
 
-## Cable / connectors
-
-Connector: Molex Picoblade
-
-Designation "Micro JST SH 1.25" is [incorrect](https://www.reddit.com/r/AskElectronics/comments/m6mibq/comment/gr6w1m0).
-
-- https://www.bastelgarage.ch/0-1m-creality-cr-touch-bl-touch-adapterkabel-sprite-extruder
-
-- https://www.amazon.de/-/en/Crimped-Compatible-PicoBlade-Pixhawk-Silicone/dp/B08RMQP6YP
 
 ## Installation
 
 - Make sure the build plate is at a low position, to allow a safe probe trigger test after installation of the probe.
-- Add/update Klippy modules. Some of them may already be present in the Creality firmware. Updating them will give you latest functionality.
+- Add/update Klippy modules. Some of them may already be present in the Creality firmware. Updating them will give you the latest functionality.
 
-Files:
-- [probe.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bed-probing-hardware) Needed for BIQU Microprobe and other z-height probes
-- [bed_mesh.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bed-level-support) New version of bed_mesh with adaptive meshing replacing KAPM
-- [bltouch.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bltouch) A special probe implementation for the BLTouch probes
-- [screws_tilt_adjust.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#screws_tilt_adjust) Tool to help adjust bed screws tilt using Z probe
-- [axis_twist_compensation.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#axis_twist_compensation) If your probe has a y-offset from the nozzle this will help correct for a twist in the x-axis
-- [safe_z_home](https://www.klipper3d.org/Config_Reference.html?h=pixel#safe_z_home) Can be used to define how to use the probe for z-homing
+  Files:
+  - [probe.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bed-probing-hardware) Needed for BIQU Microprobe and other z-height probes
+  - [bed_mesh.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bed-level-support) New version of bed_mesh with adaptive meshing replacing KAMP
+  - [bltouch.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bltouch) A special probe implementation for the BLTouch probes
+  - [screws_tilt_adjust.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#screws_tilt_adjust) Tool to help adjust bed screws tilt using Z probe
+  - [axis_twist_compensation.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#axis_twist_compensation) If your probe has a y-offset from the nozzle this will help correct for a twist in the x-axis
+  - [safe_z_home](https://www.klipper3d.org/Config_Reference.html?h=pixel#safe_z_home) Can be used to define how to use the probe for z-homing
 
 ```
 cd /usr/share/klipper/klippy/extras/
@@ -212,7 +217,7 @@ variable_z_safe_g28: 10.0   # original value: 3.0
 #max_speed: 0.5
 ```
 
-- To prevent the error "Communication timeout during homing z" edit /usr/share/klipper/klippy/[mcu.py](http://mcu.py) and change the value of TRSYNC_TIMEOUT form 0.025 to 0.05 or 0.075
+- To prevent the error "Communication timeout during homing z" edit /usr/share/klipper/klippy/mcu.py and change the value of TRSYNC_TIMEOUT from 0.025 to 0.05 or even 0.075.
 
 ```
 TRSYNC_TIMEOUT = 0.075
@@ -320,10 +325,10 @@ On a K1/Max a faster lift_speed may counter the backlash on the Z-axis belts. Go
 PROBE_ACCURACY probe_speed=1 lift_speed=15
 ```
 
-In this case lift_speed of 15mm/s seems optimal.
+In this case, lift_speed of 15mm/s seems optimal.
 ![WhatsApp_Image_2024-04-04_at_22-21-48_3611af7a.jpg](image/WhatsApp_Image_2024-04-04_at_22-21-48_3611af7a.jpg)
 
-After determining the optimal lift_speed, different probe_speed values can be tested until the sweet spot is found. Here 1.0mm/s works most reliably, however the slow speed will make the meshing process take longer.
+After determining the optimal lift_speed, different probe_speed values can be tested until the sweet spot is found. Here 1.0mm/s works most reliably, however, the slow speed will make the meshing process take longer.
 ![WhatsApp_Image_2024-04-04_at_22-21-33_41db855b.jpg](image/WhatsApp_Image_2024-04-04_at_22-21-33_41db855b.jpg)
 
 - Probing and heat saturation
