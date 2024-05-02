@@ -40,15 +40,6 @@ There are a bunch of changes required for klipper, both config but also adding a
 
 ## Python stuff
 
-### Grab curl with SSL enabled
-
-For whatever reason the k1 has wget and curl which don't always seem to properly support SSL, I don't understand in what cases this works not, but it is easy enough to get guppyscreen version of curl which is built with ssl.  Then you can download all the things without an issue, so run this from your terminal:
-
-```
-wget -q --no-check-certificate https://raw.githubusercontent.com/ballaswag/k1-discovery/main/bin/curl -O /tmp/curl
-chmod +x /tmp/curl
-```
-
 ### Extra python files
 
 You need the bltouch.py at least, the screws_tilt_adjust.py is needed to use the very helpful screw tilt adjust diagnostic tool to check your is trammed, but its not compulsory.   The axis_twist_compensation.py is required to fix any issues on the x axis due to the offset of the probe, I myself have not had a chance to run it, I don't know what is involved.
@@ -56,9 +47,9 @@ You need the bltouch.py at least, the screws_tilt_adjust.py is needed to use the
 https://www.klipper3d.org/Axis_Twist_Compensation.html
 
 ```
-/tmp/curl -s -L "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/bltouch.py" -o /usr/share/klipper/klippy/extras/bltouch.py
-/tmp/curl -s -L "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/screws_tilt_adjust.py" -o /usr/share/klipper/klippy/extras/screws_tilt_adjust.py
-/tmp/curl -s -L "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/axis_twist_compensation.py" -o /usr/share/klipper/klippy/extras/axis_twist_compensation.py
+wget --no-check-certificate "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/bltouch.py" -O /usr/share/klipper/klippy/extras/bltouch.py
+wget --no-check-certificate "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/screws_tilt_adjust.py" -O /usr/share/klipper/klippy/extras/screws_tilt_adjust.py
+wget --no-check-certificate "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/axis_twist_compensation.py" -O /usr/share/klipper/klippy/extras/axis_twist_compensation.py
 ```
 
 ### Fix bltouch timeout issue
