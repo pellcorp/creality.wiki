@@ -66,8 +66,7 @@ wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/
 ```
 
 - Remove/comment out [prtouch_v2] and [bed_mesh] config sections in printer.cfg
-- Add config sections to printer.cfg
-  (a copy-paste of this config should work for a Microprobe v2 on a Creality K1/Max motherboard)
+- Add the following config sections to printer.cfg. A copy-paste of this config should work for a Microprobe v2 on a Creality K1/Max motherboard. Please note that only one probe device can be configured at a time (remove any other bltouch, probe, cartographer, ... configurations).
 
 ```
 [probe]
@@ -287,7 +286,11 @@ Increase the timeout in /usr/share/klipper/klippy/[mcu.py](http://mcu.py) as per
 
 - **msg:"Internal error during ready callback: 'ProbeEndstopWrapper' object has no attribute 'set_fan_speed"**
 
-Comment out the nozzle-cleaning-fan-control.cfg include from printer.cfg as per installation instructions.
+Comment out the nozzle-cleaning-fan-control.cfg include from printer.cfg according to installation instructions.
+
+- **"msg":"Internal error on command:CX_ROUGH_G28"**
+
+When the prtouch_v2 section is removed from the printer.cfg this also makes some Creality provided macros like the CX_ROUGH_G28 not available. Please replace your START_PRINT and END_PRINT macros in gcode_macro.cfg according to installation instructions.
 
 - **Large prints that include the edge of the bed have holes / waves in the first layer**
 
