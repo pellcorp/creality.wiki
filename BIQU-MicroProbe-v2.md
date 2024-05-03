@@ -277,14 +277,26 @@ The standard K1/Max bed is made of relatively thin aluminium and may have intern
 
 ## Troubleshooting
 
-- lower the bed by 1mm before probing. Note: probably can be fixed by configuring safe_homing or some other probe parameter - not sure which one.
-    msg: "Probe triggered prior to movement"
-- Increase the timeout in /usr/share/klipper/klippy/[mcu.py](http://mcu.py) as per installation instructions and restart the printer (not just klippy).
-    msg: "Communication timeout during homing z"
-- Comment out the nozzle-cleaning-fan-control.cfg include from printer.cfg as per installation instructions.
-    msg:"Internal error during ready callback: 'ProbeEndstopWrapper' object has no attribute 'set_fan_speed"
-- Make sure the bed_mesh is configured to use the bicubic algorithm and try increasing the bicubic_tension up to 0.5. Higher values will make the mesh more flat, lower values will better follow a very irregular (not flat) print surface.
-    Large prints that include the edge of the bed have holes / waves in the first layer
+- **msg: "Probe triggered prior to movement"**
+
+lower the bed by 1mm before probing. Note: probably can be fixed by configuring safe_homing or some other probe parameter - not sure which one.
+
+- **msg: "Communication timeout during homing z"**
+
+Increase the timeout in /usr/share/klipper/klippy/[mcu.py](http://mcu.py) as per installation instructions and restart the printer (not just klippy).    
+
+- **msg:"Internal error during ready callback: 'ProbeEndstopWrapper' object has no attribute 'set_fan_speed"**
+
+Comment out the nozzle-cleaning-fan-control.cfg include from printer.cfg as per installation instructions.
+
+- **Large prints that include the edge of the bed have holes / waves in the first layer**
+
+Make sure the bed_mesh is configured to use the bicubic algorithm and try increasing the bicubic_tension up to 0.5. Higher values will make the mesh more flat, lower values will better follow a very irregular (not flat) print surface.
+
+- **Can I have a bltouch configured at the same time as well**
+
+Unfortunately, bltouch is a type of probe, and Klipper can only make use of one probe at a time. The same holds true for any other probe (prtouch, crtouch, cartographer, ...) Please leave only one probe configuration in your printer.cfg and comment out any other probe configurations.
+    
 
 ## Reference probe configurations
 Source: [Discord](https://discord.com/channels/1154500511777693819/1181890048933773312) @loche37
