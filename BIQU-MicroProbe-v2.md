@@ -67,7 +67,7 @@ wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/
 
 - Remove/comment out [prtouch_v2] and [bed_mesh] config sections in printer.cfg
 - Add config sections to printer.cfg
-  (this config is for a Microprobe v2 on a Creality K1/Max motherboard)
+  (a copy-paste of this config should work for a Microprobe v2 on a Creality K1/Max motherboard)
 
 ```
 [probe]
