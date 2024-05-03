@@ -293,9 +293,9 @@ Comment out the nozzle-cleaning-fan-control.cfg include from printer.cfg as per 
 
 Make sure the bed_mesh is configured to use the bicubic algorithm and try increasing the bicubic_tension up to 0.5. Higher values will make the mesh more flat, lower values will better follow a very irregular (not flat) print surface.
 
-- **Can I have a bltouch configured at the same time as well**
+- **Can I have a bltouch or another probe configured at the same time as well**
 
-Unfortunately, bltouch is a type of probe, and Klipper can only make use of one probe at a time. The same holds true for any other probe (prtouch, crtouch, cartographer, ...) Please leave only one probe configuration in your printer.cfg and comment out any other probe configurations.
+Unfortunately, bltouch is a type of probe, and Klipper can only make use of one probe at a time. The same holds true for any other probe (prtouch, crtouch, cartographer 3D, ...) Please leave only one probe configuration in your printer.cfg and comment out any other probe configurations.
     
 
 ## Reference probe configurations
