@@ -67,12 +67,13 @@ wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/
 
 - Remove/comment out [prtouch_v2] and [bed_mesh] config sections in printer.cfg
 - Add config sections to printer.cfg
+  (this config is for a Microprobe v2 on a Creality K1/Max motherboard)
 
 ```
 [probe]
-pin: ^!nozzle_mcu: PA9  # V2 users: Set this to ^!PIN_NAME to trigger on low
+pin: ^!nozzle_mcu: PA9  # V1 users: Set this to ^PIN_NAME to trigger on high
 deactivate_on_each_sample: False
-x_offset: -33.0   # microprobe is 36mm to the left from the nozzle in the original bracket design
+x_offset: -36.0   # microprobe is 36mm to the left from the nozzle in the original bracket design
 y_offset: 0.0
 z_offset: 0.0
 speed: 1        # Speed (in mm/s) of the Z axis when probing. The default is 5mm/s.
