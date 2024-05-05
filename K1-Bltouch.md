@@ -17,7 +17,7 @@ Much of the prtouch code in the creality klipper fork is not open source so we c
 
 ## What if I have a cr-touch?
 
-Even though throughout the config we reference bltouch, the config is basically exactly the same as for a crtouch, the only things that will differ are the model and some offsets, for example there is a `[bltouch]` config in the printer.cfg file, this is used for both the crtouch and the bltouch.  Creality designed the crtouch to be 100% compatible with the bltouch!
+Even though throughout the config we reference bltouch, the config is almost exactly the same for a crtouch. The only things that will differ are the model and some offsets.
 
 ## What if I have a BIQU Microprobe
 
