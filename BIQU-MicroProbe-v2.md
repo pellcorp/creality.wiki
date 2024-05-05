@@ -9,8 +9,9 @@ It is not important which package you purchase. The provided mounting kits canno
 
 ## Brackets, firmware, manual
 
-- https://www.printables.com/model/860045-microprobe-v2-adapter-for-k1-series
-- https://github.com/bigtreetech/MicroProbe/tree/master
+- Mr. Ferro's [side mount](https://www.printables.com/model/860045-microprobe-v2-adapter-for-k1-series) that fits in the LIDAR mount points
+- Chinstrap's [mount](https://drive.google.com/file/d/1TRjXhDO3Zyh7_5aR8N86-IVxebTTd65t/view?usp=drive_link) for Bootycalljones Linear Rail Gantry v1.1
+- BIGTREETECH [MicroProbe GitHub repos](https://github.com/bigtreetech/MicroProbe)
 - https://www.youtube.com/watch?v=UZB3LEJat6k
 - https://www.youtube.com/watch?v=q6ffmH99hRA
 
