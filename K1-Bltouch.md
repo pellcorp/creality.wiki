@@ -97,7 +97,7 @@ sensor_pin: ^nozzle_mcu: PA9
 control_pin: nozzle_mcu: PA8
 pin_move_time: 0.500
 x_offset: 0.0
-y_offset: 25.25
+y_offset: 25.25 
 z_offset: 1.925
 speed: 5
 lift_speed: 5
@@ -109,6 +109,11 @@ samples_tolerance: 0.1
 samples_tolerance_retries: 5
 sample_retract_dist: 3
 ```
+
+**Important:** The exact y_offset you need to use might be slightly different depending on the combination of crtouch or bltouch and the model you choose to use.   Most of the models should include this information so you should refer to that.   The y_offset will affect your max and min mesh in the bed mesh section too!!!
+
+**Warning:** The y_offset is only relevant for a rear mounted probe, if you have using a side mounted cr-touch you will need to define a x_offset instead and make changes to your bed_mesh min and max mesh setting.
+
 
 Add **[bedmesh]**:
 
@@ -123,7 +128,6 @@ algorithm: bicubic
 bicubic_tension: 0.1
 ```
 **Note:** These are the defaults as taken from the discord, but if you need to do a large print probing the bed, even with adaptive bed mesh is going to take longer than the old prtouch code, so you should experiment with **probe_count**, **speed**, **lift_speed** and **samples**.  There is a trade off between speed and accuracy, I actually have changed the speed and lift_speed to 10, samples to 2, and probe count to 6,6, but you need to experiment to find the optimal combination for your use case.
-
 
 #### Screw Tilt Adjust Configuration
 
