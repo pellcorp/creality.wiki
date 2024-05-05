@@ -1,26 +1,38 @@
 # What is this about?
 
-The K1 has a cr touch mount point and a port on the nozzle pcb for a touch probe.   With a 3d print, a bltouch also works.
+The K1 has a cr touch mount point and a lidar mount point and a port on the nozzle pcb for a touch probe.  With a 3d print you can mount a crtouch or a bltouch on the back, there is also a mount point to mount a crtouch on the side, I am sure the existing model could be remixed for bltouch as well.
 
 # Why would you do this?
 
-By default on a k1, the nozzle and strain guages are used for leveling.  In order to do accurate leveling, you need to heat the nozzle up, wipe the nozzle, cool the nozzle down so it does not ooze and then do the leveling.    This process takes a long time, and I suspect the cooler nozzle might actually lead to some discrepancies in the levelling data too.   
+By default on a k1, the nozzle and strain guages are used for leveling.  In order to do accurate leveling, you need to heat the nozzle up, wipe the nozzle, cool the nozzle down so it does not ooze and then do the leveling.    This process takes a long time, and I suspect the cooler nozzle might actually lead to some discrepancies in the leveling data too.   
 
 Much of the prtouch code in the creality klipper fork is not open source so we can't modify and tweak it.  The binary blob also seems to rely on a specific order of gcode commands too, so trying to modify the custom macros and gcode_macro.cfg files is very frustrating.
 
 # What hardware do I need?
 
-- 1 x Mounting Adapter: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
+- 1 x Mounting Adapter
 - 2 x M2 * 12mm screws
 - 1 x CR Touch cable or custom-made cable: https://www.amazon.com/dp/B0BKPFY24M
 - 1 x bltouch and mounting screws
 
 I printed the model in ABS, according to the instructions on the printables page without supports.   I do not know if ABS is required, but I have a printer setup for abs so it was easy to do.
 
-## Alternative Mounting Adaptor
+## Mounting Adaptors
+
+### Bltouch
+
+There are a few to choose from, I have used this one successfully:
+: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
 
 I have not tried this one as yet:
 https://makerworld.com/en/models/403351
+
+### Crtouch
+
+Full disclosure I have not tried any of these as I don't have a spare cr-touch
+
+- https://www.printables.com/model/717434-cr-touch-creality-k1
+- https://www.printables.com/model/777638-cr-touch-mount-k1
 
 ## Do I need to root my k1?
 
@@ -42,7 +54,7 @@ There are a bunch of changes required for klipper, both config but also adding a
 
 ### Extra python files
 
-You need the bltouch.py at least, the screws_tilt_adjust.py is needed to use the very helpful screw tilt adjust diagnostic tool to check your is trammed, but its not compulsory.   The axis_twist_compensation.py is required to fix any issues on the x axis due to the offset of the probe, I myself have not had a chance to run it, I don't know what is involved.
+You need the bltouch.py at least, the screws_tilt_adjust.py is needed to use the very helpful screw tilt adjust diagnostic tool to check your bed is trammed, but it's not compulsory.   The axis_twist_compensation.py is required to fix any issues on the x axis due to the offset of the probe, I myself have not had a chance to run it, I don't know what is involved.
 
 https://www.klipper3d.org/Axis_Twist_Compensation.html
 
@@ -52,9 +64,9 @@ wget --no-check-certificate "https://github.com/Klipper3d/klipper/tree/master/kl
 wget --no-check-certificate "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/axis_twist_compensation.py" -O /usr/share/klipper/klippy/extras/axis_twist_compensation.py
 ```
 
-### Fix bltouch timeout issue
+### Fix bltouch/crtouch timeout issue
 
-Due to the fact the bltouch is connected to the tool head pcb, there is the potential for a timeout to occur, its easy enough to fix this with the following command, unfortunately klipper does not expose this as a config property!
+Due to the fact the bltouch / crtouch is connected to the tool head pcb, there is the potential for a timeout to occur, its easy enough to fix this with the following command, unfortunately klipper does not expose this as a config property!
 
 ```
 sed -i 's/TRSYNC_TIMEOUT = 0.025/TRSYNC_TIMEOUT = 0.050/g' /usr/share/klipper/klippy/mcu.py
@@ -153,7 +165,7 @@ position_max: 255
 position_min: -5
 ```
 
-## Y Axis tweaks to avoid bltouch crashing into the z screw
+## Y Axis tweaks to avoid bltouch/crtouch crashing into the z screw
 
 In the **[stepper_y]** section I modified the **position_max** to avoid the probe crashing into the z-rod, I actually reduced the area I can print by 4mm, is a reasonable trade off, I figured this out by slowly, 1mm at a time moving the print head back towards the back, while having it positioned in the middle of the x axis, and I arrived at a change of:
 
@@ -185,7 +197,9 @@ You need to do z offset, use the Calibrate Probe tool from Fluidd or Mainsail fo
 
 # References
 
-- All the information for this mod, I got from the D3Vil Design Discord, which you can get an invite to https://discord.gg/mr5JcCE5, and the mod topic is https://discord.com/channels/1154500511777693819/1181890048933773312
+- All the information for this mod, I got from the D3Vil Design Discord, which you can get an invite to https://discord.gg/mr5JcCE5, and the bltouch mod topic is https://discord.com/channels/1154500511777693819/1181890048933773312
+
+- There is a separate helpful topic on the crtouch which can also be referenced: https://discord.com/channels/1154500511777693819/1225738605914226718
 
 - On the D3vil Design discord, there is a document by Fernando titled instructions_for_connecting_the_bl_2.docx
 
@@ -196,4 +210,3 @@ You need to do z offset, use the Calibrate Probe tool from Fluidd or Mainsail fo
 # Special Thanks
 
 Special thanks to everyone in the mod discord, but special thanks to Mr.Ferro, Fernando, StarCom, Dramler and ZeyHex for their investigation of pins and recommended config.
-
