@@ -148,6 +148,8 @@ horizontal_move_z: 5
 screw_thread: CW-M4
 ```
 
+**Warning:** This configuration is specific to the bltouch rear mounted which has a 25.25 y offset, it's of utmost importance that you tweak the screw tilt adjust configuration to match the offset of your probe.  
+
 ### Modify sections
 
 #### Z Axis configuration
