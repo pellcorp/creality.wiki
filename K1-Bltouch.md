@@ -13,16 +13,24 @@ Much of the prtouch code in the creality klipper fork is not open source so we c
 - 1 x Mounting Adapter
 - 2 x M2 * 12mm screws
 - 1 x CR Touch cable or custom-made cable: https://www.amazon.com/dp/B0BKPFY24M
-- 1 x bltouch and mounting screws
+- 1 x bltouch or crtouch and mounting screws
 
-I printed the model in ABS, according to the instructions on the printables page without supports.   I do not know if ABS is required, but I have a printer setup for abs so it was easy to do.
+## What if I have a cr-touch?
+
+Even though throughout the config we reference bltouch, the config is basically exactly the same as for a crtouch, the only things that will differ are the model and some offsets, for example there is a `[bltouch]` config in the printer.cfg file, this is used for both the crtouch and the bltouch.  Creality designed the crtouch to be 100% compatible with the bltouch!
+
+## What if I have a BIQU Microprobe
+
+This is not the guide you are looking for, you need to refer to https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2
 
 ## Mounting Adaptors
 
 ### Bltouch
 
 There are a few to choose from, I have used this one successfully:
-: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
+- https://www.printables.com/model/666186-creality-k1-bltouch-adapter
+
+I printed the model in ABS, according to the instructions on the printables page without supports.   I do not know if ABS is required, but I have a printer setup for abs so it was easy to do.
 
 I have not tried this one as yet:
 https://makerworld.com/en/models/403351
