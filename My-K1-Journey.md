@@ -16,6 +16,13 @@ I discovered there was a mod for installing a bltouch to replace the prtouch for
 
 Refer to https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2
 
+### The Model
+
+I ended up remixing the side mounted model to squeeze a few mm more of bed coverage out of it, I also tweaked the model slightly to make it easier to thread the probe mounting holes, a shame that the lidar mount points are plastic only and no threaded inserts, I have to be careful not to remove the mount again for fear of wearing out the holes!
+
+This is my remix:
+https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
+
 ## 270 degree hinges
 
 I wanted to be able to open my k1 door and swing it around to the side for easier maintenance and access, so I printed this model:
