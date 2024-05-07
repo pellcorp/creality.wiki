@@ -91,7 +91,7 @@ https://www.printables.com/model/496694-k1-bowden-tube-clips
 I printed this:
 https://www.printables.com/model/621037-creality-k1-ptfe-guide
 
- Software Changes
+# Software Changes
 
 **WARNING:** This page is not a step by step guide, its more of a document to share what I did, and perhaps you might find inspiration for your own journey, certainly it is not a good idea to run this script blind, as there is the possibility of bricking your printer by failing to setup the ssh service to restart, and if you also screw up starting guppyscreen or moonraker, you can't even recover from the lack of ssh by using the command line gcode plugin.
 
