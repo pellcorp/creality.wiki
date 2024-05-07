@@ -51,7 +51,15 @@ I wanted to give the ptfe a bit more room so it was not on such a sharp angle, a
 
 https://www.printables.com/model/520207-jc-creality-k1-lid-riser
 
+### Reduce chain drag
+
+I originally used both models, but after using the model that goes on the tool head, I found it hard to get the shroud removed, at some point I may tweak the model a bit to fix this issue, for now though I just use the model which slightly changes the angle of the start of the chain:
+
+https://www.printables.com/model/773851-cable-camel-fits-creality-k1-and-k1-max
+
 ### Better clearance for back
+
+This was especially important once I added the cable camel part:
 
 https://www.printables.com/model/669220-remixed-betweener-notch-for-chain-support
 
