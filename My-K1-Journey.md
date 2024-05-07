@@ -91,6 +91,25 @@ https://www.printables.com/model/496694-k1-bowden-tube-clips
 I printed this:
 https://www.printables.com/model/621037-creality-k1-ptfe-guide
 
+# Tuning stuff
+
+I went down the rabbit hole of trying to tune my belts to both be 110hz, this was a mistake, however there were a few prints which helped me get back to where I started :-) 
+
+- https://www.printables.com/model/523382-creality-k1-belt-tension-meter
+- https://www.printables.com/model/523718-creality-k1-and-k1-max-xy-axes-alignment-tool
+
+## Is there an app for that
+
+### Spectroid
+
+For those of us with eye sight affected by age (I am now 50), I had a real problem trying to use spectroid even on a 10" tablet, the app seems to use the same font size even on the tablet which is very frustrating.
+
+Use the app horizontally and pinch and zoom the app so its around 40 to 160hz range so its a bit easier to see.
+
+### Tuner - Pitched
+
+This I found a bit easier to use, but still finicky
+
 # Software Changes
 
 **WARNING:** This is not a step by step guide, it's more of a document to share what I did, and perhaps you might find inspiration for your own journey, certainly it is not a good idea to run this script blind, as there is the possibility of bricking your printer by failing to setup the ssh service to restart, and if you also screw up starting guppyscreen or moonraker, you can't even recover from the lack of ssh by using the command line gcode plugin.
