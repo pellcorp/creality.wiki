@@ -72,7 +72,7 @@ https://www.printables.com/model/669220-remixed-betweener-notch-for-chain-suppor
 
 ## Side mounted PTFE to dry box
 
-I have a sovol dry box, I wanted to leave PETG roll on my printer for sometimes weeks on end as I don't always get a lot of time to play use the k1, so I use this model:
+I have a sovol dry box, I wanted to leave PETG roll on my printer for sometimes weeks on end as I don't always get a lot of time to use the k1, so I use this model:
 
 https://www.printables.com/model/645298-creality-k1-lid-riser-with-side-load-filament
 
