@@ -128,7 +128,7 @@ mv /usr/data/printer_data/config/sensorless.cfg /usr/data/backup/
 ln -s /usr/data/klipper /usr/share/
 cp /usr/data/pellcorp/k1/sensorless.cfg /usr/data/printer_data/config/
 mv /etc/init.d/S55klipper_service /usr/data/backup/
-cp install/S55klipper_service /etc/init.d/
+cp /usr/data/pellcorp/k1/S55klipper_service /etc/init.d/
 /usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
 ```
 
