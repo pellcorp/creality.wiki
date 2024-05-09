@@ -4,11 +4,11 @@ DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DR
 
 # What is this?
 
-Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), with guppyscreen, latest klipper and minimal gcode from creality.   These steps will be documented using the Guilouz Helper Script (for Moonraker, Nginx and Fluidd), K1-Klipper installation script for updated klipper and guppyscreen installer for guppyscreen.
+Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), with guppyscreen, latest klipper and minimal gcode from creality.
 
 # Precautions
 
-If you have physically installed your probe already, be aware that until the point where we configure it in the last step, the printer will be using the prtouch, this is really only an issue if you have mounted your probe on the back of your print head, if you have done that, you may actually damage it as part of the first few steps, because the printer will be doing homing and such!!
+If you have physically installed your probe already, be aware that until the point where we configure it in the last few steps, the printer will be using the prtouch, this is really only an issue if you have mounted your probe on the back of your print head, if you have done that, you may actually damage it as part of the first few steps, because the printer will be doing homing and such!!
 
 # The steps
 
@@ -26,16 +26,19 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-upda
 
 ## Install Moonraker, Nginx and Fluidd
 
-For simplicity reasons, I suggest using the Guilouz script for installing Moonraker, Nginx and Fluidd.  
+### Moonraker
 
-**IMPORTANT:** Do NOT install anything else but these from the script!!!
+```
+git clone https://github.com/Arksine/moonraker /usr/data/moonraker
+```
 
-https://guilouz.github.io/Creality-Helper-Script-Wiki/helper-script/helper-script-installation/
+### Nginx
 
-Only use the script to isntall these two items:
+TODO
 
-- https://guilouz.github.io/Creality-Helper-Script-Wiki/helper-script/moonraker-k1/
-- https://guilouz.github.io/Creality-Helper-Script-Wiki/helper-script/fluidd-k1/
+### Fluidd
+
+TODO
 
 ## Install Guppyscreen
 
