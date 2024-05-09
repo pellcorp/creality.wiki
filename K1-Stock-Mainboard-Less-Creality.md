@@ -245,9 +245,9 @@ Add a `[include custom_gcode.cfg]` to printer.cfg
 In addition to the services that installing guppy screen got rid of, its possible to get rid of a few more, so far I have got rid of:
 
 ```
-mv /etc/init.d/S70cx_ai_middleware /usr/data/backup/S70cx_ai_middleware.old
-mv /etc/init.d/S97webrtc /usr/data/backup/S97webrtc.old
-mv /etc/init.d/S99mdns /usr/data/backup/S99mdns.old
+mv /etc/init.d/S70cx_ai_middleware /usr/data/backup/S70cx_ai_middleware
+mv /etc/init.d/S97webrtc /usr/data/backup/S97webrtc
+mv /etc/init.d/S99mdns /usr/data/backup/S99mdns
 ```
 
 I am sure there are a few more than can be disabled.
