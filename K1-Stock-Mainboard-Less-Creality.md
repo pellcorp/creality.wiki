@@ -37,8 +37,8 @@ sync
 
 ```
 git clone https://github.com/Arksine/moonraker /usr/data/moonraker
-cp /usr/data/k1/S56moonraker_service /etc/init.d/
-cp /usr/data/k1/moonraker.conf /usr/data/printer_data/config/
+cp /usr/data/pellcorp/k1/S56moonraker_service /etc/init.d/
+cp /usr/data/pellcorp/k1/moonraker.conf /usr/data/printer_data/config/
 tar -zxf moonraker-env.tar.gz -C /usr/data/
 /etc/init.d/S56moonraker_service start
 sync
@@ -48,8 +48,8 @@ sync
 
 ```
 tar -zxf nginx.tar.gz -C /usr/data/
-cp /usr/data/k1/nginx.conf /usr/data/nginx/nginx/
-cp /usr/data/k1/S50nginx_service /etc/init.d/
+cp /usr/data/pellcorp/k1/nginx.conf /usr/data/nginx/nginx/
+cp /usr/data/pellcorp/k1/S50nginx_service /etc/init.d/
 /etc/init.d/S50nginx_service start
 sync
 ```
@@ -59,7 +59,7 @@ sync
 Grab fluidd 1.29.1 being the latest available
 
 ```
-/usr/data/pellcorp/curl -s -L "https://github.com/fluidd-core/fluidd/releases/download/v1.30.0/fluidd.zip" -o /usr/data/fluidd.zip
+/usr/data/pellcorp/k1/curl -s -L "https://github.com/fluidd-core/fluidd/releases/download/v1.30.0/fluidd.zip" -o /usr/data/fluidd.zip
 unzip -qd /usr/data/fluidd /usr/data/fluidd.zip
 rm /usr/data/fluidd.zip
 sync
@@ -101,7 +101,7 @@ sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/bal
 
 **IMPORTANT:** Do NOT ignore errors from this installer, if it falls over, its possible it could brick your K1 if the ssh service for instance was not enabled!!!!
 
-**Source:** https://github.com/ballaswag/guppyscreen?tab=readme-ov-file#installation--update
+**Source:** https://github.com/ballaswag/guppyscreen?tab=readme-ov-file
 
 ## Install K1 Klipper
 
@@ -123,6 +123,9 @@ chmod +x installer.sh
 
 ### Microbrobe
 
+The configuration assumes you are using this mount:
+https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
+
 If you have a microprobe:
 
 ```
@@ -135,13 +138,16 @@ Add a `[include microprobe.cfg]` in printer.cfg
 
 ### Bltouch or Crtouch
 
+The configuration assumes you are using this mount:
+https://www.printables.com/model/666186-creality-k1-bltouch-adapter
+
 If you have a bltouch or crtouch:
 
 ```
 cp /usr/data/pellcorp/k1/bltouch.cfg /usr/data/printer_data/config/
 ```
 
-**Note:** This configuration file assumes a bltouch is mounted on the back, you may have to tweak the `[bed_mesh], [screws_tilt_adjust], etc` for a different mount.
+**Note:** This configuration file assumes a bltouch is mounted on the back of the tool head, you may have to tweak the `[bed_mesh], [screws_tilt_adjust], etc` for a different mount.
 
 Add a `[include bltouch.cfg]` in printer.cfg
 
