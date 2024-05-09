@@ -6,8 +6,6 @@ DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DR
 
 Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), with guppyscreen, latest klipper and minimal gcode from creality.
 
-**Note:** The instructions below are the simplest thing that could possibly work, for instance I have not included any update manager stuff for moonraker, fluidd, etc, this is a future me problem!
-
 # Precautions
 
 If you have physically installed your probe already, be aware that until the point where we configure it in the last few steps, the printer will be using the prtouch, this is really only an issue if you have mounted your probe on the back of your print head, if you have done that, you may actually damage it as part of the first few steps, because the printer will be doing homing and such!!
