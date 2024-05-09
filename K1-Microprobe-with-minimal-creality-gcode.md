@@ -6,6 +6,8 @@ DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DR
 
 Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), with guppyscreen, latest klipper and minimal gcode from creality.
 
+Note: The instructions below are the simplest thing that could possibly work, for instance I have not included any update manager stuff for moonraker, fluidd, etc, this is a future me problem!
+
 # Precautions
 
 If you have physically installed your probe already, be aware that until the point where we configure it in the last few steps, the printer will be using the prtouch, this is really only an issue if you have mounted your probe on the back of your print head, if you have done that, you may actually damage it as part of the first few steps, because the printer will be doing homing and such!!
@@ -24,43 +26,109 @@ Rooting the printer is not optional
 
 https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
 
-## Install Moonraker, Nginx and Fluidd
+## Get my repo
 
-### Moonraker
+So I have some files locally that you can make use of without actually using my installation script directly, so lets 
+get that cloned first:
+
+```
+git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
+sync
+```
+
+## Install Moonraker
 
 ```
 git clone https://github.com/Arksine/moonraker /usr/data/moonraker
+cp S56moonraker_service /etc/init.d/
+cp moonraker.conf /usr/data/printer_data/config/
+tar -zxf moonraker-env.tar.gz -C /usr/data/
+/etc/init.d/S56moonraker_service start
+sync
 ```
 
-### Nginx
+## Install Nginx
 
-TODO
+```
+cd /usr/data/k1/
+tar -zxf nginx.tar.gz -C /usr/data/
+cp nginx.conf /usr/data/nginx/nginx/
+cp S50nginx_service /etc/init.d/
+/etc/init.d/S50nginx_service start
+sync
+```
 
-### Fluidd
+## Install Fluidd
 
-TODO
+Grab fluidd 1.29.1 being the latest available
+
+```
+curl -L "https://github.com/fluidd-core/fluidd/releases/download/v1.29.1/fluidd.zip" -O /usr/data/fluidd.zip
+unzip -qd /usr/data/fluidd /usr/data/fluidd.zip
+rm /usr/data/fluidd.zip
+cp install/fluidd.cfg /usr/data/printer_data/config/
+sync
+```
+
+#### Fluid Config
+
+```
+git clone https://github.com/fluidd-core/fluidd-config.git /usr/data/fluidd-config
+ln -sf /usr/data/fluidd-config/fluidd.cfg /usr/data/printer_data/config/fluidd.cfg
+sync
+```
+
+You need to add an include to printer.cfg:
+
+```
+[include fluidd.cfg]
+```
+
+Need to configure fluidd via the _CLIENT_VARIABLE macro, like so:
+
+```
+[gcode_macro _CLIENT_VARIABLE]
+variable_use_custom_pos  : True  ; use custom park coordinates for x,y [True/False] 
+variable_custom_park_x   : 215.0 ; custom x position; value must be within your defined min and max of X
+variable_custom_park_y   : 205.0  ; custom y position; value must be within your defined min and max of Y
+variable_custom_park_dz   : 50.0   ; custom dz value; the value in mm to lift the nozzle when move to park position
+variable_park_at_cancel   : True ; allow to move the toolhead to park while execute CANCEL_PRINT [True/False]
+gcode:
+```
 
 ## Install Guppyscreen
 
-Guppyscreen replaces the creality screen, you should approve removing creality services when asked to do so
+The following command can be used to install guppyscreen, you will be prompted to disable creality services, you should confirm that.
 
-https://github.com/ballaswag/guppyscreen?tab=readme-ov-file#installation--update
+```
+sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/ballaswag/guppyscreen/main/installer.sh)"
+```
 
-**Note:** As part of running the installer, the printer.cfg was edited and some new gcode config files were installed.
+**IMPORTANT:** Do NOT ignore errors from this installer, if it falls over, its possible it could brick your K1 if the ssh service for instance was not enabled!!!!
+
+**Source:** https://github.com/ballaswag/guppyscreen?tab=readme-ov-file#installation--update
 
 ## Install K1 Klipper
 
-K1-Klipper is a version of klipper maintained by the community to get a recent version of klipper onto the K1, its mainstream vanilla klipper, plus bits of creality stuff required to work on the k1.   This version of klipper can even be used when using the prtouch for levelling
+This is a community supported fork of klipper that works on a k1 with or without a prtouch probe!
 
-https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file#how-to-use
+The following command will install:
+```
+cd /usr/data
+wget --no-check-certificate https://raw.githubusercontent.com/K1-Klipper/installer_script_k1_and_max/main/installer.sh
+chmod +x installer.sh
+./installer.sh
+```
 
-**Note:** As part of running the installer, the sensorless.cfg was replaced, printer.cfg and gcode_macro.cfg were edited.
+**Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file#how-to-use
 
 ### Fix probe timeout issue
 
 Due to the fact the bltouch / crtouch is connected to the tool head pcb, there is the potential for a timeout to occur, its easy enough to fix this with the following command, unfortunately klipper does not expose this as a config property!
 
+```
 sed -i 's/TRSYNC_TIMEOUT = 0.025/TRSYNC_TIMEOUT = 0.050/g' /usr/share/klipper/klippy/mcu.py
+```
 
 ## Remove Creality Gcode
 
@@ -129,30 +197,6 @@ activate_gcode:
   G4 P500
 deactivate_gcode:
   PROBE_UP
-```
-
-### Fluidd Configuration
-
-The fluidd macros are not installed by Guilouz unfortunately, so we need to grab the macros from https://raw.githubusercontent.com/fluidd-core/fluidd-config/master/client.cfg.  Copy the client.cfg into the config directory and name the it `fluidd.cfg`.  
-
-Add an include to printer.cfg:
-
-```
-[include fluidd.cfg]
-```
-
-#### Fluidd Macro configuration
-
-Need to configure fluidd via the _CLIENT_VARIABLE macro, like so:
-
-```
-[gcode_macro _CLIENT_VARIABLE]
-variable_use_custom_pos  : True  ; use custom park coordinates for x,y [True/False] 
-variable_custom_park_x   : 215.0 ; custom x position; value must be within your defined min and max of X
-variable_custom_park_y   : 205.0  ; custom y position; value must be within your defined min and max of Y
-variable_custom_park_dz   : 50.0   ; custom dz value; the value in mm to lift the nozzle when move to park position
-variable_park_at_cancel   : True ; allow to move the toolhead to park while execute CANCEL_PRINT [True/False]
-gcode:
 ```
 
 ### Fan Control Macros
@@ -270,4 +314,3 @@ gcode:
 ```
 
 Be sure to put an `[include gcode_macros.cfg]` into your printer.cfg
-
