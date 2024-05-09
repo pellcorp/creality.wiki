@@ -4,7 +4,7 @@ DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DR
 
 # What is this?
 
-Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), with guppyscreen, latest klipper and minimal gcode from creality.
+Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), guppyscreen, a more recent version of klipper and no creality gcode!
 
 # Precautions
 
