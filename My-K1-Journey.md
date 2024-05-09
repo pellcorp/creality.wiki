@@ -127,7 +127,7 @@ I do this all via my installation script: https://github.com/pellcorp/printers/b
 
 Rooting the printer is not optional
 
-https://guilouz.github.io/Creality-K1-Series/firmwares/install-and-update-rooted-firmware/#enable-root-access
+https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
 
 ## Install moonraker and nginx and fluidd
 
