@@ -7,9 +7,11 @@
 
 Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), guppyscreen, latest klipper and no creality gcode!
 
+**IMPORTANT:** If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!  This guide uses vanilla klipper and no prtouch code at all.
+
 # Assumptions
 
-I have made the assumption that you have physically mounted Microprobe, Bltouch or CrTouch and connected it to the toolhead board with the right cable.
+I have made the assumption that you have a physically mounted Microprobe, Bltouch or CrTouch and connected it to the toolhead board with the right cable.
 
 If you need more help with that, you can take a look at one of these guides:
 
