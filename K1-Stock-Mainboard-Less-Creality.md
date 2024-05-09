@@ -4,10 +4,9 @@ DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DR
 
 # What is this?
 
-So the title of the document is a little misleading, because 
 Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), with guppyscreen, latest klipper and minimal gcode from creality.
 
-Note: The instructions below are the simplest thing that could possibly work, for instance I have not included any update manager stuff for moonraker, fluidd, etc, this is a future me problem!
+**Note:** The instructions below are the simplest thing that could possibly work, for instance I have not included any update manager stuff for moonraker, fluidd, etc, this is a future me problem!
 
 # Precautions
 
