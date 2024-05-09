@@ -65,19 +65,19 @@ sync
 tar -zxf nginx.tar.gz -C /usr/data/
 cp /usr/data/pellcorp/k1/nginx.conf /usr/data/nginx/nginx/
 cp /usr/data/pellcorp/k1/S50nginx_service /etc/init.d/
-/etc/init.d/S50nginx_service start
 sync
 ```
 
 ## Install Fluidd
 
-Grab fluidd 1.29.1 being the latest available
+**IMPORTANT:** We are starting nginx after installing fluidd, otherwise nginx may fail to start because the nginx.conf file references /usr/data/fluidd directory for port 80.
 
 ```
 /usr/data/pellcorp/k1/curl -s -L "https://github.com/fluidd-core/fluidd/releases/download/v1.30.0/fluidd.zip" -o /usr/data/fluidd.zip
 unzip -qd /usr/data/fluidd /usr/data/fluidd.zip
 rm /usr/data/fluidd.zip
 sync
+/etc/init.d/S50nginx_service start
 ```
 
 #### Fluid Config
