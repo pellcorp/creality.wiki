@@ -115,9 +115,13 @@ chmod +x installer.sh
 ./installer.sh
 ```
 
-**Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file#how-to-use
+**IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
+
+**Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
 ## Setup Probe
+
+### Microbrobe
 
 If you have a microprobe:
 
@@ -127,17 +131,23 @@ cp /usr/data/pellcorp/k1/microprobe.cfg /usr/data/printer_data/config/
 
 Add a `[include microprobe.cfg]` in printer.cfg
 
+**Note:** This configuration file assumes a microprobe is mounted on the side, you may have to tweak the `[bed_mesh], [screws_tilt_adjust], etc` for a different mount.
+
+### Bltouch or Crtouch
+
 If you have a bltouch or crtouch:
 
 ```
 cp /usr/data/pellcorp/k1/bltouch.cfg /usr/data/printer_data/config/
 ```
 
+**Note:** This configuration file assumes a bltouch is mounted on the back, you may have to tweak the `[bed_mesh], [screws_tilt_adjust], etc` for a different mount.
+
 Add a `[include bltouch.cfg]` in printer.cfg
 
 ### Removals for printer.cfg
 
-Remove the following sections:
+For microprobe, bltouch and crtouch, you must remove the following sections:
 
 - [prtouch_v2]
 - [mcu leveling_mcu]
@@ -146,7 +156,14 @@ Remove the following sections:
 
 ### Replacements for printer.cfg
 
-In the [stepper_z] section, replace the endstop_pin: tmc2209_stepper_z:virtual_endstop with endstop_pin: probe:z_virtual_endstop and disable the position_endstop:, so it should look like this:
+For microprobe, bltouch and crtouch, you must modify the `[stepper_z]` section.
+
+Changes:
+
+- Replace `endstop_pin: tmc2209_stepper_z:virtual_endstop` with `endstop_pin: probe:z_virtual_endstop` 
+- disable the `position_endstop:` 
+
+It should look like this:
 
 ```
 [stepper_z]
@@ -163,7 +180,7 @@ position_min: -5
 
 ### Fix probe timeout issue
 
-Due to the fact the bltouch / crtouch is connected to the tool head pcb, there is the potential for a timeout to occur, its easy enough to fix this with the following command, unfortunately klipper does not expose this as a config property!
+Due to the fact the microprobe, bltouch or crtouch is connected to the tool head pcb, there is the potential for a timeout to occur, its easy enough to fix this with the following command, unfortunately klipper does not expose this as a config property!
 
 ```
 sed -i 's/TRSYNC_TIMEOUT = 0.025/TRSYNC_TIMEOUT = 0.050/g' /usr/share/klipper/klippy/mcu.py
@@ -171,18 +188,18 @@ sed -i 's/TRSYNC_TIMEOUT = 0.025/TRSYNC_TIMEOUT = 0.050/g' /usr/share/klipper/kl
 
 ## Remove Creality Gcode
 
-Now we get to the fun part, getting rid of creality and enabling the use of your probe.
+Now we get to the fun part, getting rid of creality gcode mess.
 
-### Remove from printer.cfg
-
-Comment out the following includes:
+This is very easy to do, you just have to comment out or remove the following includes:
 
 ```
-[include gcode_macro.cfg]
-[include printer_params.cfg]
+#[include gcode_macro.cfg]
+#[include printer_params.cfg]
 ```
 
 ### Fan Control Macros
+
+After commenting out the gcode_macro.cfg and printer_params.cfg, we need to provide our own definition of the M106 and M107 fan controls, otherwise prints sent from a slicer won't turn the fans on and off at the right time or at the right speed, this is easy enough to do:
 
 ```
 cp /usr/data/pellcorp/k1/fan_control.cfg /usr/data/printer_data/config
@@ -192,8 +209,12 @@ Add a `[include fan_control.cfg]` to printer.cfg
 
 ## Custom Start, End and Cancel Print macros
 
+Finally because we are not using the creality gcode, we need to provide START_PRINT, END_PRINT and CANCEL_PRINT macros, these will actually integrate with the macros already provided by fluidd, so they might look a bit odd.   Notice that by default these macros use Klipper built in adaptive mesh, so you may need to modify if you want to do something different.
+
 ```
 cp /usr/data/pellcorp/k1/custom_gcode.cfg /usr/data/printer_data/config
 ```
 
 Add a `[include custom_gcode.cfg]` to printer.cfg
+
+
