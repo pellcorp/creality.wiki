@@ -201,7 +201,10 @@ This is very easy to do, you just have to comment out or remove the following in
 ```
 #[include gcode_macro.cfg]
 #[include printer_params.cfg]
+#[include start_macro.cfg]
 ```
+
+**Note:** The start_macro.cfg was included by the k1-klipper installer, but that macro has creality specific bits in it, so we need to remove it now.
 
 ### Fan Control Macros
 
