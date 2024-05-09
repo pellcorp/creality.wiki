@@ -123,7 +123,7 @@ sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/bal
 
 ## Install Vanilla Klipper
 
-I have a fork of klipper which is kept up to date with upstream, plus it has a mcu.py fix for a timeout and has the latest firmware files copied from https://github.com/K1-Klipper/klipper/tree/master/fw/K1
+I have a fork of klipper which is kept up to date with upstream, plus it has a mcu.py fix for a timeout and has the latest firmware files copied from https://github.com/K1-Klipper/klipper/tree/master/fw/K1.
 
 The following command will install updated klipper:
 
