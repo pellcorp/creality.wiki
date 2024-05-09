@@ -201,14 +201,6 @@ position_max: 255
 position_min: -5
 ```
 
-### Fix probe timeout issue
-
-Due to the fact the microprobe, bltouch or crtouch is connected to the tool head pcb, there is the potential for a timeout to occur, its easy enough to fix this with the following command, unfortunately klipper does not expose this as a config property!
-
-```
-sed -i 's/TRSYNC_TIMEOUT = 0.025/TRSYNC_TIMEOUT = 0.050/g' /usr/share/klipper/klippy/mcu.py
-```
-
 ## Remove Creality Gcode
 
 Now we get to the fun part, getting rid of creality gcode!
