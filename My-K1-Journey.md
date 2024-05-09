@@ -10,7 +10,7 @@ It describes:
 
 ## BIQU Microprobe
 
-This by far is the most consequential mod I have done, this allowed me to dump a substantial amount of creality gcode, specifically since i stopped using the prtouch, I could basically install vanilla klipper, the only thing stopping me going completely vanilla klipper is the creality boot loader on the tool head which requires firmware be built from Creality version of klipper, I hope to solve that soon with katapult (see [Vanilla Klipper](#future-vanilla-klipper))
+This by far is the most consequential mod I have done, this allowed me to dump a substantial amount of creality gcode, specifically since i stopped using the prtouch, I could basically install vanilla klipper, the only thing stopping me going completely vanilla klipper is the creality boot loader on the tool head which requires firmware be built from Creality version of klipper.
 
 I discovered there was a mod for installing a bltouch to replace the prtouch for levelling and do manual z-offset, I actually was using that mod for a while, but I really wanted side mounted, so I bought a BIQU (aka Big Tree Tech) micro probe and mounted that on the side of the tool head using the lidar mounting screw holes.
 
@@ -144,7 +144,7 @@ creality specific code.
 
 Refer to the `install_klipper` function in my install.sh script.   This actually uses a pellcorp fork of my K1-Klipper, because I wanted to make sure as part of my automated installation script that I don't install a later version of klipper that might be incompatible.   My fork also applies the bltouch TRSYNC_TIMEOUT hack to `/usr/share/klipper/klippy/mcu.py`.   In my fork I also delete the prtouch so and related python files just to make sure they are not loaded.
 
-I could actually switch to a version of vanilla klipper at the same feature level as the K1-Klipper, because I already installed the latest nozzle firmware, but for now that seems like extra work for no reason, especially when I plan to update my nozzle mcu to use the katapult boot loader and use vanilla klipper at some point in the future.
+I could actually switch to a version of vanilla klipper at the same feature level as the K1-Klipper, because I already installed the latest nozzle firmware, but for now that seems like extra work for no reason.
 
 ### Flashing Nozzle MCU with updated version of klipper
 
@@ -159,12 +159,6 @@ pick any C code over to creality version of klipper and then build the firmware 
 for so long before its impossible to accomplish.
 
 The mcu_update service that runs as part of the K1 checks the klipper fw directory for any newer versions of firmware and automatically flashes the relevant MCU, this is what happens initially when you migrate from using Creality Klipper to the K1-Klipper github repo.
-
-### Future Vanilla klipper
-
-https://discord.com/channels/1154500511777693819/1217873195424813177
-
-I am planning to migrate my k1 to pure vanilla klipper.   I would need to update the nozzle mcu with a new boot loader, which I have not got to as yet, and disable the mcu_update service as well.
 
 ### Guppy Screen
 
