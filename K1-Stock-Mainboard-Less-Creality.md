@@ -26,8 +26,7 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-upda
 
 ## Get my repo
 
-So I have some files locally that you can make use of without actually using my installation script directly, so lets 
-get that cloned first:
+A few config files, the moonraker-env.tar.gz and nginx.tar.gz are available in my repo, refer to the readme.md for where I got those files from.
 
 ```
 git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
@@ -38,8 +37,8 @@ sync
 
 ```
 git clone https://github.com/Arksine/moonraker /usr/data/moonraker
-cp S56moonraker_service /etc/init.d/
-cp moonraker.conf /usr/data/printer_data/config/
+cp /usr/data/k1/S56moonraker_service /etc/init.d/
+cp /usr/data/k1/moonraker.conf /usr/data/printer_data/config/
 tar -zxf moonraker-env.tar.gz -C /usr/data/
 /etc/init.d/S56moonraker_service start
 sync
@@ -48,10 +47,9 @@ sync
 ## Install Nginx
 
 ```
-cd /usr/data/k1/
 tar -zxf nginx.tar.gz -C /usr/data/
-cp nginx.conf /usr/data/nginx/nginx/
-cp S50nginx_service /etc/init.d/
+cp /usr/data/k1/nginx.conf /usr/data/nginx/nginx/
+cp /usr/data/k1/S50nginx_service /etc/init.d/
 /etc/init.d/S50nginx_service start
 sync
 ```
@@ -61,10 +59,9 @@ sync
 Grab fluidd 1.29.1 being the latest available
 
 ```
-curl -L "https://github.com/fluidd-core/fluidd/releases/download/v1.29.1/fluidd.zip" -O /usr/data/fluidd.zip
+/usr/data/pellcorp/curl -s -L "https://github.com/fluidd-core/fluidd/releases/download/v1.30.0/fluidd.zip" -o /usr/data/fluidd.zip
 unzip -qd /usr/data/fluidd /usr/data/fluidd.zip
 rm /usr/data/fluidd.zip
-cp install/fluidd.cfg /usr/data/printer_data/config/
 sync
 ```
 
