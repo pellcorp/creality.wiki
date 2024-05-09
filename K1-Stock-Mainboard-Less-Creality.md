@@ -6,6 +6,13 @@ DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DRAFT DR
 
 Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), guppyscreen, a more recent version of klipper and no creality gcode!
 
+# Assumptions
+
+I have made the assumption that you have your Microprove, Bltouch or CrTouch already mounted on your printer, and connected to the toolhead board with the right connector, if you need more help with that, you can take a look at one of these guides:
+
+- https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2
+- https://github.com/pellcorp/creality/wiki/K1-Bltouch
+
 # Precautions
 
 If you have physically installed your probe already, be aware that until the point where we configure it in the last few steps, the printer will be using the prtouch, this is really only an issue if you have mounted your probe on the back of your print head, if you have done that, you may actually damage it as part of the first few steps, because the printer will be doing homing and such!!
