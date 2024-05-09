@@ -8,10 +8,14 @@ Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work
 
 # Assumptions
 
-I have made the assumption that you have your Microprobe, Bltouch or CrTouch already mounted on your printer, and connected to the toolhead board with the right connector, if you need more help with that, you can take a look at one of these guides:
+I have made the assumption that you have physically mounted Microprobe, Bltouch or CrTouch and connected it to the toolhead board with the right cable.
+
+If you need more help with that, you can take a look at one of these guides:
 
 - https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2
 - https://github.com/pellcorp/creality/wiki/K1-Bltouch
+
+I assume that you will factory reset your printer immediately before following this guide!!!!!!!!
 
 # Precautions
 
