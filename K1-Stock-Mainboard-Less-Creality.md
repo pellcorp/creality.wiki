@@ -50,6 +50,9 @@ sync
 
 ## Install Moonraker
 
+**IMPORTANT:** The moonraker.conf file references fluidd, klipper and fluidd-config in the update manager section,
+so until those are all installed, moonraker may report errors!
+
 ```
 git clone https://github.com/Arksine/moonraker /usr/data/moonraker
 cp /usr/data/pellcorp/k1/S56moonraker_service /etc/init.d/
