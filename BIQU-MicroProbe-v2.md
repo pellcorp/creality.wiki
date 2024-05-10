@@ -38,13 +38,13 @@ Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LI
 
 ![image-2.png](image/image-2.png)
 
-## Installation
-
-### Gotchas
+## Gotchas
 
 If you are on a recent version of the firmware there is actually a limitation (aka bug) in the service that drives the K1 display, it will crash if you have a mesh named 'default', with a mesh larger than 6x6, you can work around this by naming your mesh something other than default.
 
 Or you can install guppyscreen :-)
+
+## Installation
 
 - Make sure the build plate is at a low position, to allow a safe probe trigger test after installation of the probe.
 - Add/update Klippy modules. Some of them may already be present in the Creality firmware. Updating them will give you the latest functionality.
