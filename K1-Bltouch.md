@@ -205,8 +205,12 @@ Comment out the **CX_NOZZLE_CLEAR** in the **START_PRINT** gcode macro.
 
 ### Guilouz KAMP
 
-There appears to be an issue if you enable Guilouz KAMP feature, as that feature has a different START_PRINT macro that uses the `CX_ROUGH_G28` and `CX_NOZZLE_CLEAR`.  Further investigation is required to thoroughly investigate this, and the guide will be updated
-as soon as I have a clearer picture of what changes are required.
+There appears to be an issue if you enable Guilouz KAMP feature, as that feature has a different START_PRINT macro that uses the `CX_ROUGH_G28` and `CX_NOZZLE_CLEAR`.
+
+Further investigation is required to thoroughly investigate this, and the guide will be updated
+as soon as I have a clearer picture of what changes are required!!!
+
+### Nozzle Cleaning Fan Control
 
 if you applied the fan control feature from Guilouz script, you now need to comment it out :-)
 
