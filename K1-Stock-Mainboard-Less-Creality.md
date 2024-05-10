@@ -24,8 +24,10 @@ I assume that you will factory reset your printer immediately before following t
 
 If you have physically installed your probe already, be aware that until the point where we configure it in the last few steps, the printer will be using the prtouch, this is really only an issue if you have mounted your probe on the back of your print head, if you have done that, you may actually damage it as part of the first few steps, because the printer will be doing homing and such!!
 
+## Skip first time setup
+
 You can use this procedure to skip the first time setup after a factory reset:
-https://wiki.creality.com/en/k1-flagship-series/k1-max/troubleshooting/K1-Max-Skip-the-Startup-Self-Check
+https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#skip-the-startup-self-check
 
 # The steps
 
