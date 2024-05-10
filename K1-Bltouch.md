@@ -2,6 +2,12 @@
 
 The K1 has a cr touch mount point and a lidar mount point and a port on the nozzle pcb for a touch probe.  With a 3d print you can mount a crtouch or a bltouch on the back, there is also a mount point to mount a crtouch on the side, I am sure the existing model could be remixed for bltouch as well.
 
+# Gotchas
+
+If you are on a recent version of the firmware there is actually a limitation (aka bug) in the service that drives the K1 display, it will crash if you have a mesh named 'default', with a mesh larger than 6x6, you can work around this by naming your mesh something other than default.
+
+Or you can install guppyscreen :-)
+
 # Why would you do this?
 
 By default on a k1, the nozzle and strain guages are used for leveling.  In order to do accurate leveling, you need to heat the nozzle up, wipe the nozzle, cool the nozzle down so it does not ooze and then do the leveling.    This process takes a long time, and I suspect the cooler nozzle might actually lead to some discrepancies in the leveling data too.   
