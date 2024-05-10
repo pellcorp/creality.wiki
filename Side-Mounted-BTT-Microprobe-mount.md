@@ -4,6 +4,10 @@ Mr.Ferro (aka Starcom) has started a discord channel for the bltouch / btt micro
 
 [FAQ_v1.1_-_Use_microprobe_for_K1_EN-1.pdf](downloads/FAQ_v1.1_-_Use_microprobe_for_K1_EN-1.pdf)
 
+### Addendum
+
+In the PDF in step 16, there is an mistake in the document, the orcaslicer start print macro provided, makes it look like the BED_TEMP must be on a new line, this is wrong, the BED_TEMP= bit must be on the same line as the rest of the START_PRINT macro, most likely just a auto line wrap issue, but something to be aware of.
+
 ## Model
 
 Mr.Ferro (aka Starcom) has released the model to printables:
