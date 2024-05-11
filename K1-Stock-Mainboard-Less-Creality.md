@@ -126,39 +126,9 @@ sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/bal
 
 **Source:** https://github.com/ballaswag/guppyscreen?tab=readme-ov-file
 
-## Install Vanilla Klipper
-
-I have a fork of klipper which is kept up to date with upstream, plus it has a mcu.py fix for a timeout and has the latest firmware files copied from https://github.com/K1-Klipper/klipper/tree/master/fw/K1.
-
-The following command will install updated klipper:
-
-```
-git clone https://github.com/pellcorp/klipper.git /usr/data/klipper || exit $?
-mv /usr/share/klipper /usr/data/backup/
-mv /usr/data/printer_data/config/sensorless.cfg /usr/data/backup/
-ln -s /usr/data/klipper /usr/share/
-cp /usr/data/pellcorp/k1/sensorless.cfg /usr/data/printer_data/config/
-mv /etc/init.d/S55klipper_service /usr/data/backup/
-cp /usr/data/pellcorp/k1/S55klipper_service /etc/init.d/
-/usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
-```
-
-**IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
-
-**Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
-
-### printer.cfg changes
-
-You must disable the following sections:
-
-- [bl24c16f]
-- [mcu leveling_mcu]
-- [prtouch_v2]
-- [bedmesh]
-
-**Note:** We will configure the btt microprobe later on, but the bedmesh config must be disabled now, as vanilla klipper will barf.
-
 ## Setup Probe
+
+We want to setup the basics for the probe before updating the the vanilla klipper to remove all the creality crap which will cause vanilla klipper to barf
 
 ### Microbrobe
 
@@ -251,6 +221,35 @@ cp /usr/data/pellcorp/k1/custom_gcode.cfg /usr/data/printer_data/config
 ```
 
 Add a `[include custom_gcode.cfg]` to printer.cfg
+
+
+## Install Vanilla Klipper
+
+I have a fork of klipper which is kept up to date with upstream, plus it has a mcu.py fix for a timeout and has the latest firmware files copied from https://github.com/K1-Klipper/klipper/tree/master/fw/K1.
+
+The following command will install updated klipper:
+
+```
+git clone https://github.com/pellcorp/klipper.git /usr/data/klipper || exit $?
+mv /usr/share/klipper /usr/data/backup/
+mv /usr/data/printer_data/config/sensorless.cfg /usr/data/backup/
+ln -s /usr/data/klipper /usr/share/
+cp /usr/data/pellcorp/k1/sensorless.cfg /usr/data/printer_data/config/
+mv /etc/init.d/S55klipper_service /usr/data/backup/
+cp /usr/data/pellcorp/k1/S55klipper_service /etc/init.d/
+/usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
+```
+
+**IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
+
+**Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
+
+### printer.cfg changes
+
+You must disable the following sections:
+
+- [bl24c16f]
+- [mcu leveling_mcu]
 
 ## Disable a few more services
 
