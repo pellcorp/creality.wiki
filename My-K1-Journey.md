@@ -139,26 +139,8 @@ Refer to `install_fluid` functions in my install.sh script.
 
 ## Install K1 Klipper
 
-The https://github.com/k1-klipper/klipper is an mostly up to date with vanilla klipper version of klipper that also includes
-creality specific code.
-
-Refer to the `install_klipper` function in my install.sh script.   This actually uses a pellcorp fork of my K1-Klipper, because I wanted to make sure as part of my automated installation script that I don't install a later version of klipper that might be incompatible.   My fork also applies the bltouch TRSYNC_TIMEOUT hack to `/usr/share/klipper/klippy/mcu.py`.   In my fork I also delete the prtouch so and related python files just to make sure they are not loaded.
-
-I could actually switch to a version of vanilla klipper at the same feature level as the K1-Klipper, because I already installed the latest nozzle firmware, but for now that seems like extra work for no reason.
-
-### Flashing Nozzle MCU with updated version of klipper
-
-All firmware flashed to nozzle mcu must be built using the https://github.com/CrealityOfficial/K1_Series_Klipper.  
-
-The MCU must be updated any time there is a change in interface between Klipper C code that is flashed to MCUs and the python code of klippy.
-
-The creality bootloader deployed to the nozzle mcu validates that the firmware being flashed is built from the k1 version of klipper.  
-
-This means that whenever changes to upstream klipper are incompatible with Creality's version of klipper, there is a painful process to cherry
-pick any C code over to creality version of klipper and then build the firmware using make menuconfig, this can only work 
-for so long before its impossible to accomplish.
-
-The mcu_update service that runs as part of the K1 checks the klipper fw directory for any newer versions of firmware and automatically flashes the relevant MCU, this is what happens initially when you migrate from using Creality Klipper to the K1-Klipper github repo.
+I am migrating to as close to vanilla klipper as I can, since k1-klipper repo has been archived, I am working on it here:
+https://github.com/pellcorp/klipper/wiki/Building-Klipper
 
 ### Guppy Screen
 
