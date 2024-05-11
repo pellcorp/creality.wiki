@@ -80,6 +80,7 @@ sync
 **IMPORTANT:** We are starting nginx after installing fluidd, otherwise nginx may fail to start because the nginx.conf file references /usr/data/fluidd directory for port 80.
 
 ```
+mkdir -p /usr/data/fluidd 
 /usr/data/pellcorp/k1/curl -s -L "https://github.com/fluidd-core/fluidd/releases/download/v1.30.0/fluidd.zip" -o /usr/data/fluidd.zip
 unzip -qd /usr/data/fluidd /usr/data/fluidd.zip
 rm /usr/data/fluidd.zip
