@@ -297,6 +297,13 @@ If you get this error:
 
 You have not disabled the `[bl24c16f]` section!
 
+### Warnings
+
+If you get this warning:
+![image](https://github.com/pellcorp/creality/assets/274990/d75f92e0-2cd7-4b19-afa8-7aec94a223fd)
+
+Disable the `max_accel_to_decel` in the `[printer]` section.
+
 ## Disable a few more services
 
 In addition to the services that installing guppy screen got rid of, its possible to get rid of a few more, so far I have got rid of:
