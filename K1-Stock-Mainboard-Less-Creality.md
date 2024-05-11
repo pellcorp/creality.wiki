@@ -63,7 +63,6 @@ git clone https://github.com/Arksine/moonraker /usr/data/moonraker
 cp /usr/data/pellcorp/k1/S56moonraker_service /etc/init.d/
 cp /usr/data/pellcorp/k1/moonraker.conf /usr/data/printer_data/config/
 tar -zxf /usr/data/pellcorp/k1/moonraker-env.tar.gz -C /usr/data/
-/etc/init.d/S56moonraker_service start
 sync
 ```
 
@@ -112,6 +111,14 @@ variable_custom_park_y   : 205.0  ; custom y position; value must be within your
 variable_custom_park_dz   : 50.0   ; custom dz value; the value in mm to lift the nozzle when move to park position
 variable_park_at_cancel   : True ; allow to move the toolhead to park while execute CANCEL_PRINT [True/False]
 gcode:
+```
+
+## Start moonraker
+
+We must wait until Fluidd and Fluidd Config are installed before starting moonraker, otherwise its going to crap itself.
+
+```
+/etc/init.d/S56moonraker_service start
 ```
 
 ## Install Guppyscreen
