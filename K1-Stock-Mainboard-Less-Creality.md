@@ -62,7 +62,7 @@ so until those are all installed, moonraker may report errors!
 git clone https://github.com/Arksine/moonraker /usr/data/moonraker
 cp /usr/data/pellcorp/k1/S56moonraker_service /etc/init.d/
 cp /usr/data/pellcorp/k1/moonraker.conf /usr/data/printer_data/config/
-tar -zxf moonraker-env.tar.gz -C /usr/data/
+tar -zxf /usr/data/pellcorp/k1/moonraker-env.tar.gz -C /usr/data/
 /etc/init.d/S56moonraker_service start
 sync
 ```
