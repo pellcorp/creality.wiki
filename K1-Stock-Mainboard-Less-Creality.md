@@ -241,9 +241,7 @@ Finally because we are not using the creality gcode, we need to provide START_PR
 ```
 cp /usr/data/pellcorp/k1/custom_gcode.cfg /usr/data/printer_data/config
 ```
-
 Add a `[include custom_gcode.cfg]` to printer.cfg
-
 
 ## Install Vanilla Klipper
 
@@ -269,6 +267,10 @@ cp /usr/data/guppyscreen/k1_mods/calibrate_shaper_config.py /usr/data/klipper/kl
 /usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
 sync
 ```
+
+### Printer.cfg change
+
+You need to disable the `square_corner_max_velocity` setting in the `[printer]` section.
 
 **IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
 
