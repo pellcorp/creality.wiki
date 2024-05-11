@@ -269,6 +269,11 @@ sync
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
+If you get this error:
+![image](https://github.com/pellcorp/creality/assets/274990/53a669b3-7b35-4550-bfbb-28fa5347b661)
+
+You have not disabled the prtouch2 section!
+
 TODO - need to describe how to verify that firmware was updated
 
 ### printer.cfg changes
