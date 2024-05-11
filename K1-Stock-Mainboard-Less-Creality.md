@@ -115,11 +115,11 @@ gcode:
 
 ## Start services
 
-Moonraker, Nginx and Fluidd are ready to be started now
+Moonraker is ready to be started now, nginx can't be started until the creality services are stopped.
 
 ```
 /etc/init.d/S56moonraker_service start
-/etc/init.d/S50nginx_service start
+
 ```
 
 ## Install Guppyscreen
@@ -133,6 +133,12 @@ sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/bal
 **IMPORTANT:** Do NOT ignore errors from this installer, if it falls over, its possible it could brick your K1 if the ssh service for instance was not enabled!!!!
 
 **Source:** https://github.com/ballaswag/guppyscreen?tab=readme-ov-file
+
+## Start NGINX
+
+```
+/etc/init.d/S50nginx_service start
+```
 
 ## Setup Probe
 
