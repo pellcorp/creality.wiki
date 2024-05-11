@@ -261,6 +261,9 @@ ln -s /usr/data/klipper /usr/share/
 cp /usr/data/pellcorp/k1/sensorless.cfg /usr/data/printer_data/config/
 mv /etc/init.d/S55klipper_service /usr/data/backup/
 cp /usr/data/pellcorp/k1/S55klipper_service /etc/init.d/
+ln -sf /usr/data/guppyscreen//k1_mods/guppy_module_loader.py /usr/data/klipper/klippy/extras/guppy_module_loader.py
+ln -sf /usr/data/guppyscreen//k1_mods/guppy_config_helper.py /usr/data/klipper/klippy/extras/guppy_config_helper.py
+ln -sf /usr/data/guppyscreen//k1_mods/tmcstatus.py /usr/data/klipper/klippy/extras/tmcstatus.py
 /usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
 sync
 ```
