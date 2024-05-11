@@ -147,6 +147,12 @@ cp /usr/data/pellcorp/k1/S55klipper_service /etc/init.d/
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
+### printer.cfg changes
+
+You must disable the following sections:
+
+- [bl24c16f]
+
 ## Setup Probe
 
 ### Microbrobe
