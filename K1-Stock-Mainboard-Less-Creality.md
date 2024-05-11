@@ -268,26 +268,34 @@ cp /usr/data/guppyscreen/k1_mods/calibrate_shaper_config.py /usr/data/klipper/kl
 sync
 ```
 
+**IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
+
+**Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
+
 ### Printer.cfg change
 
 You need to disable the `square_corner_max_velocity` setting in the `[printer]` section.
 
-**IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
+You must disable the following sections:
 
-**Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
+- [bl24c16f]
+
+### Verify Firmware updated
+
+TODO - need to describe how to verify that firmware was updated
+
+### Errors
 
 If you get this error:
 ![image](https://github.com/pellcorp/creality/assets/274990/53a669b3-7b35-4550-bfbb-28fa5347b661)
 
 You have not disabled the prtouch2 section!
 
-TODO - need to describe how to verify that firmware was updated
+If you get this error:
 
-### printer.cfg changes
+![image](https://github.com/pellcorp/creality/assets/274990/e7b06c69-538d-429f-9989-0e5ab5beee84)
 
-You must disable the following sections:
-
-- [bl24c16f]
+You have not disabled the `[bl24c16f]` section!
 
 ## Disable a few more services
 
