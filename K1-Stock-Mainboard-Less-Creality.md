@@ -152,6 +152,7 @@ cp /usr/data/pellcorp/k1/S55klipper_service /etc/init.d/
 You must disable the following sections:
 
 - [bl24c16f]
+- [mcu leveling_mcu]
 
 ## Setup Probe
 
@@ -190,8 +191,6 @@ Add a `[include bltouch.cfg]` in printer.cfg
 For microprobe, bltouch and crtouch, you must remove the following sections:
 
 - [prtouch_v2]
-- [mcu leveling_mcu]
-- [bl24c16f]
 - [bedmesh]
 
 ### Replacements for printer.cfg
