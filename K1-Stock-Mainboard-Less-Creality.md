@@ -180,6 +180,7 @@ Add a `[include bltouch.cfg]` in printer.cfg
 
 For microprobe, bltouch and crtouch, you must remove the following sections:
 
+- [mcu leveling_mcu]
 - [prtouch_v2]
 - [bedmesh]
 
@@ -265,7 +266,6 @@ cp /usr/data/pellcorp/k1/S55klipper_service /etc/init.d/
 You must disable the following sections:
 
 - [bl24c16f]
-- [mcu leveling_mcu]
 
 ## Disable a few more services
 
