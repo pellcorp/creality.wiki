@@ -153,6 +153,10 @@ You must disable the following sections:
 
 - [bl24c16f]
 - [mcu leveling_mcu]
+- [prtouch_v2]
+- [bedmesh]
+
+**Note:** We will configure the btt microprobe later on, but the bedmesh config must be disabled now, as vanilla klipper will barf.
 
 ## Setup Probe
 
