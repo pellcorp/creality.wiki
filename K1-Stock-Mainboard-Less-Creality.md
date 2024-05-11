@@ -144,7 +144,13 @@ sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/bal
 
 ## Setup Probe
 
-We want to setup the basics for the probe before updating the the vanilla klipper to remove all the creality crap which will cause vanilla klipper to barf
+**Note:** If you restart klipper before installing vanilla klipper below, you will get this error:
+
+```
+{"code": "key335", "msg": "Option 'z_offset' in section 'probe' must be specified\n\nOnce the underlying issue is corrected, use the \"RESTART\"\ncommand to reload the config and restart the host software.\nPrinter is halted\n", "values": ["z_offset", "probe"]}
+```
+
+This is expected, it will go away when we install updated klipper next
 
 ### Microbrobe
 
@@ -247,7 +253,9 @@ I have a fork of klipper which is kept up to date with upstream, plus it has a m
 The following command will install updated klipper:
 
 ```
-git clone https://github.com/pellcorp/klipper.git /usr/data/klipper || exit $?
+git clone https://github.com/pellcorp/klipper.git /usr/data/klipper
+cd /usr/data/klipper
+git switch jp_k1_klipper
 mv /usr/share/klipper /usr/data/backup/
 mv /usr/data/printer_data/config/sensorless.cfg /usr/data/backup/
 ln -s /usr/data/klipper /usr/share/
