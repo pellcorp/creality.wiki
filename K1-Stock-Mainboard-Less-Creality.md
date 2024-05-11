@@ -268,6 +268,9 @@ cp /usr/data/guppyscreen/k1_mods/calibrate_shaper_config.py /usr/data/klipper/kl
 sync
 ```
 
+**NOTE:** The commands above guppy related are because guppy copies stuff into klipper and we installed guppyscreen before
+updating klipper, so we need to copy or soft link those files again.
+
 **IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
