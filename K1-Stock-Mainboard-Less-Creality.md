@@ -113,13 +113,12 @@ variable_park_at_cancel   : True ; allow to move the toolhead to park while exec
 gcode:
 ```
 
-## Start services
+## Start moonraker
 
-Moonraker is ready to be started now, nginx can't be started until the creality services are stopped.
+Moonraker is ready to be started now, nginx can't be started until the creality services are stopped when guppyscreen is installed.
 
 ```
 /etc/init.d/S56moonraker_service start
-
 ```
 
 ## Install Guppyscreen
