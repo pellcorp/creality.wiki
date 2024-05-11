@@ -69,7 +69,7 @@ sync
 ## Install Nginx
 
 ```
-tar -zxf nginx.tar.gz -C /usr/data/
+tar -zxf /usr/data/pellcorp/k1/nginx.tar.gz -C /usr/data/
 cp /usr/data/pellcorp/k1/nginx.conf /usr/data/nginx/nginx/
 cp /usr/data/pellcorp/k1/S50nginx_service /etc/init.d/
 sync
