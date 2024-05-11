@@ -84,7 +84,6 @@ sync
 unzip -qd /usr/data/fluidd /usr/data/fluidd.zip
 rm /usr/data/fluidd.zip
 sync
-/etc/init.d/S50nginx_service start
 ```
 
 #### Fluid Config
@@ -113,12 +112,13 @@ variable_park_at_cancel   : True ; allow to move the toolhead to park while exec
 gcode:
 ```
 
-## Start moonraker
+## Start services
 
-We must wait until Fluidd and Fluidd Config are installed before starting moonraker, otherwise its going to crap itself.
+Moonraker, Nginx and Fluidd are ready to be started now
 
 ```
 /etc/init.d/S56moonraker_service start
+/etc/init.d/S50nginx_service start
 ```
 
 ## Install Guppyscreen
