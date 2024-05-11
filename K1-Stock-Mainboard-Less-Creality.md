@@ -124,7 +124,9 @@ Moonraker is ready to be started now, nginx can't be started until the creality 
 
 ## Install Guppyscreen
 
-The following command can be used to install guppyscreen, you will be prompted to disable creality services, you should confirm that.
+The following command can be used to install guppyscreen, you will be prompted to Disable all Creality Services, make sure you say y!
+
+![image](https://github.com/pellcorp/creality/assets/274990/83a329e0-7b51-4e18-bbfc-d607d795ad94)
 
 ```
 sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/ballaswag/guppyscreen/main/installer.sh)"
