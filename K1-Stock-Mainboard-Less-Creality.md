@@ -125,6 +125,7 @@ cp /usr/data/pellcorp/k1/S55klipper_service /etc/init.d/
 /usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
 sync
 ```
+**NOTE:** The sensorless.cfg is copied from `https://github.com/K1-Klipper/installer_script_k1_and_max/blob/main/sensorless.cfg`, but has been slightly modified to position the microprobe in the middle of the bed for z home.
 
 **IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
 
