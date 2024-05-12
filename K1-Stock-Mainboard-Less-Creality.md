@@ -121,6 +121,53 @@ Moonraker is ready to be started now, nginx can't be started until the creality 
 /etc/init.d/S56moonraker_service start
 ```
 
+
+## Install Vanilla Klipper
+
+I have a fork of klipper which is kept up to date with upstream, plus it has a mcu.py fix for a timeout and has the latest firmware files copied from https://github.com/K1-Klipper/klipper/tree/master/fw/K1.
+
+The following command will install updated klipper:
+
+```
+git clone https://github.com/pellcorp/klipper.git /usr/data/klipper
+cd /usr/data/klipper
+git switch jp_k1_klipper
+mv /usr/share/klipper /usr/data/backup/
+mv /usr/data/printer_data/config/sensorless.cfg /usr/data/backup/
+ln -s /usr/data/klipper /usr/share/
+cp /usr/data/pellcorp/k1/sensorless.cfg /usr/data/printer_data/config/
+mv /etc/init.d/S55klipper_service /usr/data/backup/
+cp /usr/data/pellcorp/k1/S55klipper_service /etc/init.d/
+/usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
+sync
+```
+
+**IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
+
+After the power cycle you can confirm that the firmware was updated to the nozzle correctly, you need to:
+
+```
+cat /tmp/mcu_update.log
+```
+
+It should show a final line of "Fw update success!"
+
+Not sure if this is relevant after the first time you install the updated klipper firmware as the nozzle will already be up to date, honestly the best way to tell if the firmware is up to date, is if there are no errors from moonraker!
+
+**Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
+
+### Printer.cfg change
+
+You need to disable the `square_corner_max_velocity` setting in the `[printer]` section, and disable the entire `[bl24c16f]` section.
+- [bl24c16f]
+
+You can make the changes via command line thus, fluidd is not working as yet, because we have not disabled the creality web services and nginx config is supposted to listen on port 80, so we need to make the changes from the command line.
+
+```
+sed -i '/^\[bl24c16f\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
+sed -i '/^square_corner_max_velocity: 200.0$/d' /usr/data/printer_data/config/printer.cfg
+```
+
 ## Install Guppyscreen
 
 The following command can be used to install guppyscreen, you will be prompted to Disable all Creality Services, make sure you say y!
@@ -129,6 +176,7 @@ The following command can be used to install guppyscreen, you will be prompted t
 
 ```
 sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/ballaswag/guppyscreen/main/installer.sh)"
+/usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
 ```
 
 **IMPORTANT:** Do NOT ignore errors from this installer, if it falls over, its possible it could brick your K1 if the ssh service for instance was not enabled!!!!
@@ -242,56 +290,6 @@ Finally because we are not using the creality gcode, we need to provide START_PR
 cp /usr/data/pellcorp/k1/custom_gcode.cfg /usr/data/printer_data/config
 ```
 Add a `[include custom_gcode.cfg]` to printer.cfg
-
-## Install Vanilla Klipper
-
-I have a fork of klipper which is kept up to date with upstream, plus it has a mcu.py fix for a timeout and has the latest firmware files copied from https://github.com/K1-Klipper/klipper/tree/master/fw/K1.
-
-The following command will install updated klipper:
-
-```
-git clone https://github.com/pellcorp/klipper.git /usr/data/klipper
-cd /usr/data/klipper
-git switch jp_k1_klipper
-mv /usr/share/klipper /usr/data/backup/
-mv /usr/data/printer_data/config/sensorless.cfg /usr/data/backup/
-ln -s /usr/data/klipper /usr/share/
-cp /usr/data/pellcorp/k1/sensorless.cfg /usr/data/printer_data/config/
-mv /etc/init.d/S55klipper_service /usr/data/backup/
-cp /usr/data/pellcorp/k1/S55klipper_service /etc/init.d/
-ln -sf /usr/data/guppyscreen/k1_mods/guppy_module_loader.py /usr/data/klipper/klippy/extras/guppy_module_loader.py
-ln -sf /usr/data/guppyscreen/k1_mods/guppy_config_helper.py /usr/data/klipper/klippy/extras/guppy_config_helper.py
-ln -sf /usr/data/guppyscreen/k1_mods/tmcstatus.py /usr/data/klipper/klippy/extras/tmcstatus.py
-cp /usr/data/guppyscreen/k1_mods/gcode_shell_command.py /usr/data/klipper/klippy/extras/gcode_shell_command.py
-cp /usr/data/guppyscreen/k1_mods/calibrate_shaper_config.py /usr/data/klipper/klippy/extras/calibrate_shaper_config.py
-/usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
-sync
-```
-
-**NOTE:** The commands above guppy related are because guppy copies stuff into klipper and we installed guppyscreen before
-updating klipper, so we need to copy or soft link those files again.
-
-**IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
-
-After the power cycle you can confirm that the firmware was updated to the nozzle correctly, you need to:
-
-```
-cat /tmp/mcu_update.log
-```
-
-It should show a final line of "Fw update success!"
-
-Not sure if this is relevant after the first time you install the updated klipper firmware as the nozzle will already be up to date, honestly the best way to tell if the firmware is up to date, is if there are no errors from moonraker!
-
-**Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
-
-### Printer.cfg change
-
-You need to disable the `square_corner_max_velocity` setting in the `[printer]` section.
-
-You must disable the following sections:
-
-- [bl24c16f]
 
 ### Errors
 
