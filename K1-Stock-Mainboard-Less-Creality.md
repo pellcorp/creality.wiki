@@ -48,6 +48,7 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-upda
 A few config files, the moonraker-env.tar.gz and nginx.tar.gz are available in my repo, refer to the readme.md for where I got those files from.
 
 ```
+git config --global http.sslVerify false
 git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
 mkdir -p /usr/data/backup
 sync
@@ -273,6 +274,16 @@ updating klipper, so we need to copy or soft link those files again.
 
 **IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
 
+After the power cycle you can confirm that the firmware was updated to the nozzle correctly, you need to:
+
+```
+cat /tmp/mcu_update.log
+```
+
+It should show a final line of "Fw update success!"
+
+Not sure if this is relevant after the first time you install the updated klipper firmware as the nozzle will already be up to date, honestly the best way to tell if the firmware is up to date, is if there are no errors from moonraker!
+
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
 ### Printer.cfg change
@@ -282,10 +293,6 @@ You need to disable the `square_corner_max_velocity` setting in the `[printer]` 
 You must disable the following sections:
 
 - [bl24c16f]
-
-### Verify Firmware updated
-
-TODO - need to describe how to verify that firmware was updated
 
 ### Errors
 
