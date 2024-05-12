@@ -84,22 +84,6 @@ rm /usr/data/fluidd.zip
 sync
 ```
 
-#### Fluid Config
-
-```
-git clone https://github.com/fluidd-core/fluidd-config.git /usr/data/fluidd-config
-ln -sf /usr/data/fluidd-config/fluidd.cfg /usr/data/printer_data/config/fluidd.cfg
-sync
-```
-
-You need to add an include to printer.cfg:
-
-```
-[include fluidd.cfg]
-```
-
-**TODO:** It should be possible to configure moonraker update manager to automatically update the fluidd config macros, but the right combination of moonraker.conf steps escapes me for the moment.
-
 ## Start moonraker
 
 Moonraker is ready to be started now, nginx can't be started until the creality services are stopped when guppyscreen is installed.
@@ -174,6 +158,22 @@ sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/bal
 ```
 /etc/init.d/S50nginx_service start
 ```
+
+#### Fluid Config
+
+```
+git clone https://github.com/fluidd-core/fluidd-config.git /usr/data/fluidd-config
+ln -sf /usr/data/fluidd-config/fluidd.cfg /usr/data/printer_data/config/fluidd.cfg
+sync
+```
+
+You need to add an include to printer.cfg:
+
+```
+[include fluidd.cfg]
+```
+
+**TODO:** It should be possible to configure moonraker update manager to automatically update the fluidd config macros, but the right combination of moonraker.conf steps escapes me for the moment.
 
 ## Setup Probe
 
