@@ -73,6 +73,7 @@ wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/
 - Remove/comment out [prtouch_v2] and [bed_mesh] config sections in printer.cfg
 - Add the following config sections to printer.cfg. A copy-paste of this config should work for a Microprobe v2 on a Creality K1/Max motherboard. Please note that only one probe device can be configured at a time (remove any other bltouch, probe, cartographer, ... configurations).
 
+Probe configuration for all K1 series printers:
 ```
 [probe]
 # Use only one pin line and comment out the other one
@@ -93,7 +94,27 @@ activate_gcode:
   G4 P500
 deactivate_gcode:
   PROBE_UP
+```
+- Replace/update the mesh config sections in printer.cfg.
 
+Mesh configuration for **K1/K1C/...** printers with bed size 220x220:
+```
+[bed_mesh]
+#speed: 150
+speed: 20
+mesh_min: 5,5
+mesh_max: 184,215
+probe_count: 10,10
+fade_start: 1.0
+fade_end: 10.0
+adaptive_margin: 5     # needed for native Klipper adaptive mesh (update bed_mesh.py file or comment out)
+horizontal_move_z: 5   # how high will the head rise between probing points
+algorithm: bicubic
+bicubic_tension: 0.5
+```
+
+Mesh configuration for **K1 Max** with bed size 300x300mm:
+```
 [bed_mesh]
 #speed: 150
 speed: 20
@@ -102,6 +123,7 @@ mesh_max: 262,295
 probe_count: 15,15
 fade_start: 1.0
 fade_end: 10.0
+adaptive_margin: 5     # needed for native Klipper adaptive mesh (update bed_mesh.py file or comment out)
 horizontal_move_z: 5   # how high will the head rise between probing points
 algorithm: bicubic
 bicubic_tension: 0.5
