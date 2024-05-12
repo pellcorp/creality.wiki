@@ -302,4 +302,4 @@ I am sure there are a few more than can be disabled.
 
 # Emergency Factory Reset
 
-The `custom_gcode.cfg` has a `EMERGENCY_FACTORY_RESET` macro you can trigger from guppy screen if for some reason you lock yourself out of SSH, but for this macro to work correctly you must have not disabled the wipe data service, and you must have cloned my repo to /usr/data/pellcorp!
+The `custom_gcode.cfg` has a `EMERGENCY_FACTORY_RESET` macro you can trigger from guppy screen if for some reason you lock yourself out of SSH, but for this macro to work correctly you must have not disable the wipe data service, and you must have cloned my repo to /usr/data/pellcorp!
