@@ -98,6 +98,8 @@ You need to add an include to printer.cfg:
 [include fluidd.cfg]
 ```
 
+**TODO:** It should be possible to configure moonraker update manager to automatically update the fluidd config macros, but the right combination of moonraker.conf steps escapes me for the moment.
+
 ## Start moonraker
 
 Moonraker is ready to be started now, nginx can't be started until the creality services are stopped when guppyscreen is installed.
