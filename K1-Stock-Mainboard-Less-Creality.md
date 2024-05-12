@@ -113,6 +113,8 @@ sync
 ```
 **NOTE:** The sensorless.cfg is copied from `https://github.com/K1-Klipper/installer_script_k1_and_max/blob/main/sensorless.cfg`, but has been slightly modified to position the microprobe in the middle of the bed for z home.
 
+DO NOT POWER CYCLE UNTIL GUPPYSCREEN IS INSTALLED, I JUST BRICKED MY PRINTER AS DISPLAY SERVER DOES NOT START AND SO DOES NOT START SSH EITHER!!!!!!!
+
 **IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
 
 After the power cycle you can confirm that the firmware was updated to the nozzle correctly, you need to:
