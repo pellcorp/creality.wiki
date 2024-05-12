@@ -159,7 +159,6 @@ Not sure if this is relevant after the first time you install the updated klippe
 ### Printer.cfg change
 
 You need to disable the `square_corner_max_velocity` setting in the `[printer]` section, and disable the entire `[bl24c16f]` section.
-- [bl24c16f]
 
 You can make the changes via command line thus, fluidd is not working as yet, because we have not disabled the creality web services and nginx config is supposted to listen on port 80, so we need to make the changes from the command line.
 
@@ -190,14 +189,6 @@ sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/bal
 ```
 
 ## Setup Probe
-
-**Note:** If you restart klipper before installing vanilla klipper below, you will get this error:
-
-```
-{"code": "key335", "msg": "Option 'z_offset' in section 'probe' must be specified\n\nOnce the underlying issue is corrected, use the \"RESTART\"\ncommand to reload the config and restart the host software.\nPrinter is halted\n", "values": ["z_offset", "probe"]}
-```
-
-This is expected, it will go away when we install updated klipper next
 
 ### Microbrobe
 
