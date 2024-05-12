@@ -101,18 +101,6 @@ You need to add an include to printer.cfg:
 [include fluidd.cfg]
 ```
 
-Need to configure fluidd via the _CLIENT_VARIABLE macro, like so:
-
-```
-[gcode_macro _CLIENT_VARIABLE]
-variable_use_custom_pos  : True  ; use custom park coordinates for x,y [True/False] 
-variable_custom_park_x   : 215.0 ; custom x position; value must be within your defined min and max of X
-variable_custom_park_y   : 205.0  ; custom y position; value must be within your defined min and max of Y
-variable_custom_park_dz   : 50.0   ; custom dz value; the value in mm to lift the nozzle when move to park position
-variable_park_at_cancel   : True ; allow to move the toolhead to park while execute CANCEL_PRINT [True/False]
-gcode:
-```
-
 ## Start moonraker
 
 Moonraker is ready to be started now, nginx can't be started until the creality services are stopped when guppyscreen is installed.
@@ -120,7 +108,6 @@ Moonraker is ready to be started now, nginx can't be started until the creality 
 ```
 /etc/init.d/S56moonraker_service start
 ```
-
 
 ## Install Vanilla Klipper
 
@@ -281,6 +268,8 @@ Finally because we are not using the creality gcode, we need to provide START_PR
 cp /usr/data/pellcorp/k1/custom_gcode.cfg /usr/data/printer_data/config
 ```
 Add a `[include custom_gcode.cfg]` to printer.cfg
+
+**Note:** The custom_gcode.cfg also has the `_CLIENT_VARIABLE` fluidd configuration macro
 
 ### Errors
 
