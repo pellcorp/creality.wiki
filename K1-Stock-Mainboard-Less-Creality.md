@@ -22,14 +22,13 @@ I assume that you will factory reset your printer immediately before following t
 
 # Precautions
 
-If you have physically installed your probe already, be aware that until the point where we configure it in the last few steps, the printer will be using the prtouch, this is really only an issue if you have mounted your probe on the back of your print head, if you have done that, you may actually damage it as part of the first few steps, because the printer will be doing homing and such!!
+If you have physically installed your probe already and its not mounted on the side, if the printer insists on doing homing at any point, its very likely you will crash your probe into the z screw at the back, this is very very bad, you can skip the first time setup that sometimes seems to be forced upon a factory reset, but other than that be sure you do NOT do any homing of the printer until after the installation is complete and the probe is configured.
 
-## Skip first time setup
+At least for the case where a first time setup process may be forced after a factory reset, you can skip this with a USB key trick, as documented here:
 
-You can use this procedure to skip the first time setup after a factory reset:
 https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#skip-the-startup-self-check
 
-# The steps
+# The Installation Steps
 
 ## Factory reset
 
