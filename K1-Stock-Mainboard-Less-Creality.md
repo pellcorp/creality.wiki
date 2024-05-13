@@ -47,7 +47,7 @@ A few config files, the moonraker-env.tar.gz and nginx.tar.gz are available in m
 git config --global http.sslVerify false
 git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
 mkdir -p /usr/data/backup
-cp /usr/data/pellcorp/k1/S99factoryreset_service /etc/init.d
+cp /usr/data/pellcorp/k1/S99factoryreset /etc/init.d
 sync
 ```
 
