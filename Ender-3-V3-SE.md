@@ -89,3 +89,10 @@ I did not have the right bolts in a couple of cases, but I think my replacements
 
 - Swapped M3x8mm SHCS bolts for M3x10mm BHCS + 2mm nut
 - Swapped M3x14mm bolts for M3x16mm with some washers
+
+## Stock screen via klipper
+
+I am still considering making use of this project to be able to use the stock screen with klipper, would require creating a custom cable to go from the screen to the rpi gpio, not sure I care enough:
+
+https://github.com/jpcurti/E3V3SE_display_klipper
+
