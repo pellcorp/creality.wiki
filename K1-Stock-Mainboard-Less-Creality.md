@@ -54,6 +54,8 @@ sync
 
 Notice that I copy in a new service `S99factoryreset` which can trigger a factory reset using a special flag file on a usb key.  If you have a file on the usb key called `emergency_factory_reset` and start the printer with this usb key plugged in, the printer will do a factory reset after it loads all the services, this is very useful to recover from a botched installation, so make sure you do this step immediately.
 
+**NOTE:** The factory reset should remove the service file, so there should not be a boot loop as a result of this!
+
 ## Install Moonraker
 
 **IMPORTANT:** The moonraker.conf file references fluidd, klipper and fluidd-config in the update manager section,
