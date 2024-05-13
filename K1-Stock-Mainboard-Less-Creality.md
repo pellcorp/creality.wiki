@@ -198,7 +198,7 @@ Add a `[include microprobe.cfg]` in printer.cfg
 
 **Note:** This configuration file assumes a microprobe is mounted on the side, you may have to tweak the `[bed_mesh], [screws_tilt_adjust], etc` for a different mount.
 
-### Bltouch or Crtouch
+### Bltouch
 
 The configuration assumes you are using this mount:
 https://www.printables.com/model/666186-creality-k1-bltouch-adapter
@@ -212,6 +212,10 @@ cp /usr/data/pellcorp/k1/bltouch.cfg /usr/data/printer_data/config/
 **Note:** This configuration file assumes a bltouch is mounted on the back of the tool head, you may have to tweak the `[bed_mesh], [screws_tilt_adjust], etc` for a different mount.
 
 Add a `[include bltouch.cfg]` in printer.cfg
+
+### CrTouch
+
+I don't have a crtouch, thus I can't really provide any guidance or a sample config file at this time.
 
 ### Removals for printer.cfg
 
