@@ -73,9 +73,9 @@ You need the bltouch.py at least, the screws_tilt_adjust.py is needed to use the
 https://www.klipper3d.org/Axis_Twist_Compensation.html
 
 ```
-wget --no-check-certificate "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/bltouch.py" -O /usr/share/klipper/klippy/extras/bltouch.py
-wget --no-check-certificate "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/screws_tilt_adjust.py" -O /usr/share/klipper/klippy/extras/screws_tilt_adjust.py
-wget --no-check-certificate "https://github.com/Klipper3d/klipper/tree/master/klippy/extras/axis_twist_compensation.py" -O /usr/share/klipper/klippy/extras/axis_twist_compensation.py
+wget --no-check-certificate "https://raw.githubusercontent.com/Klipper3d/klipper/v0.12.0/klippy/extras/bltouch.py" -O /usr/share/klipper/klippy/extras/bltouch.py
+wget --no-check-certificate "https://raw.githubusercontent.com/Klipper3d/klipper/v0.12.0/klippy/extras/screws_tilt_adjust.py" -O /usr/share/klipper/klippy/extras/screws_tilt_adjust.py
+wget --no-check-certificate "https://raw.githubusercontent.com/Klipper3d/klipper/v0.12.0/klippy/extras/axis_twist_compensation.py" -O /usr/share/klipper/klippy/extras/axis_twist_compensation.py
 ```
 
 ### Fix bltouch/crtouch timeout issue
@@ -229,7 +229,7 @@ You can enable access to klipper adaptive mesh with this command:
 
 ```
 mv bed_mesh.py bed_mesh.py.orig 
-wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/bed_mesh.py
+wget --no-check-certificate "https://raw.githubusercontent.com/Klipper3d/klipper/v0.12.0/klippy/extras/bed_mesh.py" -O /usr/share/klipper/klippy/extras/bed_mesh.py
 ```
 
 You will then need to restart klipper again, you can do this via fluidd or mainsail.
