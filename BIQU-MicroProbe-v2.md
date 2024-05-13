@@ -5,23 +5,30 @@
 
 This guide is a work in progress and tries to account for many variations in configuration files and printer hardware. Since you may have already installed other mods or have a different firmware version installed, keep in mind that your configuration files may not be exactly as this guide expects them to be. 
 
-Please note that while this guide aims to assist, no guarantees whatsoever are offered. All configuration modifications should be done with careful consideration and if not done properly may cause damage to your printer. We accept no responsibility for any errors and by continuing to use this guide you accept full responsibility for any modifications that you make. Read the related Klipper and manufacturer documentation to make informed decisions on how to integrate your BIQU MicroProbe.
+Please be aware that while this guide aims to provide assistance, it does not offer any guarantees. Any configuration modifications should be approached with caution, as improper implementation may result in damage to your printer. We do not accept responsibility for any errors. By using this guide, you accept full responsibility for any modifications you choose to make. It's recommended to thoroughly read both the Klipper and manufacturer documentation to make informed decisions on integrating your BIQU MicroProbe.
 
+## Objectives, prerequisites and assumptions
+
+This is a barebones guide focused on how to install a BIQU MicroProbe on a Creality K1 series printer. Other topics like adaptive meshing are deliberately excluded to make the guide easier to follow. For reasons of simplicity, this guide also focuses on the side mount by Mr. Ferro. Side mounts that keep the probing pin in line with the nozzle are warmly recommended since they keep the probe cooler, eliminate the need for axis twist compensation as well as protect the probe from mechanical damage after a potential future factory reset.
+
+The factory Creality PRTouch v2 implementation provides a probing accuracy of about 0.02mm. A MicroProbe has shown a probe accuracy of 0.0003mm at temperatures below 60C and 0.002mm at 100C.
+
+Your printer will need to be [rooted](https://guilouz.github.io/Creality-K1-Series/firmwares/install-and-update-rooted-firmware/#enable-root-access). This guide works best for a clean factory configuration. It can be applied to modded configurations but will require a more skilled and informed operator.
 
 ## Probe information
 Manufacturer's product listing:
 
 https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3
 
-It is not important which package you purchase. The provided mounting kits cannot be used on the K1 series of printers. Please note that the package usually does not include the 150mm cable listed as part of the delivery, with the correct connectors needed for the K1 installation.
+It is not important which MicroProbe package you purchase. The provided mounting kits cannot be used on the K1 series of printers. Please note that the package usually does not include the 150mm cable listed as part of the delivery, with the correct connectors needed for the K1 installation.
 
 ## Brackets, firmware, manual
 
-- Mr. Ferro's [side mount](https://www.printables.com/model/860045-microprobe-v2-adapter-for-k1-series) that fits in the LIDAR mount points
+- Mr. Ferro's [side mount](https://www.printables.com/model/860045-microprobe-v2-adapter-for-k1-series) that fits in the LIDAR mount points - recommended.
 - Chinstrap's [mount](https://drive.google.com/file/d/1TRjXhDO3Zyh7_5aR8N86-IVxebTTd65t/view?usp=drive_link) for Bootycalljones Linear Rail Gantry v1.1
-- BIGTREETECH [MicroProbe GitHub repos](https://github.com/bigtreetech/MicroProbe)
-- https://www.youtube.com/watch?v=UZB3LEJat6k
-- https://www.youtube.com/watch?v=q6ffmH99hRA
+- BIGTREETECH [MicroProbe GitHub repos](https://github.com/bigtreetech/MicroProbe) with the manuals and firmware
+- [BIQU Micro Probe review](https://www.youtube.com/watch?v=UZB3LEJat6k) video by Stacking Layers 
+- [How to configure the BIQU Microprobe for Klipper](https://www.youtube.com/watch?v=q6ffmH99hRA) video by Stacking Layers
 
 ## Cable / connectors
 
@@ -55,7 +62,6 @@ Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LI
   Files:
   - [probe.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bed-probing-hardware) Needed for BIQU Microprobe and other z-height probes
   - [bed_mesh.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bed-level-support) New version of bed_mesh with adaptive meshing replacing KAMP
-  - [bltouch.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bltouch) A special probe implementation for the BLTouch probes
   - [screws_tilt_adjust.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#screws_tilt_adjust) Tool to help adjust bed screws tilt using Z probe
   - [axis_twist_compensation.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#axis_twist_compensation) If your probe has a y-offset from the nozzle this will help correct for a twist in the x-axis
   - [safe_z_home](https://www.klipper3d.org/Config_Reference.html?h=pixel#safe_z_home) Can be used to define how to use the probe for z-homing
@@ -63,19 +69,15 @@ Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LI
 ```
 cd /usr/share/klipper/klippy/extras/
 mv probe.py probe.py.orig 
-wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/probe.py
-mv bed_mesh.py bed_mesh.py.orig 
-wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/bed_mesh.py
-wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/safe_z_home.py
+wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/v0.12.0/klippy/extras/probe.py -O probe.py
 mv screws_tilt_adjust.py screws_tilt_adjust.py.orig
-wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/screws_tilt_adjust.py
+wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/v0.12.0/klippy/extras/screws_tilt_adjust.py -O screws_tilt_adjust.py
 mv axis_twist_compensation.py axis_twist_compensation.py.orig
-wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/axis_twist_compensation.py
-
+wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/v0.12.0/klippy/extras/axis_twist_compensation.py -O axis_twist_compensation.py
 ```
 
 - Remove/comment out [prtouch_v2] and [bed_mesh] config sections in printer.cfg
-- Add the following config sections to printer.cfg. A copy-paste of this config should work for a Microprobe v2 on a Creality K1/Max motherboard. Please note that only one probe device can be configured at a time (remove any other bltouch, probe, cartographer, ... configurations).
+- Add the following config sections to printer.cfg. A copy-paste of this config should work for a Microprobe v2 on a Creality K1 Series motherboard. Please note that only one probe device can be configured at a time (remove any other bltouch, probe, cartographer, ... configurations).
 
 Probe and mesh configuration for all K1 series printers:
 ```
@@ -141,7 +143,7 @@ mesh_max: 262,295
 probe_count: 15,15
 fade_start: 1.0
 fade_end: 10.0
-adaptive_margin: 5
+adaptive_margin: 5     # used by Klipper's Native Adaptive Meshing (comment out if using KAMP)
 horizontal_move_z: 5   # how high will the head rise between probing points
 algorithm: bicubic
 bicubic_tension: 0.5
@@ -172,20 +174,24 @@ variable_z_safe_g28: 10.0   # original value: 3.0
 #CX_NOZZLE_CLEAR
 ```
 
-- To prevent the error "Communication timeout during homing z" edit /usr/share/klipper/klippy/mcu.py and change the value of TRSYNC_TIMEOUT from 0.025 to 0.05 or even 0.075.
+- To prevent the error "Communication timeout during homing z" run the following command to update the /usr/share/klipper/klippy/mcu.py and change the value of TRSYNC_TIMEOUT from 0.025 to 0.050.
 
 ```
-TRSYNC_TIMEOUT = 0.075
-TRSYNC_SINGLE_MCU_TIMEOUT = 0.750
+sed -i 's/TRSYNC_TIMEOUT = 0.025/TRSYNC_TIMEOUT = 0.050/g' /usr/share/klipper/klippy/mcu.py
 ```
 
-- Reboot printer (turn it off and on - klipper restart is not enough)
+- Restart Klipper for the changes to take effect:
+```
+/etc/init.d/S55klipper_service stop
+/etc/init.d/S55klipper_service start
+```
+
 - Issue G28 command to home Z-axis and when the build plate starts moving, trigger the probe with a finger. **If the build plate doesn't stop moving turn off power**!
 - Calibrate Z-offset:
     - Issue G28 command and make sure the plate stops at the probe. **Be ready to cut power in case it doesn't.**
     - Lower the build plate by a few cm, and issue the PROBE_CALIBRATE command. The probe will deploy, do a few sample detects and then retract the probe tip and raise the nozzle a bit.
     - Place an A4 sheet or a PostIt under the nozzle
-    - Use Mainsail UI (on your phone/tablet for convenience) to control the nozzle height using negative values to lower the nozzle or positive values to rise it. 
+    - Use Mainsail UI (on your phone/tablet for convenience) to control the nozzle height using negative values to lower the nozzle or positive values to raise it. 
     - Move the nozzle down until it just presses against the paper with some friction but does not damage the paper.
     - Click ACCEPT then issue the command SAVE_CONFIG.
 - Calibrate (measure) the X and Y offset using a PostIt (its glue strip helps prevent it from moving around the plate) and update x_offset and y_offset values
@@ -288,17 +294,6 @@ gcode:
   G1 X5 Y20 Z0.3 F5000.0          # Move over to prevent blob squish
 ```
 
-## Adaptive meshing
-
-To make use of the adaptive meshing for all prints a parameter needs to be provided to the BED_MESH_CALIBRATE command. Look for the BED_MESH_CALIBRATE command in the START_PRINT g-code macro:
-```
-BED_MESH_CALIBRATE
-```
-and append the ADAPTIVE=1 parameter:
-```
-BED_MESH_CALIBRATE ADAPTIVE=1
-```
-
 ## Tuning
 
 - Probing speed
@@ -348,92 +343,19 @@ Make sure the bed_mesh is configured to use the bicubic algorithm and try increa
 - **Can I have a bltouch or another probe configured at the same time as well**
 
 Unfortunately, bltouch is a type of probe, and Klipper can only make use of one probe at a time. The same holds true for any other probe (prtouch, crtouch, cartographer 3D, ...) Please leave only one probe configuration in your printer.cfg and comment out any other probe configurations.
-    
 
-## Reference probe configurations
-Source: [Discord](https://discord.com/channels/1154500511777693819/1181890048933773312) @loche37
 
+## Adaptive meshing
+
+To make use of the adaptive meshing for all prints a parameter needs to be provided to the BED_MESH_CALIBRATE command. Look for the BED_MESH_CALIBRATE command in the START_PRINT g-code macro:
 ```
-[gcode_macro PROBE_DOWN]
-gcode:
-  SET_PIN PIN=probe_enable VALUE=1
-
-[gcode_macro PROBE_UP]
-gcode:
-  SET_PIN PIN=probe_enable VALUE=0
-
-[output_pin probe_enable]
-pin: nozzle_mcu: PA8  # Set to the control pin on your board
-value: 0
-
-[probe]
-pin: ^!nozzle_mcu: PA9  # NOTE FOR V2 users: Set this to ^!PC14 to set the low level trigger 
-deactivate_on_each_sample: False
-x_offset: -36.0
-y_offset: 0
-z_offset: 0
-samples: 3
-samples_tolerance: 0.05
-samples_tolerance_retries: 3
-activate_gcode:
-  PROBE_DOWN
-  G4 P500
-deactivate_gcode:
-  PROBE_UP
-
-[bed_mesh]
-speed: 150
-mesh_min: 5,5
-mesh_max: 215,215
-#probe_count:5,5
-probe_count: 10,10
-#fade_start: 5.0
-fade_start: 3.0
-#fade_end: 50.0
-fade_end: 10.0
-horizontal_move_z: 8
-algorithm: bicubic
-bicubic_tension: 0.1
+BED_MESH_CALIBRATE
+```
+and append the ADAPTIVE=1 parameter:
+```
+BED_MESH_CALIBRATE ADAPTIVE=1
 ```
 
-
-Note: Original reference Biqu config from the manual for a SKR 3 mainboard based printer (DO NOT USE ON K1, unless you have installed a SKR3 mainboard):
-
-```
-[output_pin probe_enable]
-pin: PE5 # The control IO on the SKR 3 is PE5
-value: 0 # Probe default retracted
-
-# Probe deploy command
-[gcode_macro Probe_Deploy]
-gcode:
-  SET_PIN PIN=probe_enable VALUE=1 
-
-# Probe stow command
-[gcode_macro Probe_Stow]
-gcode:
-  SET_PIN PIN=probe_enable VALUE=0 
-
-[probe]
-pin: ^PC13 # The detection IO on the SKR 3 is PC13, V1 should be ^PC13 means high-level triggered, V2 should be ^!PC13 means low -level triggered. 
-deactivate_on_each_sample: False
-x_offset: 0.0 # Actual installed offset of MicroProbe
-y_offset: 0.0 # Actual installed offset of MicroProbe
-z_offset: 0.0 # Actual installed offset of MicroProbe
-speed: 5.0
-activate_gcode:
-  Probe_Deploy 
-  G4 P500 # Allow 500 milliseconds for the probe to deploy 
-deactivate_gcode:
-  Probe_Stow
-
-[bed_mesh]
-speed: 50
-horizontal_move_z: 5
-mesh_min: 10, 10
-mesh_max: 220, 220
-probe_count: 5, 5
-```
 
 ## Credits
 This guide was provided by Ales Omahen (@Havoc on discord). With many thanks to the guys Dramler, Mr.Ferro (aka StarCom) and ZeyHex as pioneers of this topic! This guide and media are based on the [original instructions](downloads/FAQ_v1.1_-_Use_microprobe_for_K1_EN-1.pdf) provided by Mr.Ferro.
