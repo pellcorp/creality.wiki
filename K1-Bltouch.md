@@ -143,27 +143,6 @@ bicubic_tension: 0.1
 ```
 **Note:** These are the defaults as taken from the discord, but if you need to do a large print probing the bed, even with adaptive bed mesh is going to take longer than the old prtouch code, so you should experiment with **probe_count**, **speed**, **lift_speed** and **samples**.  There is a trade off between speed and accuracy, I actually have changed the speed and lift_speed to 10, samples to 2, and probe count to 6,6, but you need to experiment to find the optimal combination for your use case.
 
-#### Screw Tilt Adjust Configuration
-
-As a diagnostic, I added screw tilt adjust config so I can easily determine if my z axis is skewed, you need to add a config section:
-
-```
-[screws_tilt_adjust]
-screw1: 25,-5
-screw1_name: front left screw
-screw2: 195,-5
-screw2_name: front right screw
-screw3: 195,165
-screw3_name: rear right screw
-screw4: 25,165
-screw4_name: rear left screw
-speed: 100
-horizontal_move_z: 5
-screw_thread: CW-M4
-```
-
-**Warning:** This configuration is specific to the bltouch rear mounted which has a 25.25 y offset, it's of utmost importance that you tweak the screw tilt adjust configuration to match the offset of your probe.  
-
 ### Modify sections
 
 #### Z Axis configuration
@@ -201,6 +180,28 @@ From: `variable_z_safe_g28: 8.0` to `variable_z_safe_g28: 10.0`
 
 Comment out the **CX_NOZZLE_CLEAR** in the **START_PRINT** gcode macro.
 
+
+#### Screw Tilt Adjust Configuration
+
+As a diagnostic, I added screw tilt adjust config so I can easily determine if my z axis is skewed, you need to add a config section:
+
+```
+[screws_tilt_adjust]
+screw1: 25,-5
+screw1_name: front left screw
+screw2: 195,-5
+screw2_name: front right screw
+screw3: 195,165
+screw3_name: rear right screw
+screw4: 25,165
+screw4_name: rear left screw
+speed: 100
+horizontal_move_z: 5
+screw_thread: CW-M4
+```
+
+**Warning:** This configuration is specific to the bltouch rear mounted which has a 25.25 y offset, it's of utmost importance that you tweak the screw tilt adjust configuration to match the offset of your probe.  
+
 ## Guilouz Helper Script changes
 
 ### Guilouz KAMP
@@ -219,6 +220,31 @@ https://guilouz.github.io/Creality-K1-Series/helper-script/nozzle-cleaning-fan-c
 You need to disable the **[prtouch_v2_fan]** section
 
 Restart klipper from fluidd or mainsail for all these changes
+
+# Klipper Adaptive Mesh support
+
+If you absolutely must have ADAPTIVE=1 klipper support, you will need to copy the bed_mesh.py onto your K1, be aware that this will conflict with Guilouz KAMP, so do **NOT** try and enable both at once.
+
+You can enable access to klipper adaptive mesh with this command:
+
+```
+mv bed_mesh.py bed_mesh.py.orig 
+wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/master/klippy/extras/bed_mesh.py
+```
+
+You will then need to restart klipper again, you can do this via fluidd or mainsail.
+
+To make use of the adaptive meshing for all prints a parameter needs to be provided to the BED_MESH_CALIBRATE command. Look for the BED_MESH_CALIBRATE command in the START_PRINT g-code macro:
+
+```
+BED_MESH_CALIBRATE
+```
+
+and append the ADAPTIVE=1 parameter:
+
+```
+BED_MESH_CALIBRATE ADAPTIVE=1
+```
 
 # What's next
 
