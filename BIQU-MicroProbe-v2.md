@@ -317,6 +317,10 @@ The standard K1/Max bed is made of relatively thin aluminium and may have intern
 
 lower the bed by 1mm before probing. Note: probably can be fixed by configuring safe_homing or some other probe parameter - not sure which one.
 
+- **msg: "Move out of range: 237.000 5.000 5.000 [0.000]"**
+
+The mesh_max parameter in the [bed_mesh] config must be adjusted to your bed size and probe x and y-offset. See: [bed_mesh](https://www.klipper3d.org/Config_Reference.html?h=pixel#bed-level-support)
+
 - **msg: "Communication timeout during homing z"**
 
 Increase the timeout in /usr/share/klipper/klippy/[mcu.py](http://mcu.py) as per installation instructions and restart the printer (not just klippy).    
