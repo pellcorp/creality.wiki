@@ -38,11 +38,6 @@ Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LI
 
 ![image-2.png](image/image-2.png)
 
-## Gotchas
-
-If you are on a recent version of the firmware there is actually a limitation (aka bug) in the service that drives the K1 display, it will crash if you have a mesh named 'default', with a mesh larger than 6x6, you can work around this by naming your mesh something other than default.
-
-Or you can install guppyscreen :-)
 
 ## Installation
 
@@ -52,6 +47,7 @@ Or you can install guppyscreen :-)
   Files:
   - [probe.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bed-probing-hardware) Needed for BIQU Microprobe and other z-height probes
   - [bed_mesh.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bed-level-support) New version of bed_mesh with adaptive meshing replacing KAMP
+  - [bltouch.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bltouch) A special probe implementation for the BLTouch probes
   - [screws_tilt_adjust.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#screws_tilt_adjust) Tool to help adjust bed screws tilt using Z probe
   - [axis_twist_compensation.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#axis_twist_compensation) If your probe has a y-offset from the nozzle this will help correct for a twist in the x-axis
   - [safe_z_home](https://www.klipper3d.org/Config_Reference.html?h=pixel#safe_z_home) Can be used to define how to use the probe for z-homing
@@ -73,8 +69,22 @@ wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/
 - Remove/comment out [prtouch_v2] and [bed_mesh] config sections in printer.cfg
 - Add the following config sections to printer.cfg. A copy-paste of this config should work for a Microprobe v2 on a Creality K1/Max motherboard. Please note that only one probe device can be configured at a time (remove any other bltouch, probe, cartographer, ... configurations).
 
-Probe configuration for all K1 series printers:
+Probe and mesh configuration for all K1 series printers:
 ```
+# Hardware declaration and initialisation of the initial state: probe pin up
+
+[gcode_macro PROBE_DOWN]
+gcode:
+  SET_PIN PIN=probe_enable VALUE=1
+
+[gcode_macro PROBE_UP]
+gcode:
+  SET_PIN PIN=probe_enable VALUE=0
+
+[output_pin probe_enable]
+pin: nozzle_mcu: PA8  # Set to the control pin on your board
+value: 0
+
 [probe]
 # Use only one pin line and comment out the other one
 #pin: ^nozzle_mcu: PA9  # MicroProbe V1 users should use this line to trigger on high
@@ -97,23 +107,23 @@ deactivate_gcode:
 ```
 - Replace/update the mesh config sections in printer.cfg.
 
-Mesh configuration for **K1/K1C/...** printers with bed size 220x220:
+Mesh configuration for K1 printers with bed size 220x220:
 ```
 [bed_mesh]
 #speed: 150
 speed: 20
 mesh_min: 5,5
-mesh_max: 184,215
+mesh_max: 262,295
 probe_count: 10,10
 fade_start: 1.0
 fade_end: 10.0
-adaptive_margin: 5     # needed for native Klipper adaptive mesh (update bed_mesh.py file or comment out)
+adaptive_margin: 5
 horizontal_move_z: 5   # how high will the head rise between probing points
 algorithm: bicubic
 bicubic_tension: 0.5
 ```
 
-Mesh configuration for **K1 Max** with bed size 300x300mm:
+Mesh configuration for K1 Max with bed size 300x300mm:
 ```
 [bed_mesh]
 #speed: 150
@@ -123,7 +133,7 @@ mesh_max: 262,295
 probe_count: 15,15
 fade_start: 1.0
 fade_end: 10.0
-adaptive_margin: 5     # needed for native Klipper adaptive mesh (update bed_mesh.py file or comment out)
+adaptive_margin: 5
 horizontal_move_z: 5   # how high will the head rise between probing points
 algorithm: bicubic
 bicubic_tension: 0.5
