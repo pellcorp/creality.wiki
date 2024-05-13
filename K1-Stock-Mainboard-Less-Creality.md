@@ -46,7 +46,6 @@ A few config files, the moonraker-env.tar.gz and nginx.tar.gz are available in m
 ```
 git config --global http.sslVerify false
 git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
-mkdir -p /usr/data/backup
 cp /usr/data/pellcorp/k1/S51factoryreset /etc/init.d
 sync
 ```
@@ -104,9 +103,9 @@ I have a fork of klipper which is kept up to date with upstream, plus it has a m
 The following command will install updated klipper:
 
 ```
+mkdir -p /usr/data/backup
 git clone https://github.com/pellcorp/klipper.git /usr/data/klipper
 cd /usr/data/klipper
-git switch jp_k1_klipper
 mv /usr/share/klipper /usr/data/backup/
 mv /usr/data/printer_data/config/sensorless.cfg /usr/data/backup/
 ln -s /usr/data/klipper /usr/share/
