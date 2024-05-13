@@ -8,6 +8,8 @@ Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work
 
 # Assumptions
 
+**WARNING:** This guide currently assumes a K1 Speedy, there is no support for K1 Max or K1C!!!!!!
+
 I have made the assumption that you have a physically mounted Microprobe, Bltouch or CrTouch and connected it to the toolhead board with the right cable.
 
 If you need more help with that, you can take a look at one of these guides:
@@ -191,7 +193,7 @@ https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
 If you have a microprobe:
 
 ```
-cp /usr/data/pellcorp/k1/microprobe.cfg /usr/data/printer_data/config/
+cp /usr/data/pellcorp/k1/microprobe-pellcorp-k1.cfg /usr/data/printer_data/config/
 ```
 
 Add a `[include microprobe.cfg]` in printer.cfg
