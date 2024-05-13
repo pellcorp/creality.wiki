@@ -1,6 +1,14 @@
 
 ![image](https://github.com/pellcorp/creality/assets/7646213/4cd5383c-78dc-4dc0-9046-d34a7b48b1f9)
 
+## Before you begin
+
+This guide is a work in progress and tries to account for many variations in configuration files and printer hardware. Since you may have already installed other mods or have a different firmware version installed, keep in mind that your configuration files may not be exactly as this guide expects them to be. 
+
+Please note that while this guide aims to assist, no guarantees whatsoever are offered. All configuration modifications should be done with careful consideration and if not done properly may cause damage to your printer. We accept no responsibility for any errors and by continuing to use this guide you accept full responsibility for any modifications that you make. Read the related Klipper and manufacturer documentation to make informed decisions on how to integrate your BIQU MicroProbe.
+
+
+## Probe information
 Manufacturer's product listing:
 
 https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-ender-3
@@ -113,11 +121,11 @@ Mesh configuration for K1 printers with bed size 220x220:
 #speed: 150
 speed: 20
 mesh_min: 5,5
-mesh_max: 262,295
+mesh_max: 184,215
 probe_count: 10,10
 fade_start: 1.0
 fade_end: 10.0
-adaptive_margin: 5
+adaptive_margin: 5     # used by Klipper's Native Adaptive Meshing (comment out if using KAMP)
 horizontal_move_z: 5   # how high will the head rise between probing points
 algorithm: bicubic
 bicubic_tension: 0.5
