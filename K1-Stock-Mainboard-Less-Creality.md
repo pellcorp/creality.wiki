@@ -53,7 +53,7 @@ sync
 
 ### Emergency Factory Reset
 
-Notice that I copy in a new service `S99factoryreset_service` which can trigger a factory reset using a special flag file on a usb key.  If you have a file on the usb key called `emergency_factory_reset` and start the printer with this usb key plugged in, the printer will do a factory reset after it loads all the services, this is very useful to recover from a botched installation, so make sure you do this step immediately.
+Notice that I copy in a new service `S99factoryreset` which can trigger a factory reset using a special flag file on a usb key.  If you have a file on the usb key called `emergency_factory_reset` and start the printer with this usb key plugged in, the printer will do a factory reset after it loads all the services, this is very useful to recover from a botched installation, so make sure you do this step immediately.
 
 ## Install Moonraker
 
