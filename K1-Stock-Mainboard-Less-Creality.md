@@ -47,8 +47,13 @@ A few config files, the moonraker-env.tar.gz and nginx.tar.gz are available in m
 git config --global http.sslVerify false
 git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
 mkdir -p /usr/data/backup
+cp /usr/data/pellcorp/k1/S99factoryreset_service /etc/init.d
 sync
 ```
+
+### Emergency Factory Reset
+
+Notice that I copy in a new service `S99factoryreset_service` which can trigger a factory reset using a special flag file on a usb key.  If you have a file on the usb key called `emergency_factory_reset` and start the printer with this usb key plugged in, the printer will do a factory reset after it loads all the services, this is very useful to recover from a botched installation, so make sure you do this step immediately.
 
 ## Install Moonraker
 
