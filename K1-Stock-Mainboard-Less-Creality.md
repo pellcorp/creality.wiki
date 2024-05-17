@@ -139,6 +139,8 @@ Not sure if this is relevant after the first time you install the updated klippe
 
 You need to disable the `square_corner_max_velocity` setting in the `[printer]` section, and disable the entire `[bl24c16f]` section.
 
+**Note:** `square_corner_max_velocity` was never something that was in upstream klipper, this was added to klippy/toolhead.py by creality only, and thus is not supported by vanilla klipper.
+
 You can make the changes via command line thus, fluidd is not working as yet, because we have not disabled the creality web services and nginx config is supposted to listen on port 80, so we need to make the changes from the command line.
 
 ```
