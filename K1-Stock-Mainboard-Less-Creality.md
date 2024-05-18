@@ -111,7 +111,7 @@ Then run `/etc/init.d/S51factoryreset start`
 
 # Installation
 
-There is now an installation script to do all these steps:
+There is now an installation script to do all following steps:
 
 - Install Moonraker
 - Install Nginx
