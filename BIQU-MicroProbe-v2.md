@@ -182,8 +182,7 @@ sed -i 's/TRSYNC_TIMEOUT = 0.025/TRSYNC_TIMEOUT = 0.050/g' /usr/share/klipper/kl
 
 - Restart Klipper for the changes to take effect:
 ```
-/etc/init.d/S55klipper_service stop
-/etc/init.d/S55klipper_service start
+/etc/init.d/S55klipper_service restart
 ```
 
 - Issue G28 command to home Z-axis and when the build plate starts moving, trigger the probe with a finger. **If the build plate doesn't stop moving turn off power**!
