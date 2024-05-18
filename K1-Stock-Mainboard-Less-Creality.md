@@ -189,22 +189,16 @@ We need to disable a bunch of stuff that is not supported by mainstream klipper:
 
 ```
 sed -i '/^\[bl24c16f\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
-sed -i '/^\[include gcode_macro\.cfg\]/#\[include gcode_macro\.cfg\]/g' /usr/data/printer_data/config/printer.cfg
-sed -i '/^\[include printer_params\.cfg\]/#\[include printer_params\.cfg\]/g' /usr/data/printer_data/config/printer.cfg
 sed -i '/^\[mcu leveling_mcu\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
 sed -i '/^\[prtouch_v2\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
 sed -i '/^square_corner_max_velocity: 200.0$/d' /usr/data/printer_data/config/printer.cfg
+sed -i 's/^\[include gcode_macro\.cfg\]/#\[include gcode_macro\.cfg\]/g' /usr/data/printer_data/config/printer.cfg
+sed -i 's/^\[include printer_params\.cfg\]/#\[include printer_params\.cfg\]/g' /usr/data/printer_data/config/printer.cfg
 ```
 
 **Important:** Do not remove the gcode_macro.cfg include, otherwise guppyscreen will fail to update printer.cfg as part of its installation.
 
 **Note:** `square_corner_max_velocity` was never something that was in upstream klipper, this was added to klippy/toolhead.py by creality only, and thus is not supported by vanilla klipper
-
-### Power Cycle Printer
-
-You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
-
-**Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
 ## Install Guppyscreen
 
@@ -285,7 +279,7 @@ Changes:
 Do it like this:
 
 ```
-sed 's/^endstop_pin: tmc2209_stepper_z:virtual_endstop.*/endstop_pin: probe:z_virtual_endstop/g' printer.cfg
+sed -i 's/^endstop_pin: tmc2209_stepper_z:virtual_endstop.*/endstop_pin: probe:z_virtual_endstop/g' /usr/data/printer_data/config/printer.cfg
 sed -i '/^position_endstop: 0/,/^$/d' /usr/data/printer_data/config/printer.cfg
 ```
 
@@ -316,6 +310,12 @@ Add to printer.cfg:
 ```
 sed -i '/\[include gcode_macro\.cfg\]/a \[include custom_gcode\.cfg\]' /usr/data/printer_data/config/printer.cfg
 ```
+
+### Power Cycle Printer
+
+You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
+
+**Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
 ### Errors
 
