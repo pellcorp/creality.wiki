@@ -143,9 +143,33 @@ By default with no arguments, the installer.sh will setup for a microprobe, if y
 
 ## Power Cycle Printer
 
-You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
+You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly
+
+```
+cat /tmp/mcu_update.log
+```
+This is a successful update:
+
+```
+[2020-03-01 20:00:13] fw_update success
+```
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
+
+## Moonraker Printer Notifications (pellcorp specific)
+
+As a final step, I setup notifications using the notifier plugin:
+
+```
+/usr/data/pellcorp/k1/curl -s -L "https://raw.githubusercontent.com/pellcorp/printers/master/k1/install/notifier.conf" -o /usr/data/printer_data/config/notifier.conf
+/usr/data/pellcorp/k1/curl -s -L "https://raw.githubusercontent.com/pellcorp/printers/master/k1/install/moonraker.secrets" -o /usr/data/printer_data/moonraker.secrets
+```
+
+I need to manually update the moonraker.secrets password manually and restart moonraker:
+
+```
+/etc/init.d/S56moonraker_service restart
+```
 
 ## Errors
 
@@ -189,21 +213,6 @@ If you get this warning:
 ![image](https://github.com/pellcorp/creality/assets/274990/d75f92e0-2cd7-4b19-afa8-7aec94a223fd)
 
 Disable the `max_accel_to_decel` in the `[printer]` section.
-
-## Moonraker Printer Notifications (pellcorp specific)
-
-As a final step, I setup notifications using the notifier plugin:
-
-```
-/usr/data/pellcorp/k1/curl -s -L "https://raw.githubusercontent.com/pellcorp/printers/master/k1/install/notifier.conf" -o /usr/data/printer_data/config/notifier.conf
-/usr/data/pellcorp/k1/curl -s -L "https://raw.githubusercontent.com/pellcorp/printers/master/k1/install/moonraker.secrets" -o /usr/data/printer_data/moonraker.secrets
-```
-
-I need to manually update the moonraker.secrets password manually and restart moonraker:
-
-```
-/etc/init.d/S56moonraker_service restart
-```
 
 # References
 
