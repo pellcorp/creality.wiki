@@ -385,14 +385,14 @@ use this to replace the use of the mcu_updater service, so its a future todo to 
 
 # Moonraker Printer Notifications (pellcorp specific)
 
-As a final step, I setup notifications using the notifier plugin, from my other repository I have some other
-config files I need to copy over.
+As a final step, I setup notifications using the notifier plugin:
 
 ```
 /usr/data/pellcorp/k1/curl -s -L "https://raw.githubusercontent.com/pellcorp/printers/master/k1/install/notifier.conf" -o /usr/data/printer_data/config/notifier.conf
 /usr/data/pellcorp/k1/curl -s -L "https://raw.githubusercontent.com/pellcorp/printers/master/k1/install/moonraker.secrets" -o /usr/data/printer_data/moonraker.secrets
 ```
-I then need to update the moonraker.secrets password manually and restart moonraker:
+
+I need to manually update the moonraker.secrets password manually and restart moonraker:
 
 ```
 /etc/init.d/S56moonraker_service restart
