@@ -44,7 +44,7 @@ Do a factory reset using either:
 
 Executing: `echo "all" | nc -U /var/run/wipe.sock` from the command line
 
-# Restore to default from display
+### Restore to default from display
 
 You can find this on the display, this will require you to redo wifi 
 
