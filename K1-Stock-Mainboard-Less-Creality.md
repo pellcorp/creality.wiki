@@ -8,7 +8,7 @@ Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work
 
 # Assumptions
 
-**WARNING:** This guide currently assumes a K1 Speedy, there is no support for K1 Max or K1C!!!!!!
+**WARNING:** This guide currently assumes a K1 Speedy, there is no support as yet for K1 Max or K1C!!!!!!
 
 I have made the assumption that you have a physically mounted Microprobe, Bltouch or CrTouch and connected it to the toolhead board with the right cable.
 
@@ -17,29 +17,49 @@ If you need more help with that, you can take a look at one of these guides:
 - https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2
 - https://github.com/pellcorp/creality/wiki/K1-Bltouch
 
-I assume that you will factory reset your printer immediately before following this guide!!!!!!!!
+## Using my custom rooted firmware
 
-# Precautions
+For the rest of this guide I am assuming you have installed my pre-rooted (and pre-ssh enabled) version of k1 firmware 1.3.3.8, with the version number 6.1.3.3.8.
 
-If you have physically installed your probe already and its not mounted on the side, if the printer insists on doing homing at any point, its very likely you will crash your probe into the z screw at the back, this is very very bad, you can skip the first time setup that sometimes seems to be forced upon a factory reset, but other than that be sure you do NOT do any homing of the printer until after the installation is complete and the probe is configured.
+You can download the image here: https://github.com/pellcorp/downloads/blob/main/creality/k1/firmware/CR4CU220812S11_ota_img_V6.1.3.3.8.img
 
-At least for the case where a first time setup process may be forced after a factory reset, you can skip this with a USB key trick, as documented here:
+## Factory Reset 
 
-https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#skip-the-startup-self-check
+You **must** do a factory reset before following this guide.  
+
+Do a factory reset using either:
+
+### Wipe All via wipe data service
+
+Executing: `echo "all" | nc -U /var/run/wipe.sock` from the command line
+
+# Restore to default from display
+
+You can find this on the display, this will require you to redo wifi 
+
+### Emergency Factory Reset
+
+Create a empty file on the USB key called `emergency_factory_reset`, and run '/etc/init.d/S51factoryreset start`, this method is also available if you screw something up and need to force a factory reset, you do this by having that file on the USB key and power cycling the printer.
+
+**IMPORTANT:** Thhe S51factoryreset will rename the `emergency_factory_reset` to `emergency_factory_reset.old` to avoid a boot loop, so if you need to use this method again you will need to rename the file.
+
+## USB key plugged in with debugmode_JumpSelftest
+
+To skip the start up checks you will be asked to go through if you do the factory reset via the Restore to default from display!
+
+**Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#skip-the-startup-self-check
+
+This is essential if you have a probe mounted on the back, to avoid any homing that would damage your probe or print head.
 
 # The Installation Steps
 
 ## Factory reset
 
-A factory reset is a must
-
-https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/reset-factory-settings/
+This step should have been done earlier, see assumptions
 
 ## Root the printer
 
-Rooting the printer is not optional
-
-https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
+If you are using my image, your printer is already rooted
 
 ## Get my repo
 
@@ -48,15 +68,17 @@ A few config files, the moonraker-env.tar.gz and nginx.tar.gz are available in m
 ```
 git config --global http.sslVerify false
 git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
-cp /usr/data/pellcorp/k1/S51factoryreset /etc/init.d
 sync
 ```
 
 ### Emergency Factory Reset
 
-Notice that I copy in a new service `S99factoryreset` which can trigger a factory reset using a special flag file on a usb key.  If you have a file on the usb key called `emergency_factory_reset` and start the printer with this usb key plugged in, the printer will do a factory reset and restart the printer.  This is very useful to recover from a botched installation, so make sure you do this step immediately.
+If you are not using my image, you will need to copy the factory reset file:
 
-**NOTE:** The factory reset should remove the `/etc/init.d/S51factoryreset` file, so there should not be a boot loop as a result of this!
+```
+cp /usr/data/pellcorp/k1/S51factoryreset /etc/init.d
+sync
+```
 
 ## Install Moonraker
 
