@@ -143,6 +143,19 @@ sync
 ```
 **NOTE:** The sensorless.cfg is copied from `https://github.com/K1-Klipper/installer_script_k1_and_max/blob/main/sensorless.cfg`, but has been slightly modified to position the microprobe in the middle of the bed for z home.
 
+### Printer.cfg change
+
+You need to disable the `square_corner_max_velocity` setting in the `[printer]` section, and disable the entire `[bl24c16f]` section.
+
+**Note:** `square_corner_max_velocity` was never something that was in upstream klipper, this was added to klippy/toolhead.py by creality only, and thus is not supported by vanilla klipper.
+
+You can make the changes via command line thus, fluidd is not working as yet, because we have not disabled the creality web services and nginx config is supposted to listen on port 80, so we need to make the changes from the command line.
+
+```
+sed -i '/^\[bl24c16f\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
+sed -i '/^square_corner_max_velocity: 200.0$/d' /usr/data/printer_data/config/printer.cfg
+```
+
 **IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
 
 After the power cycle you can confirm that the firmware was updated to the nozzle correctly, you need to:
@@ -156,19 +169,6 @@ It should show a final line of "Fw update success!"
 **NOTE:**  We have not started NGINX at this point because there is a circular dependency between fluidd, klipper and guppyscreen so we will be doing verifications on the command line.
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
-
-### Printer.cfg change
-
-You need to disable the `square_corner_max_velocity` setting in the `[printer]` section, and disable the entire `[bl24c16f]` section.
-
-**Note:** `square_corner_max_velocity` was never something that was in upstream klipper, this was added to klippy/toolhead.py by creality only, and thus is not supported by vanilla klipper.
-
-You can make the changes via command line thus, fluidd is not working as yet, because we have not disabled the creality web services and nginx config is supposted to listen on port 80, so we need to make the changes from the command line.
-
-```
-sed -i '/^\[bl24c16f\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
-sed -i '/^square_corner_max_velocity: 200.0$/d' /usr/data/printer_data/config/printer.cfg
-```
 
 ## Install Guppyscreen
 
