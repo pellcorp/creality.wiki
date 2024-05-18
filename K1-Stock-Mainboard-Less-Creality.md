@@ -65,16 +65,30 @@ touch /tmp/udisk/sda1/debugmode_JumpSelftest
 
 **Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#skip-the-startup-self-check
 
-# The Installation Steps
+## Probes
 
-## Root the printer
+### Microprobe
+
+The configuration assumes you are using this mount: https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
+
+### Bltouch
+
+The configuration assumes you are using this mount: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
+
+**Note:** The configuration file assumes a bltouch is mounted on the back of the tool head, you **will** have to tweak the `bltouch.cfg` `[bed_mesh], [screws_tilt_adjust], etc` for a different mount.
+
+### CrTouch
+
+I don't have a crtouch, thus I can't really provide any guidance or a sample config file at this time.
+
+# Root the printer
 
 If you are using my image, your printer is already rooted, otherwise follow this guide:
 https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
 
-## Get my repo
+# Installation
 
-A few config files, the moonraker-env.tar.gz and nginx.tar.gz are available in my repo, refer to the readme.md for where I got those files from.
+## Get my repo
 
 ```
 git config --global http.sslVerify false
@@ -82,7 +96,7 @@ git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
 sync
 ```
 
-### Emergency Factory Reset
+## Emergency Factory Reset
 
 If you are not using my image, you will need to copy the factory reset file:
 
@@ -91,233 +105,38 @@ cp /usr/data/pellcorp/k1/S51factoryreset /etc/init.d
 sync
 ```
 
-## Install Moonraker
+## Installer
 
-**IMPORTANT:** The moonraker.conf file references fluidd, klipper and fluidd-config in the update manager section,
-so until those are all installed, moonraker may report errors!
+There is now an installation script to do all these steps:
 
-```
-git clone https://github.com/Arksine/moonraker /usr/data/moonraker
-cp /usr/data/pellcorp/k1/S56moonraker_service /etc/init.d/
-cp /usr/data/pellcorp/k1/moonraker.conf /usr/data/printer_data/config/
-cp /usr/data/pellcorp/k1/notifier.conf /usr/data/printer_data/config/
-cp /usr/data/pellcorp/k1/moonraker.secrets /usr/data/printer_data/
-tar -zxf /usr/data/pellcorp/k1/moonraker-env.tar.gz -C /usr/data/
-sync
-```
+- Install Moonraker
+- Install Nginx
+- Disable creality services
+- Install Fluidd and Fluidd Config
+- Start moonraker and nginx
+- Install Vanilla Klipper
+- Install Guppyscreen
+- Setup Microprobe
 
-## Install Nginx
+You can run the script:
 
 ```
-tar -zxf /usr/data/pellcorp/k1/nginx.tar.gz -C /usr/data/
-cp /usr/data/pellcorp/k1/nginx.conf /usr/data/nginx/nginx/
-cp /usr/data/pellcorp/k1/S50nginx_service /etc/init.d/
-sync
+/usr/data/pellcorp/k1/installer.sh
 ```
 
-## Disable creality services
+By default with no arguments, the installer.sh will setup for a microprobe, if you have a bltouch pass an argument to the installer.sh script as `bltouch`, so you would run:
 
 ```
-mkdir -p /usr/data/backup
-/etc/init.d/S99start_app stop
-mv /etc/init.d/S99start_app /usr/data/backup
+/usr/data/pellcorp/k1/installer.sh bltouch
 ```
 
-## Install Fluidd
-
-**IMPORTANT:** We are starting nginx after installing fluidd, otherwise nginx may fail to start because the nginx.conf file references /usr/data/fluidd directory for port 80.
-
-```
-mkdir -p /usr/data/fluidd 
-/usr/data/pellcorp/k1/curl -s -L "https://github.com/fluidd-core/fluidd/releases/download/v1.30.0/fluidd.zip" -o /usr/data/fluidd.zip
-unzip -qd /usr/data/fluidd /usr/data/fluidd.zip
-rm /usr/data/fluidd.zip
-sync
-```
-
-#### Fluid Config
-
-```
-git clone https://github.com/fluidd-core/fluidd-config.git /usr/data/fluidd-config
-ln -sf /usr/data/fluidd-config/fluidd.cfg /usr/data/printer_data/config/fluidd.cfg
-sync
-```
-
-You need to add an include to printer.cfg:
-
-```
-sed -i '/\[include gcode_macro\.cfg\]/a \[include fluidd\.cfg\]' /usr/data/printer_data/config/printer.cfg
-```
-
-**TODO:** It should be possible to configure moonraker update manager to automatically update the fluidd config macros, but the right combination of moonraker.conf steps escapes me for the moment.
-
-
-## Start moonraker and nginx
-
-Moonraker is ready to be started now along with nginx, we stop the creality services including the web server so nginx can start, when we restart be aware that we will be restarting before installing guppyscreen **so the screen will be blank, this is expected!**
-
-```
-/etc/init.d/S56moonraker_service start
-/etc/init.d/S50nginx_service start
-```
-
-## Install Vanilla Klipper
-
-I have a fork of klipper which is kept up to date with upstream, plus it has a mcu.py fix for a timeout and has the latest firmware files copied from https://github.com/K1-Klipper/klipper/tree/master/fw/K1.
-
-The following command will install updated klipper:
-
-```
-mkdir -p /usr/data/backup
-git clone https://github.com/pellcorp/klipper.git /usr/data/klipper
-cd /usr/data/klipper
-mv /usr/share/klipper /usr/data/backup/
-mv /usr/data/printer_data/config/sensorless.cfg /usr/data/backup/
-ln -s /usr/data/klipper /usr/share/
-cp /usr/data/pellcorp/k1/sensorless.cfg /usr/data/printer_data/config/
-mv /etc/init.d/S55klipper_service /usr/data/backup/
-cp /usr/data/pellcorp/k1/S55klipper_service /etc/init.d/
-/usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
-sync
-```
-
-The fork of klipper we use is continually rebased on upstream klipper so the head of master will be force pushed when this rebasing occurs, so if you try to `git pull` it won't work you will need to instead `git pull && git reset --hard origin/master`
-
-### Printer.cfg changes
-
-We need to disable a bunch of stuff that is not supported by mainstream klipper:
-
-```
-sed -i '/^\[bl24c16f\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
-sed -i '/^\[mcu leveling_mcu\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
-sed -i '/^\[prtouch_v2\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
-sed -i '/^square_corner_max_velocity: 200.0$/d' /usr/data/printer_data/config/printer.cfg
-sed -i 's/^\[include gcode_macro\.cfg\]/#\[include gcode_macro\.cfg\]/g' /usr/data/printer_data/config/printer.cfg
-sed -i 's/^\[include printer_params\.cfg\]/#\[include printer_params\.cfg\]/g' /usr/data/printer_data/config/printer.cfg
-```
-
-**Important:** Do not remove the gcode_macro.cfg include, otherwise guppyscreen will fail to update printer.cfg as part of its installation.
-
-**Note:** `square_corner_max_velocity` was never something that was in upstream klipper, this was added to klippy/toolhead.py by creality only, and thus is not supported by vanilla klipper
-
-## Install Guppyscreen
-
-The following command can be used to install guppyscreen, you will be prompted to Disable all Creality Services, make sure you say y!
-
-![image](https://github.com/pellcorp/creality/assets/274990/83a329e0-7b51-4e18-bbfc-d607d795ad94)
-
-```
-sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/ballaswag/guppyscreen/main/installer.sh)"
-/usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
-```
-
-**IMPORTANT:** Do NOT ignore errors from this installer, if it falls over, its possible it could brick your K1 if the ssh service for instance was not enabled!!!!
-
-**Source:** https://github.com/ballaswag/guppyscreen?tab=readme-ov-file
-
-## Setup Probe
-
-You need to delete the existing bed_mesh config as its defined in the separate microprobe.cfg or bltouch.cfg file now
-
-```
-sed -i '/^\[bed_mesh\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
-```
-
-### Microbrobe
-
-The configuration assumes you are using this mount:
-https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
-
-If you have a microprobe:
-
-```
-cp /usr/data/pellcorp/k1/microprobe.cfg /usr/data/printer_data/config/
-```
-
-Add to printer.cfg:
-
-```
-sed -i '/\[include gcode_macro\.cfg\]/a \[include microprobe\.cfg\]' /usr/data/printer_data/config/printer.cfg
-```
-
-**Note:** This configuration file assumes a microprobe is mounted on the side, you may have to tweak the `[bed_mesh], [screws_tilt_adjust], etc` for a different mount.
-
-### Bltouch
-
-The configuration assumes you are using this mount:
-https://www.printables.com/model/666186-creality-k1-bltouch-adapter
-
-If you have a bltouch or crtouch:
-
-```
-cp /usr/data/pellcorp/k1/bltouch.cfg /usr/data/printer_data/config/
-```
-
-**Note:** This configuration file assumes a bltouch is mounted on the back of the tool head, you may have to tweak the `[bed_mesh], [screws_tilt_adjust], etc` for a different mount.
-
-Add to printer.cfg:
-
-```
-sed -i '/\[include gcode_macro\.cfg\]/a \[include bltouch\.cfg\]' /usr/data/printer_data/config/printer.cfg
-```
-
-### CrTouch
-
-I don't have a crtouch, thus I can't really provide any guidance or a sample config file at this time.
-
-### Replacements for printer.cfg
-
-TODO - make this scriptable!!!!
-
-For microprobe, bltouch and crtouch, you must modify the `[stepper_z]` section.
-
-Changes:
-
-- Replace `endstop_pin: tmc2209_stepper_z:virtual_endstop` with `endstop_pin: probe:z_virtual_endstop` 
-- disable the `position_endstop:` 
-
-Do it like this:
-
-```
-sed -i 's/^endstop_pin: tmc2209_stepper_z:virtual_endstop.*/endstop_pin: probe:z_virtual_endstop/g' /usr/data/printer_data/config/printer.cfg
-sed -i '/^position_endstop: 0/,/^$/d' /usr/data/printer_data/config/printer.cfg
-```
-
-### Fan Control Macros
-
-After commenting out the gcode_macro.cfg and printer_params.cfg, we need to provide our own definition of the M106 and M107 fan controls, otherwise prints sent from a slicer won't turn the fans on and off at the right time or at the right speed, this is easy enough to do:
-
-```
-cp /usr/data/pellcorp/k1/fan_control.cfg /usr/data/printer_data/config
-```
-
-Add a printer.cfg
-
-```
-sed -i '/\[include gcode_macro\.cfg\]/a \[include fan_control\.cfg\]' /usr/data/printer_data/config/printer.cfg
-```
-
-## Custom Start, End and Cancel Print macros
-
-Finally because we are not using the creality gcode, we need to provide START_PRINT, END_PRINT and CANCEL_PRINT macros, these will actually integrate with the macros already provided by fluidd, so they might look a bit odd.   Notice that by default these macros use Klipper built in adaptive mesh, so you may need to modify if you want to do something different.
-
-```
-cp /usr/data/pellcorp/k1/custom_gcode.cfg /usr/data/printer_data/config
-
-```
-Add to printer.cfg:
-
-```
-sed -i '/\[include gcode_macro\.cfg\]/a \[include custom_gcode\.cfg\]' /usr/data/printer_data/config/printer.cfg
-```
-
-### Power Cycle Printer
+## Power Cycle Printer
 
 You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
-### Errors
+## Errors
 
 If you get this error:
 ![image](https://github.com/pellcorp/creality/assets/274990/53a669b3-7b35-4550-bfbb-28fa5347b661)
@@ -353,22 +172,12 @@ The error ended up being that there was an older nozzle bin file there that we n
 [2020-03-01 20:00:13] fw_update success
 ```
 
-### Warnings
+## Warnings
 
 If you get this warning:
 ![image](https://github.com/pellcorp/creality/assets/274990/d75f92e0-2cd7-4b19-afa8-7aec94a223fd)
 
 Disable the `max_accel_to_decel` in the `[printer]` section.
-
-## Disable a few more services
-
-In addition to the services that installing guppy screen got rid of, its possible to get rid of a few more, so far I have got rid of:
-
-```
-mv /etc/init.d/S70cx_ai_middleware /usr/data/backup/S70cx_ai_middleware
-mv /etc/init.d/S97webrtc /usr/data/backup/S97webrtc
-mv /etc/init.d/S99mdns /usr/data/backup/S99mdns
-```
 
 ## Moonraker Printer Notifications (pellcorp specific)
 
