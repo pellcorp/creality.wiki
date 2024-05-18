@@ -219,9 +219,6 @@ Disable the `max_accel_to_decel` in the `[printer]` section.
 I have created a discord topic on this:
 https://discord.com/channels/1154500511777693819/1237952020569260133
 
-I have provided a guide for how I build my version fork of klipper:
-https://github.com/pellcorp/klipper/wiki/Building-Klipper
-
 # K1 Qemu 
 
 I used my k1-qemu project to test my installer.sh script, makes it easier to 'factory reset' and test the basics 
@@ -230,6 +227,7 @@ https://github.com/pellcorp/k1-qemu
 
 # Build Klipper 
 
+I have provided a guide for how I build my version fork of klipper:
 https://github.com/pellcorp/klipper/wiki/Building-Klipper
 
 # TODO 
