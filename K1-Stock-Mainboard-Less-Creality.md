@@ -167,16 +167,6 @@ sed -i '/^square_corner_max_velocity: 200.0$/d' /usr/data/printer_data/config/pr
 
 **IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
 
-After the power cycle you can confirm that the firmware was updated to the nozzle correctly, you need to:
-
-```
-cat /tmp/mcu_update.log
-```
-
-It should show a final line of "Fw update success!"
-
-**NOTE:**  We have not started NGINX at this point because there is a circular dependency between fluidd, klipper and guppyscreen so we will be doing verifications on the command line.
-
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
 ## Install Guppyscreen
@@ -193,12 +183,6 @@ sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/bal
 **IMPORTANT:** Do NOT ignore errors from this installer, if it falls over, its possible it could brick your K1 if the ssh service for instance was not enabled!!!!
 
 **Source:** https://github.com/ballaswag/guppyscreen?tab=readme-ov-file
-
-## Start NGINX
-
-```
-/etc/init.d/S50nginx_service start
-```
 
 #### Fluid Config
 
