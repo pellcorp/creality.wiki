@@ -175,7 +175,8 @@ cp /usr/data/pellcorp/k1/S55klipper_service /etc/init.d/
 /usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
 sync
 ```
-**NOTE:** The sensorless.cfg is copied from `https://github.com/K1-Klipper/installer_script_k1_and_max/blob/main/sensorless.cfg`, but has been slightly modified to position the microprobe in the middle of the bed for z home.
+
+The fork of klipper we use is continually rebased on upstream klipper so the head of master will be force pushed when this rebasing occurs, so if you try to `git pull` it won't work you will need to instead `git pull && git reset --hard origin/master`
 
 ### Printer.cfg changes
 
