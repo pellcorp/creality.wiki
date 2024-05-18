@@ -60,7 +60,7 @@ Full disclosure I have not tried any of these as I don't have a spare cr-touch
 
 Rooting your K1 is a prerequisite:
 
-https://guilouz.github.io/Creality-K1-Series/firmwares/install-and-update-rooted-firmware/#enable-root-access
+https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
 
 # Install moonraker and fluidd or mailsail
 
