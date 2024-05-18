@@ -370,20 +370,7 @@ mv /etc/init.d/S97webrtc /usr/data/backup/S97webrtc
 mv /etc/init.d/S99mdns /usr/data/backup/S99mdns
 ```
 
-# References
-
-I have created a discord topic on this:
-https://discord.com/channels/1154500511777693819/1237952020569260133
-
-I have provided a guide for how I build my version fork of klipper:
-https://github.com/pellcorp/klipper/wiki/Building-Klipper
-
-# TODO 
-
-There is a project https://github.com/cryoz/k1_mcu_flasher which reverse engineered the MCU Update method, I would like to
-use this to replace the use of the mcu_updater service, so its a future todo to look at this.
-
-# Moonraker Printer Notifications (pellcorp specific)
+## Moonraker Printer Notifications (pellcorp specific)
 
 As a final step, I setup notifications using the notifier plugin:
 
@@ -397,3 +384,24 @@ I need to manually update the moonraker.secrets password manually and restart mo
 ```
 /etc/init.d/S56moonraker_service restart
 ```
+
+# References
+
+I have created a discord topic on this:
+https://discord.com/channels/1154500511777693819/1237952020569260133
+
+I have provided a guide for how I build my version fork of klipper:
+https://github.com/pellcorp/klipper/wiki/Building-Klipper
+
+## K1 Qemu 
+
+I used my k1-qemu project to test my installer.sh script, makes it easier to 'factory reset' and test the basics 
+
+https://github.com/pellcorp/k1-qemu
+
+# TODO 
+
+There is a project https://github.com/cryoz/k1_mcu_flasher which reverse engineered the MCU Update method, I would like to
+use this to replace the use of the mcu_updater service, so its a future todo to look at this.
+
+
