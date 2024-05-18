@@ -39,17 +39,22 @@ You can find this on the display, this will require you to redo wifi
 
 ### Emergency Factory Reset
 
-Create a empty file on the USB key called `emergency_factory_reset`, and run '/etc/init.d/S51factoryreset start`, this method is also available if you screw something up and need to force a factory reset, you do this by having that file on the USB key and power cycling the printer.
+Create a empty file on the USB key called `emergency_factory_reset`, and run `/etc/init.d/S51factoryreset start`, this method is also available if you screw something up and need to force a factory reset, you do this by having that file on the USB key and power cycling the printer.
 
 **IMPORTANT:** Thhe S51factoryreset will rename the `emergency_factory_reset` to `emergency_factory_reset.old` to avoid a boot loop, so if you need to use this method again you will need to rename the file.
 
 ## USB key plugged in with debugmode_JumpSelftest
 
 To skip the start up checks you will be asked to go through if you do the factory reset via the Restore to default from display!
+This is essential if you have a probe mounted on the back, to avoid any homing that would damage your probe or print head.
+
+Just make sure there is an empty file called `debugmode_JumpSelftest` on the USB key, you can even do it from the cli of the k1 like so:
+
+```
+touch /tmp/udisk/sda1/debugmode_JumpSelftest
+```
 
 **Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#skip-the-startup-self-check
-
-This is essential if you have a probe mounted on the back, to avoid any homing that would damage your probe or print head.
 
 # The Installation Steps
 
