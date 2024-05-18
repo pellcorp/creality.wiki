@@ -182,6 +182,8 @@ sed -i '/^\[prtouch_v2\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
 sed -i '/^square_corner_max_velocity: 200.0$/d' /usr/data/printer_data/config/printer.cfg
 ```
 
+**Important:** Do not remove the gcode_macro.cfg include, otherwise guppyscreen will fail to update printer.cfg as part of its installation.
+
 **Note:** `square_corner_max_velocity` was never something that was in upstream klipper, this was added to klippy/toolhead.py by creality only, and thus is not supported by vanilla klipper
 
 ### Power Cycle Printer
@@ -266,19 +268,11 @@ Changes:
 - Replace `endstop_pin: tmc2209_stepper_z:virtual_endstop` with `endstop_pin: probe:z_virtual_endstop` 
 - disable the `position_endstop:` 
 
-It should look like this:
+Do it like this:
 
 ```
-[stepper_z]
-step_pin: PB6
-dir_pin: !PB5
-enable_pin: !PC3
-microsteps: 16
-rotation_distance:8
-gear_ratio: 64:20
-endstop_pin: probe:z_virtual_endstop
-position_max: 255
-position_min: -5
+sed 's/^endstop_pin: tmc2209_stepper_z:virtual_endstop.*/endstop_pin: probe:z_virtual_endstop/g' printer.cfg
+sed -i '/^position_endstop: 0/,/^$/d' /usr/data/printer_data/config/printer.cfg
 ```
 
 ### Fan Control Macros
