@@ -207,6 +207,12 @@ sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/bal
 
 ## Setup Probe
 
+You need to delete the existing bed_mesh config as its defined in the separate microprobe.cfg or bltouch.cfg file now
+
+```
+sed -i '/^\[bed_mesh\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
+```
+
 ### Microbrobe
 
 The configuration assumes you are using this mount:
@@ -250,6 +256,8 @@ sed -i '/\[include gcode_macro\.cfg\]/a \[include bltouch\.cfg\]' /usr/data/prin
 I don't have a crtouch, thus I can't really provide any guidance or a sample config file at this time.
 
 ### Replacements for printer.cfg
+
+TODO - make this scriptable!!!!
 
 For microprobe, bltouch and crtouch, you must modify the `[stepper_z]` section.
 
