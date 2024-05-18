@@ -313,6 +313,12 @@ If you get this error:
 
 You have not disabled the `[bl24c16f]` section!
 
+If you get this error:
+
+![image](https://github.com/pellcorp/creality/assets/274990/d3509744-6976-4991-a7e3-6066a220befc)
+
+It means the nozzle mcu was not updated correctly!
+
 ### Warnings
 
 If you get this warning:
