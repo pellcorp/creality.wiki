@@ -100,6 +100,8 @@ so until those are all installed, moonraker may report errors!
 git clone https://github.com/Arksine/moonraker /usr/data/moonraker
 cp /usr/data/pellcorp/k1/S56moonraker_service /etc/init.d/
 cp /usr/data/pellcorp/k1/moonraker.conf /usr/data/printer_data/config/
+cp /usr/data/pellcorp/k1/notifier.conf /usr/data/printer_data/config/
+cp /usr/data/pellcorp/k1/moonraker.secrets /usr/data/printer_data/
 tar -zxf /usr/data/pellcorp/k1/moonraker-env.tar.gz -C /usr/data/
 sync
 ```
@@ -390,5 +392,7 @@ config files I need to copy over.
 /usr/data/pellcorp/k1/curl -s -L "https://raw.githubusercontent.com/pellcorp/printers/master/k1/install/notifier.conf" -o /usr/data/printer_data/config/notifier.conf
 /usr/data/pellcorp/k1/curl -s -L "https://raw.githubusercontent.com/pellcorp/printers/master/k1/install/moonraker.secrets" -o /usr/data/printer_data/moonraker.secrets
 ```
+
+echo "[include notifier.conf]" >> /usr/data/printer_data/config/moonraker.conf
 
 I then need to update the moonraker.secrets password manually
