@@ -119,34 +119,11 @@ This I found a bit easier to use, but still finicky
 
 # Software Changes
 
-**WARNING:** This is not a step by step guide, it's more of a document to share what I did, and perhaps you might find inspiration for your own journey, certainly it is not a good idea to run this script blind, as there is the possibility of bricking your printer by failing to setup the ssh service to restart, and if you also screw up starting guppyscreen or moonraker, you can't even recover from the lack of ssh by using the command line gcode plugin.
+I am currently working on a project called Simple AF K1 Klipper and I am working on this here:
+https://github.com/pellcorp/creality/wiki/K1-Stock-Mainboard-Less-Creality
 
-I do this all via my installation script: https://github.com/pellcorp/printers/blob/master/k1/install.sh
-
-## Root the printer
-
-Rooting the printer is not optional
-
-https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
-
-## Install moonraker and nginx and fluidd
-
-Refer to `install_moonraker` function in my install.sh script.
-
-## Install fluid and make it listen on port 80
-
-Refer to `install_fluid` functions in my install.sh script.
-
-## Install K1 Klipper
-
-I am migrating to as close to vanilla klipper as I can, since k1-klipper repo has been archived, I am working on it here:
-https://github.com/pellcorp/klipper/wiki/Building-Klipper
-
-### Guppy Screen
-
-I then install guppy screen because I wanted to disable a bunch of creality services, mostly to give the anemic CPU some head room, but also because the master-service at least generates a lot of logs that could shorten the life of the flash storage.   I don't need to use creality print or creality cloud either.
-
-Refer to `install_guppyscreen` function in my install.sh script.
+I have retired my original scripts from:
+https://github.com/pellcorp/printers/tree/master/k1
 
 # References
 
