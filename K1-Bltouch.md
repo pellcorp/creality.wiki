@@ -97,8 +97,7 @@ sed -i 's/TRSYNC_TIMEOUT = 0.025/TRSYNC_TIMEOUT = 0.050/g' /usr/share/klipper/kl
 You need to restart klipper for the python changes to take affect:
 
 ```
-/etc/init.d/S55klipper_service stop
-/etc/init.d/S55klipper_service start
+/etc/init.d/S55klipper_service restart
 ```
 
 ## printer.cfg changes
