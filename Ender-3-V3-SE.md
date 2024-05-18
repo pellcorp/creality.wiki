@@ -96,3 +96,9 @@ I am still considering making use of this project to be able to use the stock sc
 
 https://github.com/jpcurti/E3V3SE_display_klipper
 
+## Levelling model
+
+For dialing in z-offset and checking if the levelling is working, these models are helpful
+
+https://www.printables.com/model/812388-official-ender-3-v3-se-bed-level-test
+https://www.printables.com/model/801723-ender-3-v3-se-bed-level-v1
