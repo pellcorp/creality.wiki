@@ -67,13 +67,10 @@ touch /tmp/udisk/sda1/debugmode_JumpSelftest
 
 # The Installation Steps
 
-## Factory reset
-
-This step should have been done earlier, see assumptions
-
 ## Root the printer
 
-If you are using my image, your printer is already rooted
+If you are using my image, your printer is already rooted, otherwise follow this guide:
+https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
 
 ## Get my repo
 
