@@ -210,7 +210,7 @@ https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
 If you have a microprobe:
 
 ```
-cp /usr/data/pellcorp/k1/microprobe-pellcorp-k1.cfg /usr/data/printer_data/config/
+cp /usr/data/pellcorp/k1/microprobe.cfg /usr/data/printer_data/config/
 ```
 
 Add a `[include microprobe.cfg]` in printer.cfg
