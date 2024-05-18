@@ -6,6 +6,9 @@ Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work
 
 **IMPORTANT:** If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!  This guide uses mostly vanilla klipper and no prtouch code at all!!!!
 
+I have provided a guide for how I build my version fork of klipper:
+https://github.com/pellcorp/klipper/wiki/Building-Klipper
+
 # Assumptions
 
 **WARNING:** This guide currently assumes a K1 Speedy, there is no support as yet for K1 Max or K1C!!!!!!
@@ -19,7 +22,7 @@ If you need more help with that, you can take a look at one of these guides:
 
 ## Using my custom rooted firmware
 
-For the rest of this guide I am assuming you have installed my pre-rooted (and pre-ssh enabled) version of k1 firmware 1.3.3.8, with the version number 6.1.3.3.8.
+For the rest of this guide I am assuming you have installed my pre-rooted version of k1 firmware 1.3.3.8, with the version number 6.1.3.3.8.
 
 You can download the image here: https://github.com/pellcorp/downloads/blob/main/creality/k1/firmware/CR4CU220812S11_ota_img_V6.1.3.3.8.img
 
