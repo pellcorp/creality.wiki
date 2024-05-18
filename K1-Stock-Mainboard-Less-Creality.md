@@ -4,10 +4,12 @@
 
 Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), Fluidd, Guppyscreen, latest klipper and no creality gcode!
 
-**IMPORTANT:** If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!  This guide uses mostly vanilla klipper and no prtouch code at all!!!!
+# Is this for me?
 
-I have provided a guide for how I build my version fork of klipper:
-https://github.com/pellcorp/klipper/wiki/Building-Klipper
+If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
+
+If you want to use your strain guages but not prtouch, then check this out instead:
+https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 # Assumptions
 
@@ -365,8 +367,11 @@ mv /etc/init.d/S97webrtc /usr/data/backup/S97webrtc
 mv /etc/init.d/S99mdns /usr/data/backup/S99mdns
 ```
 
-I am sure there are a few more than can be disabled.
+# References
 
-# Emergency Factory Reset
+I have created a discord topic on this:
+https://discord.com/channels/1154500511777693819/1237952020569260133
 
-The `custom_gcode.cfg` has a `EMERGENCY_FACTORY_RESET` macro you can trigger from guppy screen if for some reason you lock yourself out of SSH, but for this macro to work correctly you must have not disable the wipe data service, and you must have cloned my repo to /usr/data/pellcorp!
+I have provided a guide for how I build my version fork of klipper:
+https://github.com/pellcorp/klipper/wiki/Building-Klipper
+
