@@ -6,9 +6,11 @@ Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work
 
 # Is this for me?
 
-If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
+- This guide is for anyone who wants to use a Microprobe, Bltouch or Crtouch with their K1, and use latest klipper and no Creality Gcode.
 
-If you want to use your strain guages but not prtouch, then check this out instead:
+- If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
+
+- If you want to use your strain guages but not prtouch, then check this out instead:
 https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 # Assumptions
