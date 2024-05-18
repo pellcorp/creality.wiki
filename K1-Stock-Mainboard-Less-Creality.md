@@ -143,7 +143,7 @@ sync
 ```
 **NOTE:** The sensorless.cfg is copied from `https://github.com/K1-Klipper/installer_script_k1_and_max/blob/main/sensorless.cfg`, but has been slightly modified to position the microprobe in the middle of the bed for z home.
 
-**IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, refresh fluidd and make sure there are no errors, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
+**IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
 
 After the power cycle you can confirm that the firmware was updated to the nozzle correctly, you need to:
 
@@ -153,7 +153,7 @@ cat /tmp/mcu_update.log
 
 It should show a final line of "Fw update success!"
 
-Not sure if this is relevant after the first time you install the updated klipper firmware as the nozzle will already be up to date, honestly the best way to tell if the firmware is up to date, is if there are no errors from moonraker!
+**NOTE:**  We have not started NGINX at this point because there is a circular dependency between fluidd, klipper and guppyscreen so we will be doing verifications on the command line.
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
