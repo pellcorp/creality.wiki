@@ -114,12 +114,21 @@ rm /usr/data/fluidd.zip
 sync
 ```
 
-## Start moonraker
+## Disable creality services
 
-Moonraker is ready to be started now, nginx can't be started until the creality services are stopped when guppyscreen is installed.
+```
+mkdir -p /usr/data/backup
+/etc/init.d/S99start_app stop
+mv /etc/init.d/S99start_app /usr/data/backup
+```
+
+## Start moonraker and nginx
+
+Moonraker is ready to be started now along with nginx, we stop the creality services including the web server so nginx can start, when we restart be aware that we will be restarting before installing guppyscreen **so the screen will be blank, this is expected!**
 
 ```
 /etc/init.d/S56moonraker_service start
+/etc/init.d/S50nginx_service start
 ```
 
 ## Install Vanilla Klipper
