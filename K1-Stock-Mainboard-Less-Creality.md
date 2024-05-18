@@ -10,7 +10,7 @@ Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work
 
 - If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
 
--If you wish to use a cartogropher probe, this is is not the guide you are looking for, check out this instead: https://discord.com/channels/1154500511777693819/1185022622933733477
+- If you wish to use a cartogropher probe, this is is not the guide you are looking for, check out this instead: https://discord.com/channels/1154500511777693819/1185022622933733477
 
 - If you want to use your strain guages but not prtouch, then check this out instead:
 https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
