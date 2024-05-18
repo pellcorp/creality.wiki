@@ -28,46 +28,14 @@ If you need more help with that, you can take a look at one of these guides:
 - https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2
 - https://github.com/pellcorp/creality/wiki/K1-Bltouch
 
-## Using my custom rooted firmware
+# Using my custom rooted firmware
 
-For the rest of this guide I am assuming you have installed my pre-rooted version of k1 firmware 1.3.3.8, with the version number 6.1.3.3.8.
-
-You can download the image here: https://github.com/pellcorp/downloads/blob/main/creality/k1/firmware/CR4CU220812S11_ota_img_V6.1.3.3.8.img
-
-## Factory Reset 
-
-You **must** do a factory reset before following this guide.  
-
-Do a factory reset using either:
-
-### Wipe All via wipe data service
-
-Executing: `echo "all" | nc -U /var/run/wipe.sock` from the command line
-
-### Restore to default from display
-
-You can find this on the display, this will require you to redo wifi 
-
-### Emergency Factory Reset
-
-Create a empty file on the USB key called `emergency_factory_reset`, and run `/etc/init.d/S51factoryreset start`, this method is also available if you screw something up and need to force a factory reset, you do this by having that file on the USB key and power cycling the printer.
-
-**IMPORTANT:** Thhe S51factoryreset will rename the `emergency_factory_reset` to `emergency_factory_reset.old` to avoid a boot loop, so if you need to use this method again you will need to rename the file.
-
-## USB key plugged in with debugmode_JumpSelftest
-
-To skip the start up checks you will be asked to go through if you do the factory reset via the Restore to default from display!
-This is essential if you have a probe mounted on the back, to avoid any homing that would damage your probe or print head.
-
-Just make sure there is an empty file called `debugmode_JumpSelftest` on the USB key, you can even do it from the cli of the k1 like so:
-
-```
-touch /tmp/udisk/sda1/debugmode_JumpSelftest
-```
-
-**Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#skip-the-startup-self-check
+You can use my custom prerooted firmware, I have done all of the testing for the installer against this firmware freshly factory reset.  You can download the image here: https://github.com/pellcorp/downloads/blob/main/creality/k1/firmware/CR4CU220812S11_ota_img_V6.1.3.3.8.img.  It is based on Creality firmware version 1.3.3.8, refer to https://github.com/pellcorp/creality/tree/main/firmware for more information.
 
 ## Probes
+
+This process assumes a Microprobe, Bltouch or CrTouch are used for levelling, and manual z-offset calibration, some assumptions have been
+made in the default configuration, and I have listed the models I assumed you would use to mount the probe for the `microprobe.cfg` and `bltouch.cfg`.
 
 ### Microprobe
 
@@ -83,10 +51,63 @@ The configuration assumes you are using this mount: https://www.printables.com/m
 
 I don't have a crtouch, thus I can't really provide any guidance or a sample config file at this time.
 
+## Emergency Factory Reset
+
+If the worst happens and you somehow get locked out (for instance for whatever reason the dropbear ssh session does not start or wifi config gets all screwy, it is possible to trigger a emergency factory reset.
+
+It is very easy, you just need to create a empty file called `emergency_factory_reset` on a USB key and make sure the USB key is plugged in, then power cycle the printer, this will initiate a factory reset.
+
+**IMPORTANT:** This factory reset method will rename the `emergency_factory_reset` to `emergency_factory_reset.old` to avoid a boot loop, so if you need to use this method again you will need to rename the file.
+
+**IMPORTANT:** This factory reset method will remove the special service file `/etc/init.d/S51factoryreset` from the k1 (unless you are using my prerooted image), so you won't be able to use it to recover a k1 unless the installer is run again.
+
+This method does not reset wifi or root access, if you reset because of a wifi issue, you should be able to initiate the **Restore to default** via the k1 display instead which will reset everything including root access and wifi credentials.
+
+## USB key plugged in with debugmode_JumpSelftest
+
+To skip the start up checks you will be asked to go through if you do the factory reset via the **Restore to default** option from k1 display screen system menu!
+
+**IMPORTANT:** This is essential if you have a probe mounted on the back, to avoid any homing that would damage your probe or print head!!!
+
+### Easy Method
+
+Just make sure there is an empty file called `debugmode_JumpSelftest` on the USB key.
+
+You can even do it from the cli of the k1 like so:
+
+```
+touch /tmp/udisk/sda1/debugmode_JumpSelftest
+```
+
+**Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#skip-the-startup-self-check
+
 # Root the printer
 
 If you are using my image, your printer is already rooted, otherwise follow this guide:
 https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
+
+## Factory Reset 
+
+You **must** do a factory reset before running the installer.sh.   
+
+**IMPORTANT:** There is likely to be serious consequences if you try and run the installer after installing Moonraker, et al via Guilouz or Creality methods!!!!!!
+
+You can do a factory reset using one of the following options:
+
+### Wipe All via wipe data service
+
+Executing: `echo "all" | nc -U /var/run/wipe.sock` from the command line
+
+**Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/reset-factory-settings/#reset-from-ssh-connection
+
+### Restore to default from display
+
+You can find this on the display, this will require you to reconfigure wifi afterwards, make sure you have the `debugmode_JumpSelftest` file on your USB key and the key is inserted before initiating this!
+
+### Emergency Factory Reset
+
+Create a empty file called `emergency_factory_reset` on the USB key and make sure the USB key is plugged in.   
+Then run `/etc/init.d/S51factoryreset start`
 
 # Installation
 
