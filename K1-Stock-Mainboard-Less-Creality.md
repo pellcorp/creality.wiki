@@ -377,3 +377,7 @@ https://discord.com/channels/1154500511777693819/1237952020569260133
 I have provided a guide for how I build my version fork of klipper:
 https://github.com/pellcorp/klipper/wiki/Building-Klipper
 
+# TODO 
+
+There is a project https://github.com/cryoz/k1_mcu_flasher which reverse engineered the MCU Update method, I would like to
+use this to replace the use of the mcu_updater service, so its a future todo to look at this.
