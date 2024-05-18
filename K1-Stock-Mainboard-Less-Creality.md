@@ -317,7 +317,17 @@ If you get this error:
 
 ![image](https://github.com/pellcorp/creality/assets/274990/d3509744-6976-4991-a7e3-6066a220befc)
 
-It means the nozzle mcu was not updated correctly!
+It means the nozzle mcu was not updated correctly!  Check the log:
+
+```
+cat /tmp/mcu_update.log
+```
+
+This indicates the nozzle was not updated:
+
+[2020-03-01 20:00:06] we should keep only one firmware file for noz0_120_G30 board!
+[2020-03-01 20:00:06] startup app success
+
 
 ### Warnings
 
