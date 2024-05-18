@@ -1,5 +1,7 @@
 # THIS IS A DRAFT NOT READY FOR EXECUTION
 
+**I WILL NOT BE HELD RESPONSIBLE IF YOU BRICK YOUR PRINTER - INSTALLING CUSTOM FIRMWARE IS A RISK**
+
 # What is this?
 
 Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), Fluidd, Guppyscreen, latest klipper and no creality gcode!
@@ -88,35 +90,23 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-upda
 
 # Installation
 
-## Get my repo
-
-```
-git config --global http.sslVerify false
-git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
-sync
-```
-
-## Emergency Factory Reset
-
-If you are not using my image, you will need to copy the factory reset file:
-
-```
-cp /usr/data/pellcorp/k1/S51factoryreset /etc/init.d
-sync
-```
-
-## Installer
-
 There is now an installation script to do all these steps:
 
 - Install Moonraker
 - Install Nginx
 - Disable creality services
 - Install Fluidd and Fluidd Config
-- Start moonraker and nginx
 - Install Vanilla Klipper
 - Install Guppyscreen
-- Setup Microprobe
+- Setup Microprobe or Bltouch
+
+## Installer
+
+```
+git config --global http.sslVerify false
+git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
+sync
+```
 
 You can run the script:
 
