@@ -102,6 +102,14 @@ cp /usr/data/pellcorp/k1/S50nginx_service /etc/init.d/
 sync
 ```
 
+## Disable creality services
+
+```
+mkdir -p /usr/data/backup
+/etc/init.d/S99start_app stop
+mv /etc/init.d/S99start_app /usr/data/backup
+```
+
 ## Install Fluidd
 
 **IMPORTANT:** We are starting nginx after installing fluidd, otherwise nginx may fail to start because the nginx.conf file references /usr/data/fluidd directory for port 80.
@@ -114,13 +122,22 @@ rm /usr/data/fluidd.zip
 sync
 ```
 
-## Disable creality services
+#### Fluid Config
 
 ```
-mkdir -p /usr/data/backup
-/etc/init.d/S99start_app stop
-mv /etc/init.d/S99start_app /usr/data/backup
+git clone https://github.com/fluidd-core/fluidd-config.git /usr/data/fluidd-config
+ln -sf /usr/data/fluidd-config/fluidd.cfg /usr/data/printer_data/config/fluidd.cfg
+sync
 ```
+
+You need to add an include to printer.cfg:
+
+```
+sed -i '/\[include gcode_macro\.cfg\]/a \[include fluidd\.cfg\]' /usr/data/printer_data/config/printer.cfg
+```
+
+**TODO:** It should be possible to configure moonraker update manager to automatically update the fluidd config macros, but the right combination of moonraker.conf steps escapes me for the moment.
+
 
 ## Start moonraker and nginx
 
@@ -152,20 +169,24 @@ sync
 ```
 **NOTE:** The sensorless.cfg is copied from `https://github.com/K1-Klipper/installer_script_k1_and_max/blob/main/sensorless.cfg`, but has been slightly modified to position the microprobe in the middle of the bed for z home.
 
-### Printer.cfg change
+### Printer.cfg changes
 
-You need to disable the `square_corner_max_velocity` setting in the `[printer]` section, and disable the entire `[bl24c16f]` section.
-
-**Note:** `square_corner_max_velocity` was never something that was in upstream klipper, this was added to klippy/toolhead.py by creality only, and thus is not supported by vanilla klipper.
-
-You can make the changes via command line thus, fluidd is not working as yet, because we have not disabled the creality web services and nginx config is supposted to listen on port 80, so we need to make the changes from the command line.
+We need to disable a bunch of stuff that is not supported by mainstream klipper:
 
 ```
 sed -i '/^\[bl24c16f\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
+sed -i '/^\[include gcode_macro\.cfg\]/#\[include gcode_macro\.cfg\]/g' /usr/data/printer_data/config/printer.cfg
+sed -i '/^\[include printer_params\.cfg\]/#\[include printer_params\.cfg\]/g' /usr/data/printer_data/config/printer.cfg
+sed -i '/^\[mcu leveling_mcu\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
+sed -i '/^\[prtouch_v2\]/,/^$/d' /usr/data/printer_data/config/printer.cfg
 sed -i '/^square_corner_max_velocity: 200.0$/d' /usr/data/printer_data/config/printer.cfg
 ```
 
-**IMPORTANT:** You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
+**Note:** `square_corner_max_velocity` was never something that was in upstream klipper, this was added to klippy/toolhead.py by creality only, and thus is not supported by vanilla klipper
+
+### Power Cycle Printer
+
+You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly, if you have any errors at this point, do NOT proceed any further, you need to get this step working flawlessly first.
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
@@ -184,22 +205,6 @@ sh -c "$(wget --no-check-certificate -qO - https://raw.githubusercontent.com/bal
 
 **Source:** https://github.com/ballaswag/guppyscreen?tab=readme-ov-file
 
-#### Fluid Config
-
-```
-git clone https://github.com/fluidd-core/fluidd-config.git /usr/data/fluidd-config
-ln -sf /usr/data/fluidd-config/fluidd.cfg /usr/data/printer_data/config/fluidd.cfg
-sync
-```
-
-You need to add an include to printer.cfg:
-
-```
-[include fluidd.cfg]
-```
-
-**TODO:** It should be possible to configure moonraker update manager to automatically update the fluidd config macros, but the right combination of moonraker.conf steps escapes me for the moment.
-
 ## Setup Probe
 
 ### Microbrobe
@@ -213,7 +218,11 @@ If you have a microprobe:
 cp /usr/data/pellcorp/k1/microprobe.cfg /usr/data/printer_data/config/
 ```
 
-Add a `[include microprobe.cfg]` in printer.cfg
+Add to printer.cfg:
+
+```
+sed -i '/\[include gcode_macro\.cfg\]/a \[include microprobe\.cfg\]' /usr/data/printer_data/config/printer.cfg
+```
 
 **Note:** This configuration file assumes a microprobe is mounted on the side, you may have to tweak the `[bed_mesh], [screws_tilt_adjust], etc` for a different mount.
 
@@ -230,19 +239,15 @@ cp /usr/data/pellcorp/k1/bltouch.cfg /usr/data/printer_data/config/
 
 **Note:** This configuration file assumes a bltouch is mounted on the back of the tool head, you may have to tweak the `[bed_mesh], [screws_tilt_adjust], etc` for a different mount.
 
-Add a `[include bltouch.cfg]` in printer.cfg
+Add to printer.cfg:
+
+```
+sed -i '/\[include gcode_macro\.cfg\]/a \[include bltouch\.cfg\]' /usr/data/printer_data/config/printer.cfg
+```
 
 ### CrTouch
 
 I don't have a crtouch, thus I can't really provide any guidance or a sample config file at this time.
-
-### Removals for printer.cfg
-
-For microprobe, bltouch and crtouch, you must remove the following sections:
-
-- [mcu leveling_mcu]
-- [prtouch_v2]
-- [bedmesh]
 
 ### Replacements for printer.cfg
 
@@ -268,17 +273,6 @@ position_max: 255
 position_min: -5
 ```
 
-## Remove Creality Gcode
-
-Now we get to the fun part, getting rid of creality gcode!
-
-This is very easy to do, you just have to comment out or remove the following includes:
-
-```
-#[include gcode_macro.cfg]
-#[include printer_params.cfg]
-```
-
 ### Fan Control Macros
 
 After commenting out the gcode_macro.cfg and printer_params.cfg, we need to provide our own definition of the M106 and M107 fan controls, otherwise prints sent from a slicer won't turn the fans on and off at the right time or at the right speed, this is easy enough to do:
@@ -287,7 +281,11 @@ After commenting out the gcode_macro.cfg and printer_params.cfg, we need to prov
 cp /usr/data/pellcorp/k1/fan_control.cfg /usr/data/printer_data/config
 ```
 
-Add a `[include fan_control.cfg]` to printer.cfg
+Add a printer.cfg
+
+```
+sed -i '/\[include gcode_macro\.cfg\]/a \[include fan_control\.cfg\]' /usr/data/printer_data/config/printer.cfg
+```
 
 ## Custom Start, End and Cancel Print macros
 
@@ -295,10 +293,13 @@ Finally because we are not using the creality gcode, we need to provide START_PR
 
 ```
 cp /usr/data/pellcorp/k1/custom_gcode.cfg /usr/data/printer_data/config
-```
-Add a `[include custom_gcode.cfg]` to printer.cfg
 
-**Note:** The custom_gcode.cfg also has the `_CLIENT_VARIABLE` fluidd configuration macro
+```
+Add to printer.cfg:
+
+```
+sed -i '/\[include gcode_macro\.cfg\]/a \[include custom_gcode\.cfg\]' /usr/data/printer_data/config/printer.cfg
+```
 
 ### Errors
 
