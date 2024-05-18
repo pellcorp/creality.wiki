@@ -380,3 +380,16 @@ https://github.com/pellcorp/klipper/wiki/Building-Klipper
 
 There is a project https://github.com/cryoz/k1_mcu_flasher which reverse engineered the MCU Update method, I would like to
 use this to replace the use of the mcu_updater service, so its a future todo to look at this.
+
+# Moonraker Printer Notifications
+
+As a final step, I setup notifications using the notifier plugin, from my other repository I have some other
+config files I need to copy over.
+
+```
+/usr/data/pellcorp/k1/curl "https://raw.githubusercontent.com/pellcorp/printers/master/k1/install/notifier.conf" -o /usr/data/printer_data/config/
+/usr/data/pellcorp/k1/curl "https://raw.githubusercontent.com/pellcorp/printers/master/k1/install/moonraker.secrets" -o /usr/data/printer_data/
+```
+
+/usr/data/pellcorp/k1/curl -s -L "https://github.com/fluidd-core/fluidd/releases/download/v1.30.0/fluidd.zip" -o /usr/data/fluidd.zip
+I then need to update the moonraker.secrets password manually
