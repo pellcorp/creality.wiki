@@ -328,6 +328,13 @@ This indicates the nozzle was not updated:
 [2020-03-01 20:00:06] we should keep only one firmware file for noz0_120_G30 board!
 [2020-03-01 20:00:06] startup app success
 
+The error ended up being that there was an older nozzle bin file there that we needed to delete, this is a successful update:
+
+```
+[2020-03-01 20:00:06] noz0_version: noz0_120_G30-noz0_003_000
+[2020-03-01 20:00:06] old version: noz0_120_G30-noz0_003_000, will update: /usr/share/klipper/fw/K1/noz0_120_G30-noz0_007_000.bin
+[2020-03-01 20:00:13] fw_update success
+```
 
 ### Warnings
 
