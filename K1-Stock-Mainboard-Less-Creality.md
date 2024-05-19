@@ -150,6 +150,19 @@ By default with no arguments, the installer.sh will setup for a microprobe, if y
 /usr/data/pellcorp/k1/installer.sh bltouch
 ```
 
+## Dreaded error: RPC failed
+
+You might get this error:
+
+```
+error: RPC failed; curl 18 transfer closed with outstanding read data remaining
+fatal: the remote end hung up unexpectedly
+fatal: early EOF
+fatal: index-pack failed
+```
+
+Just rerun the installer.sh script in this case it saves its last successful stage as it goes and will start from the stage that failed.
+
 ## Power Cycle Printer
 
 You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly
