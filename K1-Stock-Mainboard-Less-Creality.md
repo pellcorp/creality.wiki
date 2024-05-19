@@ -205,8 +205,7 @@ PID_CALIBRATE HEATER=heater_bed TARGET=60
 
 There is no default configuration for input shaping so its basically disabled out of the box.
 
-You can use the GUPPY_SHAPERS macro to do input shaping, just be sure to SAVE CONFIG afterwards.   Because this is stock klipper and 
-stock gcode, there is no need to do the input shapers fix, GUPPY SHAPERS will do both axis.
+You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `SAVE CONFIG` at the end, to choose the automatically selected shaper config, be aware though that the shaper chosen might be suboptimal due to a slight different in vibrations between two options, so you should probably review the output and potentially choose an alternative if it gives you higher recommended max acceleration for minimal increase in vibration
 
 ## Other Calibrations
 
