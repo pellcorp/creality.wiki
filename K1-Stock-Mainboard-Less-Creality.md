@@ -30,6 +30,11 @@ If you need more help with that, you can take a look at one of these guides:
 
 You can use my custom prerooted firmware, I have done all of the testing for the installer against this firmware freshly factory reset.  You can download the image here: https://github.com/pellcorp/downloads/blob/main/creality/k1/firmware/CR4CU220812S11_ota_img_V6.1.3.3.8.img.  It is based on Creality firmware version 1.3.3.8, refer to https://github.com/pellcorp/creality/tree/main/firmware for more information.
 
+## Important
+
+The installer will update the firmware on your nozzle MCU, I am unsure how easy it is to return to stock after this, I assume it should work
+as the mcu updater should force downgrade to a compatible firmware, but i have not tested that.
+
 ## Probes
 
 This process assumes a Microprobe, Bltouch or CrTouch are used for levelling, and manual z-offset calibration, some assumptions have been
