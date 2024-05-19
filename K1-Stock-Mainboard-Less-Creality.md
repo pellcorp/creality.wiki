@@ -215,11 +215,11 @@ Note the default value for pressure advance is set to: `0.04`
 
 ## Z Offset calibration
 
-The microprobe and bltouch a default z-offset is configured, but its a good idea to do a probe calibration, I suggest doing this calibration after heating the nozzle to your normal temp or you can just adjust your z-offset while printing a test print.
+For the microprobe and bltouch a default z-offset is configured, but its a good idea to do a probe calibration, I suggest doing this calibration after heating the nozzle to your normal temp or you can just adjust your z-offset while printing a test print.
 
 ## Default Mesh Profile
 
-By default the `custom_gcode.cfg` file does **not** use adaptive mesh, it assumes you have created a 'default' bed mesh and will use that for all prints.   You cam change the `custom_gcode.cfg` to enable adaptive bed meshes as follows:
+By default the `custom_gcode.cfg` file does **not** use adaptive mesh, it assumes you have created a 'default' bed mesh and will use that for all prints.   You ca change the `custom_gcode.cfg` to enable adaptive bed meshes as follows:
 
 ```
 BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5
