@@ -190,7 +190,9 @@ This is a successful update:
 
 # Post Installation
 
-There are no default values for input shaping
+## Pid Tuning
+
+https://www.klipper3d.org/Config_checks.html?h=pid#calibrate-pid-settings
 
 ## Input Shaping
 
