@@ -149,6 +149,13 @@ By default with no arguments, the installer.sh will setup for a microprobe, if y
 ```
 
 Here is an example of a good run: [Installer Log](installer.log)
+
+## Currently this script is only supported for the original K1!
+
+This script has only ever been tested on a k1, so I have prevented it being used on anything else, you can modify the script
+to remove this check, but you do it at your own risk.   If a few K1M or K1C users want to provide me the tweaked config files
+required for the microprobes to work with the k1c and k1m, we can add official support.
+
 ## Dreaded error: RPC failed
 
 You might get this error:
