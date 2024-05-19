@@ -184,28 +184,17 @@ This is a successful update:
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
-## Moonraker Printer Notifications (pellcorp specific)
-
-As a final step, I setup notifications using the notifier plugin:
-
-```
-/usr/data/pellcorp/k1/curl -s -L "https://raw.githubusercontent.com/pellcorp/printers/master/k1/install/notifier.conf" -o /usr/data/printer_data/config/notifier.conf
-/usr/data/pellcorp/k1/curl -s -L "https://raw.githubusercontent.com/pellcorp/printers/master/k1/install/moonraker.secrets" -o /usr/data/printer_data/moonraker.secrets
-```
-
-I need to manually update the moonraker.secrets password manually and restart moonraker:
-
 ```
 /etc/init.d/S56moonraker_service restart
 ```
 
-## Post Installation
+# Post Installation
 
-### Z Offset calibration
+## Z Offset calibration
 
 The microprobe and bltouch a default z-offset is configured, but its a good idea to do a probe calibration, I suggest doing this calibration after heating the nozzle to your normal temp or you can just adjust your z-offset while printing a test print.
 
-### Default Mesh Profile
+## Default Mesh Profile
 
 By default the `custom_gcode.cfg` file does **not** use adaptive mesh, it assumes you have created a 'default' bed mesh and will use that for all prints.   You cam change the `custom_gcode.cfg` to enable adaptive bed meshes as follows:
 
@@ -216,7 +205,7 @@ BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5
 
 To create a default bed mesh for your printer, heat your bed to your desired temperature for at least 10 minutes and then generate the mesh and save it!
 
-## Errors
+# Errors
 
 If you get this error:
 ![image](https://github.com/pellcorp/creality/assets/274990/53a669b3-7b35-4550-bfbb-28fa5347b661)
@@ -252,7 +241,7 @@ The error ended up being that there was an older nozzle bin file there that we n
 [2020-03-01 20:00:13] fw_update success
 ```
 
-## Warnings
+# Warnings
 
 If you get this warning:
 ![image](https://github.com/pellcorp/creality/assets/274990/d75f92e0-2cd7-4b19-afa8-7aec94a223fd)
