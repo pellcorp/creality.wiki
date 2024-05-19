@@ -114,6 +114,9 @@ rm /tmp/udisk/sda1/emergency_factory_reset.old
 touch /tmp/udisk/sda1/emergency_factory_reset
 /etc/init.d/S51factoryreset start
 ```
+**NOTE:** Using this factory reset method will produce a 3002 error on the screen if you are using my firmware image, this can be safely ignored, its just we did not do a full factory reset, and we dont need the screen anyway as we are about to install guppy screen
+
+![image.png](image/error3002.png)
 
 # Installation
 
