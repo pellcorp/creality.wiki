@@ -199,6 +199,23 @@ I need to manually update the moonraker.secrets password manually and restart mo
 /etc/init.d/S56moonraker_service restart
 ```
 
+## Post Installation
+
+### Z Offset calibration
+
+The microprobe and bltouch a default z-offset is configured, but its a good idea to do a probe calibration, I suggest doing this calibration after heating the nozzle to your normal temp or you can just adjust your z-offset while printing a test print.
+
+### Default Mesh Profile
+
+By default the `custom_gcode.cfg` file does **not** use adaptive mesh, it assumes you have created a 'default' bed mesh and will use that for all prints.   You cam change the `custom_gcode.cfg` to enable adaptive bed meshes as follows:
+
+```
+BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5
+#BED_MESH_PROFILE LOAD=default
+```
+
+To create a default bed mesh for your printer, heat your bed to your desired temperature for at least 10 minutes and then generate the mesh and save it!
+
 ## Errors
 
 If you get this error:
