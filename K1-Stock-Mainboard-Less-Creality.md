@@ -107,7 +107,13 @@ You can find this on the display, this will require you to reconfigure wifi afte
 ### Emergency Factory Reset
 
 Create a empty file called `emergency_factory_reset` on the USB key and make sure the USB key is plugged in.   
-Then run `/etc/init.d/S51factoryreset start`
+Then run `/etc/init.d/S51factoryreset start`:
+
+```
+rm /tmp/udisk/sda1/emergency_factory_reset.old
+touch /tmp/udisk/sda1/emergency_factory_reset
+/etc/init.d/S51factoryreset start
+```
 
 # Installation
 
