@@ -150,6 +150,7 @@ By default with no arguments, the installer.sh will setup for a microprobe, if y
 /usr/data/pellcorp/k1/installer.sh bltouch
 ```
 
+Here is an example of a good run: [Installer Log](installer.log)
 ## Dreaded error: RPC failed
 
 You might get this error:
