@@ -190,6 +190,21 @@ This is a successful update:
 
 # Post Installation
 
+There are no default values for input shaping
+
+## Input Shaping
+
+There is no default configuration for input shaping so its basically disabled out of the box.
+
+You can use the GUPPY_SHAPERS macro to do input shaping, just be sure to SAVE CONFIG afterwards.   Because this is stock klipper and 
+stock gcode, there is no need to do the input shapers fix, GUPPY SHAPERS will do both axis.
+
+## Other Calibrations
+
+https://github.com/SoftFever/OrcaSlicer/wiki/Calibration
+
+Note the default value for pressure advance is set to: `0.04`
+
 ## Z Offset calibration
 
 The microprobe and bltouch a default z-offset is configured, but its a good idea to do a probe calibration, I suggest doing this calibration after heating the nozzle to your normal temp or you can just adjust your z-offset while printing a test print.
