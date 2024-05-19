@@ -241,13 +241,6 @@ The error ended up being that there was an older nozzle bin file there that we n
 [2020-03-01 20:00:13] fw_update success
 ```
 
-# Warnings
-
-If you get this warning:
-![image](https://github.com/pellcorp/creality/assets/274990/d75f92e0-2cd7-4b19-afa8-7aec94a223fd)
-
-Disable the `max_accel_to_decel` in the `[printer]` section.
-
 # References
 
 I have created a discord topic on this:
