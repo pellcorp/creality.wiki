@@ -194,6 +194,13 @@ This is a successful update:
 
 https://www.klipper3d.org/Config_checks.html?h=pid#calibrate-pid-settings
 
+For example you might run these:
+
+```
+PID_CALIBRATE HEATER=extruder TARGET=230
+PID_CALIBRATE HEATER=heater_bed TARGET=60
+```
+
 ## Input Shaping
 
 There is no default configuration for input shaping so its basically disabled out of the box.
