@@ -93,23 +93,8 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-upda
 
 You **must** do a factory reset before running the installer.sh.   
 
-**IMPORTANT:** There is likely to be serious consequences if you try and run the installer after installing Moonraker, et al via Guilouz or Creality methods!!!!!!
+Just run it like this:
 
-You can do a factory reset using one of the following options:
-
-### Wipe All via wipe data service
-
-Executing: `echo "all" | nc -U /var/run/wipe.sock` from the command line
-
-**Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/reset-factory-settings/#reset-from-ssh-connection
-
-### Restore to default from display
-
-You can find this on the display, this will require you to reconfigure wifi afterwards, make sure you have the `debugmode_JumpSelftest` file on your USB key and the key is inserted before initiating this!
-
-### Emergency Factory Reset
-
-Run it:
 ```
 /etc/init.d/S58factoryreset start
 ```
