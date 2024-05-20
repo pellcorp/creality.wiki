@@ -62,7 +62,7 @@ It is very easy, you just need to create a empty file called `emergency_factory_
 
 **IMPORTANT:** This factory reset method will rename the `emergency_factory_reset` to `emergency_factory_reset.old` to avoid a boot loop, so if you need to use this method again you will need to rename the file.
 
-**IMPORTANT:** This factory reset method will remove the special service file `/etc/init.d/S51factoryreset` from the k1 (unless you are using my prerooted image), so you won't be able to use it to recover a k1 unless the installer is run again.
+**IMPORTANT:** This factory reset method will remove the special service file `/etc/init.d/S58factoryreset` from the k1 (unless you are using my prerooted image), so you won't be able to use it to recover a k1 unless the installer is run again.
 
 This method does not reset wifi or root access, if you reset because of a wifi issue, you should be able to initiate the **Restore to default** via the k1 display instead which will reset everything including root access and wifi credentials.
 
@@ -109,15 +109,12 @@ You can find this on the display, this will require you to reconfigure wifi afte
 
 ### Emergency Factory Reset
 
-Create a empty file called `emergency_factory_reset` on the USB key and make sure the USB key is plugged in.   
-Then run `/etc/init.d/S51factoryreset start`:
+Run it:
+```
+/etc/init.d/S58factoryreset start
+```
 
-```
-rm /tmp/udisk/sda1/emergency_factory_reset.old
-touch /tmp/udisk/sda1/emergency_factory_reset
-/etc/init.d/S51factoryreset start
-```
-**NOTE:** Using this factory reset method will produce a 3002 error on the screen if you are using my firmware image, this can be safely ignored, its just we did not do a full factory reset, and we dont need the screen anyway as we are about to install guppy screen
+**NOTE:** Using this factory reset method may produce a 3002 error on the screen if you are using my firmware image, this can be safely ignored, its just we did not do a full factory reset, and we dont need the screen anyway as we are about to install guppy screen
 
 ![error3002.png](image/error3002.png)
 
