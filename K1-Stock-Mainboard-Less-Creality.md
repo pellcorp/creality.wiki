@@ -15,6 +15,8 @@ Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work
 - If you want to use your strain guages but not prtouch, then check this out instead:
 https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
+- -If you wish to use the Guilouz Helper script - this guide is not the guide you are looking for!   The Guilouz Helper and Creality scripts for Mainsail and Fluid are **not** compatible with this project.
+
 # Assumptions
 
 **This guide currently assumes a K1 Speedy, there is no support as yet for K1 Max or K1C!!!!!!**
