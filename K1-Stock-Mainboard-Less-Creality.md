@@ -96,7 +96,7 @@ You **must** do a factory reset before running the installer.sh.
 Just run it like this:
 
 ```
-/etc/init.d/S58factoryreset start
+/etc/init.d/S58factoryreset reset
 ```
 
 **NOTE:** Using this factory reset method may produce a 3002 error on the screen if you are using my firmware image, this can be safely ignored, its just we did not do a full factory reset, and we dont need the screen anyway as we are about to install guppy screen
