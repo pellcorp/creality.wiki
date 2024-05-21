@@ -4,6 +4,8 @@
 
 Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), Fluidd, Guppyscreen, latest klipper and no creality gcode!
 
+This project is a work in project, I am still actively working on it, so keep that in mind, there are bound to be issues that might need fixing or assumptions I have made that do not suit your situation.   I made this project mostly for my needs, so its expected that you might have different needs and want to tweak things.   I will do my best to help you, but I am not an expert.
+
 # Is this for me?
 
 - This guide is for anyone who wants to use a Microprobe, Bltouch or Crtouch with their K1, and use latest klipper and no Creality Gcode.
