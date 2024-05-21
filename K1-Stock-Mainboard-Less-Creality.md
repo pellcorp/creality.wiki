@@ -58,15 +58,13 @@ I don't have a crtouch, thus I can't really provide any guidance or a sample con
 
 If the worst happens and you somehow get locked out (for instance for whatever reason the dropbear ssh session does not start or wifi config gets all screwy, it is possible to trigger a emergency factory reset.
 
-It is very easy, you just need to create a empty file called `factory_reset` on a USB key and make sure the USB key is plugged in, then power cycle the printer, this will initiate a factory reset.
+It is very easy, you just need to create a empty file called `emergency_factory_reset` on a USB key and make sure the USB key is plugged in, then power cycle the printer, this will initiate a factory reset.
 
-**IMPORTANT:** This factory reset method will rename the `factory_reset` to `factory_reset.old` to avoid a boot loop, so if you need to use this method again you will need to rename the file.
+**IMPORTANT:** This factory reset method will rename the `emergency_factory_reset` to `emergency_factory_reset.old` to avoid a boot loop, so if you need to use this method again you will need to rename the file.
 
 **IMPORTANT:** This factory reset method will remove the special service file `/etc/init.d/S58factoryreset` from the k1 (unless you are using my prerooted image), so you won't be able to use it to recover a k1 unless the installer is run again.
 
-This method does not reset wifi or root access, if you reset because of a wifi issue, you should be able to initiate the **Restore to default** via the k1 display instead which will reset everything including root access and wifi credentials.
-
-**Note:** Guilouz took my original idea and extended it a bit and made it nicer, this is the version I am also using now.
+**Note:** This method does not reset wifi or root access
 
 ## USB key plugged in with debugmode_JumpSelftest
 
