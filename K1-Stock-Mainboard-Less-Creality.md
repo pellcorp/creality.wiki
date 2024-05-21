@@ -171,10 +171,6 @@ This is a successful update:
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
-```
-/etc/init.d/S56moonraker_service restart
-```
-
 # Post Installation
 
 At least PID tuning (bed and extruder) and input shaping is required for acceptable printing.  If you try and print
