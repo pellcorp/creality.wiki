@@ -1,105 +1,77 @@
-klipper: src/ar100
-differ: src/atsam/chipid.c
-klipper: src/atsam/fdcan.c
-differ: src/atsam/Kconfig
-differ: src/atsam/main.c
-differ: src/atsam/Makefile
-differ: src/atsam/same70_sysinit.c
-k1: src/atsam/usb_cdc_ep.h
-differ: src/atsamd/adc.c
-differ: src/atsamd/chipid.c
-differ: src/atsamd/fdcan.c
-differ: src/atsamd/gpio.c
-differ: src/atsamd/hard_pwm.c
-differ: src/atsamd/internal.h
-differ: src/atsamd/Kconfig
-differ: src/atsamd/Makefile
-klipper: src/atsamd/samc21_clock.c
-differ: src/atsamd/samd51_watchdog.c
-differ: src/atsamd/sercom.c
-differ: src/atsamd/timer.c
-differ: src/avr/i2c.c
-differ: src/avr/Kconfig
-differ: src/avr/usbserial.c
-differ: src/basecmd.c
-differ: src/command.c
-k1: src/configs
-k1: src/dirzctl.c
-k1: src/fan_check.c
-k1: src/gd32
-differ: src/generic/armcm_boot.c
-differ: src/generic/armcm_link.lds.S
-differ: src/generic/armcm_reset.c
-differ: src/generic/canserial.c
-differ: src/generic/canserial.h
-differ: src/generic/serial_irq.c
-differ: src/generic/usb_canbus.c
-differ: src/generic/usb_cdc.c
-klipper: src/hc32f460
-k1: src/hx711s.c
-differ: src/i2ccmds.c
-differ: src/i2ccmds.h
-klipper: src/i2c_software.c
-klipper: src/i2c_software.h
-differ: src/Kconfig
-differ: src/linux/gpio.c
-differ: src/linux/gpio.h
-differ: src/linux/i2c.c
-differ: src/linux/Kconfig
-differ: src/linux/main.c
-differ: src/linux/Makefile
-differ: src/lpc176x/Kconfig
-differ: src/Makefile
-k1: src/prtouch_v2_cm23.o
-k1: src/prtouch_v2_cm3.o
-k1: src/prtouch_v2_cm4.o
-k1: src/prtouch_v2_compile.c
-differ: src/pru/gpio.c
-klipper: src/pru/intc_map_0.h
-differ: src/pru/internal.h
-differ: src/pru/Kconfig
-differ: src/pru/main.c
-differ: src/pru/Makefile
-differ: src/pru/pru0.c
-klipper: src/pru/resource_table.h
-differ: src/rp2040/Kconfig
-differ: src/rp2040/main.c
-differ: src/rp2040/Makefile
-differ: src/rp2040/rp2040_link.lds.S
-differ: src/rp2040/serial.c
-differ: src/rp2040/spi.c
-differ: src/rp2040/usbserial.c
-differ: src/sched.c
-klipper: src/sdiocmds.c
-klipper: src/sdiocmds.h
-differ: src/sensor_adxl345.c
-differ: src/sensor_angle.c
-klipper: src/sensor_bulk.c
-klipper: src/sensor_bulk.h
-klipper: src/sensor_ldc1612.c
-klipper: src/sensor_lis2dw.c
-differ: src/sensor_mpu9250.c
-differ: src/spicmds.c
-differ: src/stm32/can.c
-differ: src/stm32/dfu_reboot.c
-differ: src/stm32/fdcan.c
-differ: src/stm32/gpioperiph.c
-differ: src/stm32/hard_pwm.c
-differ: src/stm32/internal.h
-differ: src/stm32/Kconfig
-differ: src/stm32/Makefile
-klipper: src/stm32/n32g45x_adc.c
-klipper: src/stm32/sdio.c
-klipper: src/stm32/sdio.h
-differ: src/stm32/spi.c
-differ: src/stm32/stm32f0_i2c.c
-differ: src/stm32/stm32f0_serial.c
-differ: src/stm32/stm32f4.c
-klipper: src/stm32/stm32f7.c
-differ: src/stm32/stm32g0.c
-differ: src/stm32/stm32g4.c
-differ: src/stm32/stm32h7_adc.c
-differ: src/stm32/stm32h7.c
-differ: src/stm32/stm32l4.c
-differ: src/stm32/usbfs.c
-differ: src/stm32/usbotg.c
+src/atsam/chipid.c
+src/atsam/Kconfig
+src/atsam/main.c
+src/atsam/Makefile
+src/atsam/same70_sysinit.c
+src/atsamd/adc.c
+src/atsamd/chipid.c
+src/atsamd/fdcan.c
+src/atsamd/gpio.c
+src/atsamd/hard_pwm.c
+src/atsamd/internal.h
+src/atsamd/Kconfig
+src/atsamd/Makefile
+src/atsamd/samd51_watchdog.c
+src/atsamd/sercom.c
+src/atsamd/timer.c
+src/avr/i2c.c
+src/avr/Kconfig
+src/avr/usbserial.c
+src/basecmd.c
+src/command.c
+src/generic/armcm_boot.c
+src/generic/armcm_link.lds.S
+src/generic/armcm_reset.c
+src/generic/canserial.c
+src/generic/canserial.h
+src/generic/serial_irq.c
+src/generic/usb_canbus.c
+src/generic/usb_cdc.c
+src/i2ccmds.c
+src/i2ccmds.h
+src/Kconfig
+src/linux/gpio.c
+src/linux/gpio.h
+src/linux/i2c.c
+src/linux/Kconfig
+src/linux/main.c
+src/linux/Makefile
+src/lpc176x/Kconfig
+src/Makefile
+src/pru/gpio.c
+src/pru/internal.h
+src/pru/Kconfig
+src/pru/main.c
+src/pru/Makefile
+src/pru/pru0.c
+src/rp2040/Kconfig
+src/rp2040/main.c
+src/rp2040/Makefile
+src/rp2040/rp2040_link.lds.S
+src/rp2040/serial.c
+src/rp2040/spi.c
+src/rp2040/usbserial.c
+src/sched.c
+src/sensor_adxl345.c
+src/sensor_angle.c
+src/sensor_mpu9250.c
+src/spicmds.c
+src/stm32/can.c
+src/stm32/dfu_reboot.c
+src/stm32/fdcan.c
+src/stm32/gpioperiph.c
+src/stm32/hard_pwm.c
+src/stm32/internal.h
+src/stm32/Kconfig
+src/stm32/Makefile
+src/stm32/spi.c
+src/stm32/stm32f0_i2c.c
+src/stm32/stm32f0_serial.c
+src/stm32/stm32f4.c
+src/stm32/stm32g0.c
+src/stm32/stm32g4.c
+src/stm32/stm32h7_adc.c
+src/stm32/stm32h7.c
+src/stm32/stm32l4.c
+src/stm32/usbfs.c
+src/stm32/usbotg.c
