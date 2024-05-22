@@ -97,7 +97,14 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-upda
 
 You **must** do a factory reset before running the installer.sh.   
 
-Just run it like this:
+If you are running this from a stock printer, you must use this method:
+
+```
+echo "all" | nc -U /var/run/wipe.sock
+```
+This method will reset wifi credentials and root access.
+
+If you are factory resetting after running my installer, you can use the following method, which will not remove root access or reset your wifi credentials:
 
 ```
 /etc/init.d/S58factoryreset reset
