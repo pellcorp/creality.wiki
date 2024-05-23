@@ -12,6 +12,18 @@ differences=$CURRENT_DIR/differences.txt
 unchanged=$CURRENT_DIR/commits.txt
 changed=$CURRENT_DIR/changed.txt
 
+git remote get-url klipper3d 2> /dev/null
+if [ $? -ne 0 ]; then
+    echo "Missing klipper3d remote!"
+    exit 1
+fi
+
+git remote get-url creality 2> /dev/null
+if [ $? -ne 0 ]; then
+    echo "Missing creality remote!"
+    exit 1
+fi
+
 if [ -f $unchanged ]; then
     rm $unchanged
 fi
@@ -20,12 +32,11 @@ if [ -f $changed ]; then
     rm $changed
 fi
 
-# this script must be run from the K1_Series_Klipper repo 
-
+# this script must be run from the creality/main branch
+# TODO - add a check for this!!!!
 while IFS= read -r file; do
     if [ -n "$file" ]; then
-        date=$(git log --date=short --pretty=format:"%ad" $file | tail -1)
-        entries=($(git log --date=short --pretty=format:"%ad|%h" pellcorp/master $file | tr '\n' ' '))
+        entries=($(git log --date=short --pretty=format:"%ad|%h" klipper3d/master $file | tr '\n' ' '))
         commits=()
         the_sha=
         for entry in ${entries[@]}; do
