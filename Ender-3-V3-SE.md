@@ -65,7 +65,7 @@ I installed a buck converter and connected it to 24v output on the power supply,
 
 To make it possible to use the printer and CYD-Klipper in my workshop and the house via ethernet, I added a hostapd based wifi access point for the CYD-Klipper screen to use, this means I don't have to worry about switching wifi networks if I move the printer.
 
-https://github.com/pellcorp/printers/tree/master/ender3v3se/klipper/wifiap
+https://www.raspberryconnect.com/projects/65-raspberrypi-hotspot-accesspoints/168-raspberry-pi-hotspot-access-point-dhcpcd-method
 
 ## Y Rods fix
 
