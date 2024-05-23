@@ -61,7 +61,6 @@ Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LI
 
   Files:
   - [probe.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bed-probing-hardware) Needed for BIQU Microprobe and other z-height probes
-  - [bed_mesh.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bed-level-support) New version of bed_mesh with adaptive meshing replacing KAMP
   - [screws_tilt_adjust.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#screws_tilt_adjust) Tool to help adjust bed screws tilt using Z probe
   - [axis_twist_compensation.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#axis_twist_compensation) If your probe has a y-offset from the nozzle this will help correct for a twist in the x-axis
   - [safe_z_home](https://www.klipper3d.org/Config_Reference.html?h=pixel#safe_z_home) Can be used to define how to use the probe for z-homing
