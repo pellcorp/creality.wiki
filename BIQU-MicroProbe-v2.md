@@ -25,7 +25,7 @@ It is not important which MicroProbe package you purchase. The provided mounting
 ## Brackets, firmware, manual
 
 - Mr. Ferro's [side mount](https://www.printables.com/model/860045-microprobe-v2-adapter-for-k1-series) that fits in the LIDAR mount points - recommended.
-- Chinstrap's [mount](https://drive.google.com/file/d/1TRjXhDO3Zyh7_5aR8N86-IVxebTTd65t/view?usp=drive_link) for Bootycalljones Linear Rail Gantry v1.1
+- Chinstrap's [mount](https://raw.githubusercontent.com/pellcorp/creality/main/guide/model/Chinstrap_BTT_Microprobe_Adapter_for_Bootycalljones_Linear_Rail_Gantry_v1.1.step) for Bootycalljones Linear Rail Gantry v1.1
 - BIGTREETECH [MicroProbe GitHub repos](https://github.com/bigtreetech/MicroProbe) with the manuals and firmware
 - [BIQU Micro Probe review](https://www.youtube.com/watch?v=UZB3LEJat6k) video by Stacking Layers 
 - [How to configure the BIQU Microprobe for Klipper](https://www.youtube.com/watch?v=q6ffmH99hRA) video by Stacking Layers
