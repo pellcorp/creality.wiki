@@ -100,6 +100,19 @@ You need to restart klipper for the python changes to take affect:
 /etc/init.d/S55klipper_service restart
 ```
 
+## Creality Gcode Overrides
+
+Some of the macros that are used in stock start print are defined in the `/usr/share/klipper/klippy/extras/custom_macro.py` and also a binary prtouch file we cannot access.    So we need to override a few macros to make it possible to use the stock start print without any changes, its pretty easy, first step is to download a overrides cfg file to your config directory, which you can do easily enough:
+
+```
+wget --no-check-certificate "https://raw.githubusercontent.com/pellcorp/creality/main/probe/creality-gcode-overrides.cfg" -O /usr/data/printer_data/config/creality_overrides.cfg"
+```
+You then need to an a new include to the printer.cfg file like so:
+
+```
+[include creality_overrides.cfg]
+```
+
 ## printer.cfg changes
 
 Some changes are required to printer.cfg, this can be done from mainsail or fluidd, or if you are inclined from the command line.
@@ -184,8 +197,6 @@ position_max: 215
 The **variable_z_safe_g28** variable needs to be changed in the **PRINTER_PARAM** gcode section
 
 From: `variable_z_safe_g28: 8.0` to `variable_z_safe_g28: 10.0`
-
-Comment out the **CX_NOZZLE_CLEAR** in the **START_PRINT** gcode macro.
 
 
 #### Screw Tilt Adjust Configuration
