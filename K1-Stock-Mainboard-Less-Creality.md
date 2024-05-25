@@ -122,6 +122,8 @@ There is now an installation script to do all following steps:
 - Install Nginx
 - Disable creality services
 - Install Fluidd and Fluidd Config
+- Install Mainsail and Mainsail Config (Coming Soon)
+- Install KAMP (Coming soon)
 - Install Vanilla Klipper
 - Install Guppyscreen
 - Setup Microprobe or Bltouch
@@ -181,6 +183,31 @@ This is a successful update:
 ```
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
+
+# KAMP Configuration
+
+This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer.
+
+The `KAMP_Settings.cfg` is available from Fluidd or Mainsail file browser, and you can configure 
+KAMP to enable the whole KAMP experience including Adaptive mesh, or just use the Line Purge and
+Smart Park features.
+
+You should only need to touch the first section which looks like this:
+
+```
+# Below you can include specific configuration files depending on what you want KAMP to do:
+
+#[include ./KAMP/Adaptive_Meshing.cfg]       # Include to enable adaptive meshing configuration.
+#[include ./KAMP/Line_Purge.cfg]             # Include to enable adaptive line purging configuration.
+#[include ./KAMP/Voron_Purge.cfg]            # Include to enable adaptive Voron logo purging configuration.
+#[include ./KAMP/Smart_Park.cfg]             # Include to enable the Smart Park function, which parks the printhead near the print area for final heating.
+```
+
+For the default experience just uncomment the `./KAMP/Adaptive_Meshing.cfg`, `./KAMP/Line_Purge.cfg` and `./KAMP/Smart_Park.cfg` features.
+
+**Important:** Do not enable `./KAMP/Adaptive_Meshing.cfg` if you are using klipper built in `BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5` feature as they will conflict in unfortunate ways!!!!
+
+**Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
 # Post Installation
 
