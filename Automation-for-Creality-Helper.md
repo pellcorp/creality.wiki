@@ -1,5 +1,7 @@
 # Why?
 
+DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** 
+
 If you want to quickly reinstall the helper and a specific set of features, there are ways to hack the scripts with some sed and some other tweaks to be able to do this.
 
 Of course this hack is dodgy and will break if function names, files or the internal structure of menu prompts is changed, you could always fork the Creality-Helper-Script repo and clone that instead to avoid upstream changes breaking stuff, but then you lose out on fixes and also the moonraker update manager will reference the original url anyway and you may end up in a weird state, especially if you try and run this via the menu again, so this is a very niche requirement.
