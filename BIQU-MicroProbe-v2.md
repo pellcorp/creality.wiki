@@ -73,6 +73,8 @@ mv screws_tilt_adjust.py screws_tilt_adjust.py.orig
 wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/v0.12.0/klippy/extras/screws_tilt_adjust.py -O screws_tilt_adjust.py
 mv axis_twist_compensation.py axis_twist_compensation.py.orig
 wget --no-check-certificate https://raw.githubusercontent.com/Klipper3d/klipper/v0.12.0/klippy/extras/axis_twist_compensation.py -O axis_twist_compensation.py
+mv custom_macro.py custom_macro.py.orig
+wget --no-check-certificate "https://raw.githubusercontent.com/pellcorp/creality/main/guide/klippy/extras/custom_macro.py" -O /usr/share/klipper/klippy/extras/custom_macro.py
 ```
 
 - Remove/comment out [prtouch_v2] and [bed_mesh] config sections in printer.cfg
