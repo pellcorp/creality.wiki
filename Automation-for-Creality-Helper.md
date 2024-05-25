@@ -15,9 +15,9 @@ I do it because I want to be able to test changes to the Probe guides I am maint
 We need to hack the helper.sh to allow us to call it with arguments which will then call a downstream script:
 
 ```
-sed -i 's/^update_menu/#update_menu/g' /usr/data/helper-script/helper.sh
-sed -i 's/^main_menu/#main_menu/g' /usr/data/helper-script/helper.sh
-echo 'run $1 $2 || $?' >> /usr/data/helper-script/helper.sh
+sed -i 's/^update_menu/#update_menu/g' /usr/data/helper-script/helper.sh || exit $?
+sed -i 's/^main_menu/#main_menu/g' /usr/data/helper-script/helper.sh || exit $?
+echo 'run $1 $2 || exit $?' >> /usr/data/helper-script/helper.sh || exit $?
 ```
 
 ## Individual installation scripts
@@ -27,31 +27,33 @@ Unfortunately the changes will vary, you do actually have to review each install
 ### Moonraker and Nginx
 
 ```
-sed -i 's/install_msg.*//g' -i /usr/data/helper-script/scripts/moonraker_nginx.sh
-sed -i 's/local yn/local yn=y/g' -i /usr/data/helper-script/scripts/moonraker_nginx.sh
+sed -i 's/install_msg.*//g' -i /usr/data/helper-script/scripts/moonraker_nginx.sh || exit $?
+sed -i 's/local yn/local yn=y/g' -i /usr/data/helper-script/scripts/moonraker_nginx.sh || exit $?
+# moonraker-env extraction to verbose
+sed -i 's/tar -xvf/ tar -xf/g'  -i /usr/data/helper-script/scripts/moonraker_nginx.sh || exit $?
 ```
 
 ## Fluidd
 
 ```
-sed -i 's/remove_msg.*//g' -i /usr/data/helper-script/scripts/creality_web_interface.sh
-sed -i 's/local yn/local yn=y/g' -i /usr/data/helper-script/scripts/creality_web_interface.sh
+sed -i 's/install_msg.*//g' -i /usr/data/helper-script/scripts/fluidd.sh || exit $?
+sed -i 's/local yn/local yn=y/g' -i /usr/data/helper-script/scripts/fluidd.sh || exit $?
 ```
 
 ### Remove Creality Web Services
 
 ```
-sed -i 's/remove_msg.*//g' -i /usr/data/helper-script/scripts/creality_web_interface.sh
-sed -i 's/local yn/local yn=y/g' -i /usr/data/helper-script/scripts/creality_web_interface.sh
+sed -i 's/remove_msg.*//g' -i /usr/data/helper-script/scripts/creality_web_interface.sh || exit $?
+sed -i 's/local yn/local yn=y/g' -i /usr/data/helper-script/scripts/creality_web_interface.sh || exit $?
 ```
 
 ### KAMP
 
 ```
-sed -i 's/install_msg.*//g' -i /usr/data/helper-script/scripts/kamp.sh
-sed -i 's/local yn/local yn=y/g' -i /usr/data/helper-script/scripts/kamp.sh
-sed -i 's/local yn=y_prusa/local yn_prusa=n/g' -i /usr/data/helper-script/scripts/kamp.sh
-sed -i 's/read -p.*//g' -i /usr/data/helper-script/scripts/kamp.sh
+sed -i 's/install_msg.*//g' -i /usr/data/helper-script/scripts/kamp.sh || exit $?
+sed -i 's/local yn/local yn=y/g' -i /usr/data/helper-script/scripts/kamp.sh || exit $?
+sed -i 's/local yn=y_prusa/local yn_prusa=n/g' -i /usr/data/helper-script/scripts/kamp.sh || exit $?
+sed -i 's/read -p.*//g' -i /usr/data/helper-script/scripts/kamp.sh || exit $?
 ```
 
 ## Running
