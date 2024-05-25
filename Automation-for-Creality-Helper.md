@@ -15,9 +15,7 @@ We need to hack the helper.sh to allow us to call it with arguments which will t
 ```
 sed -i 's/^update_menu/#update_menu/g' /usr/data/helper-script/helper.sh
 sed -i 's/^main_menu/#main_menu/g' /usr/data/helper-script/helper.sh
-echo 'run $1 $2' >> /usr/data/helper-script/helper.sh
-echo 'reset' >> /usr/data/helper-script/helper.sh
-echo 'clear' >> /usr/data/helper-script/helper.sh
+echo 'run $1 $2 || $?' >> /usr/data/helper-script/helper.sh
 ```
 
 ## Individual installation scripts
