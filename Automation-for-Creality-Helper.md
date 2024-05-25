@@ -29,7 +29,7 @@ Unfortunately the changes will vary, you do actually have to review each install
 ```
 sed -i 's/install_msg.*//g' -i /usr/data/helper-script/scripts/moonraker_nginx.sh || exit $?
 sed -i 's/local yn/local yn=y/g' -i /usr/data/helper-script/scripts/moonraker_nginx.sh || exit $?
-# moonraker-env extraction to verbose
+# moonraker-env extraction too verbose
 sed -i 's/tar -xvf/ tar -xf/g'  -i /usr/data/helper-script/scripts/moonraker_nginx.sh || exit $?
 ```
 
