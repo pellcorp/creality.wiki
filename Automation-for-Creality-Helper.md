@@ -52,6 +52,15 @@ sed -i 's/local yn=y_prusa/local yn_prusa=n/g' -i /usr/data/helper-script/script
 sed -i 's/read -p.*//g' -i /usr/data/helper-script/scripts/kamp.sh
 ```
 
+## Running
+
+```
+sh /usr/data/helper-script/helper.sh install_moonraker_nginx install_menu_ui_k1
+sh /usr/data/helper-script/helper.sh install_fluidd install_menu_ui_k1
+sh /usr/data/helper-script/helper.sh remove_creality_web_interface install_menu_ui_k1
+sh /usr/data/helper-script/helper.sh install_kamp install_menu_ui_k1
+```
+
 ## Sample Script
 
 ```
