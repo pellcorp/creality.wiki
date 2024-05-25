@@ -245,7 +245,7 @@ For the microprobe and bltouch a default z-offset is configured, but its a good 
 
 ## Default Mesh Profile
 
-By default the `custom_gcode.cfg` file does **not** use adaptive mesh, it assumes you have created a 'default' bed mesh and will use that for all prints.   You ca change the `custom_gcode.cfg` to enable adaptive bed meshes as follows:
+By default the `gcode_macro.cfg` file does **not** use adaptive mesh, it assumes you have created a 'default' bed mesh and will use that for all prints.   You can change the `gcode_macro.cfg` to enable adaptive bed meshes as follows:
 
 ```
 BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5
