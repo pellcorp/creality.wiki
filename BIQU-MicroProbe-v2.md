@@ -77,6 +77,8 @@ mv custom_macro.py custom_macro.py.orig
 wget --no-check-certificate "https://raw.githubusercontent.com/pellcorp/creality/main/guide/klippy/extras/custom_macro.py" -O /usr/share/klipper/klippy/extras/custom_macro.py
 ```
 
+**Note:** We are replacing the creality provided custom_macro.py file as this allows us to redefine some creality macros without prtouch so that existing start print macros should work out of the box.
+
 - Remove/comment out [prtouch_v2] and [bed_mesh] config sections in printer.cfg
 - Add the following config sections to printer.cfg. A copy-paste of this config should work for a Microprobe v2 on a Creality K1 Series motherboard. Please note that only one probe device can be configured at a time (remove any other bltouch, probe, cartographer, ... configurations).
 
