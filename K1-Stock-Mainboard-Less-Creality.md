@@ -184,7 +184,7 @@ This is a successful update:
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
-# KAMP Configuration
+# KAMP Configuration (Coming soon)
 
 This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer.
 
