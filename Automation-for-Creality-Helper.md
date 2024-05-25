@@ -1,6 +1,6 @@
 # Why?
 
-DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** 
+DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F*** DODGY AS F***
 
 If you want to quickly reinstall the helper and a specific set of features, there are ways to hack the scripts with some sed and some other tweaks to be able to do this.
 
