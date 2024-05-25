@@ -54,3 +54,9 @@ sed -i 's/local yn=y_prusa/local yn_prusa=n/g' -i /usr/data/helper-script/script
 sed -i 's/read -p.*//g' -i /usr/data/helper-script/scripts/kamp.sh
 ```
 
+## Sample Script
+
+```
+wget --no-check-certificate "https://raw.githubusercontent.com/pellcorp/creality/jp_mainsail/helper/install.sh" -O install.sh
+chmod 777 install.sh
+```
