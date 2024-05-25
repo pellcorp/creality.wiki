@@ -81,10 +81,15 @@ You need the bltouch.py at least, the screws_tilt_adjust.py is needed to use the
 https://www.klipper3d.org/Axis_Twist_Compensation.html
 
 ```
+cd /usr/share/klipper/klippy/extras/
 wget --no-check-certificate "https://raw.githubusercontent.com/Klipper3d/klipper/v0.12.0/klippy/extras/bltouch.py" -O /usr/share/klipper/klippy/extras/bltouch.py
 wget --no-check-certificate "https://raw.githubusercontent.com/Klipper3d/klipper/v0.12.0/klippy/extras/screws_tilt_adjust.py" -O /usr/share/klipper/klippy/extras/screws_tilt_adjust.py
 wget --no-check-certificate "https://raw.githubusercontent.com/Klipper3d/klipper/v0.12.0/klippy/extras/axis_twist_compensation.py" -O /usr/share/klipper/klippy/extras/axis_twist_compensation.py
+mv /usr/share/klipper/klippy/extras/custom_macro.py /usr/share/klipper/klippy/extras/custom_macro.py.orig
+wget --no-check-certificate "https://raw.githubusercontent.com/pellcorp/creality/main/guide/klippy/extras/custom_macro.py" -O /usr/share/klipper/klippy/extras/custom_macro.py
 ```
+
+**Note:** We are replacing the creality provided `custom_macro.py` file as this allows us to redefine some creality macros without prtouch so that existing start print macros should work out of the box.
 
 ### Fix bltouch/crtouch timeout issue
 
@@ -98,19 +103,6 @@ You need to restart klipper for the python changes to take affect:
 
 ```
 /etc/init.d/S55klipper_service restart
-```
-
-## Creality Gcode Overrides
-
-Some of the macros that are used in stock start print are defined in the `/usr/share/klipper/klippy/extras/custom_macro.py` and also a binary prtouch file we cannot access.    So we need to override a few macros to make it possible to use the stock start print without any changes, its pretty easy, first step is to download a overrides cfg file to your config directory, which you can do easily enough:
-
-```
-wget --no-check-certificate "https://raw.githubusercontent.com/pellcorp/creality/main/probe/creality-gcode-overrides.cfg" -O /usr/data/printer_data/config/creality_overrides.cfg"
-```
-You then need to an a new include to the printer.cfg file like so:
-
-```
-[include creality_overrides.cfg]
 ```
 
 ## printer.cfg changes
