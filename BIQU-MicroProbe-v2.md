@@ -147,7 +147,6 @@ mesh_max: 262,295
 probe_count: 15,15
 fade_start: 1.0
 fade_end: 10.0
-adaptive_margin: 5     # used by Klipper's Native Adaptive Meshing (comment out if using KAMP)
 horizontal_move_z: 5   # how high will the head rise between probing points
 algorithm: bicubic
 bicubic_tension: 0.5
