@@ -171,9 +171,6 @@ endstop_pin: probe:z_virtual_endstop
 ```
 [gcode_macro PRINTER_PARAM]
 variable_z_safe_g28: 10.0   # original value: 3.0
-
-[gcode_macro START_PRINT]
-#CX_NOZZLE_CLEAR
 ```
 
 - To prevent the error "Communication timeout during homing z" run the following command to update the /usr/share/klipper/klippy/mcu.py and change the value of TRSYNC_TIMEOUT from 0.025 to 0.050.
@@ -196,6 +193,7 @@ sed -i 's/TRSYNC_TIMEOUT = 0.025/TRSYNC_TIMEOUT = 0.050/g' /usr/share/klipper/kl
     - Move the nozzle down until it just presses against the paper with some friction but does not damage the paper.
     - Click ACCEPT then issue the command SAVE_CONFIG.
 - Calibrate (measure) the X and Y offset using a PostIt (its glue strip helps prevent it from moving around the plate) and update x_offset and y_offset values
+
 - Correct START_PRINT and END_PRINT macros in gcode_macro.cfg **(to be reviewed!)** :
 
 ```
