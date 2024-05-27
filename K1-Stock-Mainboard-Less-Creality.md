@@ -132,6 +132,7 @@ There is now an installation script to do all following steps:
 
 ```
 git config --global http.sslVerify false
+git config --global http.postBuffer 100000000
 git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
 sync
 ```
