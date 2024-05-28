@@ -21,7 +21,8 @@ https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 # Assumptions
 
-**This guide currently assumes a K1 Speedy, there is no support as yet for K1 Max or K1C!!!!!!**
+**This guide currently assumes a K1.   Soon K1C and K1 Max will be supported, but only for difference probe configuration, and initially
+there will be some post installation fixes required for the K1 Max.
 
 I have made the assumption that you have a physically mounted Microprobe, Bltouch or CrTouch and connected it to the toolhead board with the right cable.
 
