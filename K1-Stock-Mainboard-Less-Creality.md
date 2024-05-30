@@ -308,7 +308,5 @@ https://github.com/pellcorp/k1-qemu
 I have provided a guide for how I build my version fork of klipper:
 https://github.com/pellcorp/klipper/wiki/Building-Klipper
 
-# TODO 
+**Note:** You won't actually need to do this, I will do it for you and my klipper fork will be ready to go, and I will keep the mcu firmware up to date, I just offer this documentation for reference and also or myself :-)
 
-There is a project https://github.com/cryoz/k1_mcu_flasher which reverse engineered the MCU Update method, I would like to
-use this to replace the use of the mcu_updater service, so its a future todo to look at this.
