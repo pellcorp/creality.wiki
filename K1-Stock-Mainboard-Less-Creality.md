@@ -123,8 +123,8 @@ There is now an installation script to do all following steps:
 - Install Nginx
 - Disable creality services
 - Install Fluidd and Fluidd Config
-- Install Mainsail and Mainsail Config (Coming Soon)
-- Install KAMP (Coming soon)
+- Install Mainsail and Mainsail Config **Coming Soon**
+- Install KAMP **Coming Soon**
 - Install Vanilla Klipper
 - Install Guppyscreen
 - Setup Microprobe or Bltouch
