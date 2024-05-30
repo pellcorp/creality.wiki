@@ -303,10 +303,13 @@ I used my k1-qemu project to test my installer.sh script, makes it easier to 'fa
 
 https://github.com/pellcorp/k1-qemu
 
-# Build Klipper 
+# Pellcorp Klipper
+
+The fork of klipper I have is as close to upstream as possible, it has the absolute minimum of changes to support running on a K1, the changes required to build the MCU firmware are a bit more complicated the the version of klipper that runs klippy.
 
 I have provided a guide for how I build my version fork of klipper:
 https://github.com/pellcorp/klipper/wiki/Building-Klipper
 
-**Note:** You won't actually need to do this, I will do it for you and my klipper fork will be ready to go, and I will keep the mcu firmware up to date, I just offer this documentation for reference and also or myself :-)
+There are actually 3 different branches of klipper in my klipper fork of interest: https://github.com/pellcorp/klipper/wiki/Klipper-Branches
 
+TODO - I have build updated versions of the nozzle, bed, main board and host klipper, but I have not as yet tested them, hopefully soon, to date we continue to use the firmware provided from https://github.com/k1-klipper/klipper project.
