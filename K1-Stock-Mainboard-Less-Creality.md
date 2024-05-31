@@ -128,6 +128,7 @@ There is now an installation script to do all following steps:
 - Install Vanilla Klipper
 - Install Guppyscreen
 - Setup Microprobe or Bltouch
+- Install Entware and Enable SFTP / SCP **Coming Soon**
 
 ## Installer
 
