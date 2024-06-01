@@ -37,8 +37,7 @@ You can use my custom prerooted firmware, I have done all of the testing for the
 
 ## Important
 
-The installer will update the firmware on your nozzle MCU, I am unsure how easy it is to return to stock after this, I assume it should work
-as the mcu updater should force downgrade to a compatible firmware, but i have not tested that.
+The installer will update the firmware on your nozzle MCU, if you decide to factory reset to go back to stock or the Guilouz Helper script you will have a 3002 error initially due to this incompatible firmware, just power cycle your printer once more and the error should go away, as the stock firmware will reinstall the older MCU firmware!
 
 ## Probes
 
@@ -103,6 +102,7 @@ If you are running this from a stock printer, you must use this method:
 ```
 echo "all" | nc -U /var/run/wipe.sock
 ```
+
 This method will reset wifi credentials and root access.
 
 If you are factory resetting after running my installer, you can use the following method, which will not remove root access or reset your wifi credentials:
@@ -111,7 +111,7 @@ If you are factory resetting after running my installer, you can use the followi
 /etc/init.d/S58factoryreset reset
 ```
 
-**NOTE:** Using this factory reset method may produce a 3002 error on the screen if you are using my firmware image, this can be safely ignored, its just we did not do a full factory reset, and we dont need the screen anyway as we are about to install guppy screen
+**NOTE:** Using this factory reset method may produce a 3002 error on the screen, this is because one or more of the MCU firmware is too new, just physically restart the printer a second time and the error will go away.  If you are going to rerun the installer.sh don't bother as and we dont need the screen anyway as we are about to install guppy screen.
 
 ![error3002.png](image/error3002.png)
 
@@ -288,7 +288,7 @@ For `/usr/data/printer_data/`:
 For `/usr/data/printer_data/config/`:
 - KAMP_Settings.cfg
 - webcam.conf
-- notifier.cfg
+- notifier.conf
 - bltouch.cfg
 - bltouch-k1.cfg
 - bltouch-k1m.cfg
@@ -316,10 +316,7 @@ rm -rf /usr/data/printer_data/database/
 
 # Post Installation
 
-At least PID tuning (bed and extruder) and input shaping is required for acceptable printing.  If you try and print
-after running the installer.sh and a power cycle but before any calibration you will most likely have horrendous
-quality, the worst you have ever seen on the k1.   After PID tuning and input shaping you should see the same kind
-of quality as you get with stock k1 + input shaper fix.
+At least PID tuning (bed and extruder) and input shaping is required for acceptable printing.  If you try and print after running the installer.sh and a power cycle but before any calibration you will most likely have horrendous quality, the worst you have ever seen on the k1.   After PID tuning and input shaping you should see the same kind of quality as you get with stock k1 + input shaper fix.
 
 ## Pid Tuning
 
