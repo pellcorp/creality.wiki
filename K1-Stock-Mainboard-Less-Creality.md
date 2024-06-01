@@ -257,6 +257,8 @@ For `/usr/data/printer_data/config/`:
 - sensorless.cfg
 - fluidd.cfg
 - mainsail.cfg
+- GuppyScreen/*
+- GuppyScreen/Scripts/*
 
 For `/etc/init.d`:
 - S13mcu_update
