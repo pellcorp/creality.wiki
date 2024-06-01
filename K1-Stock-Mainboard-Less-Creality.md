@@ -258,7 +258,7 @@ For `/usr/data/printer_data/config/`:
 - fluidd.cfg
 - mainsail.cfg
 
-For /etc/init.d:
+For `/etc/init.d`:
 - S13mcu_update
 - S50dropbear
 - S50nginx_service
