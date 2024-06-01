@@ -223,8 +223,6 @@ You need to add `SMART_PARK` to your START_PRINT macro while waiting for the noz
 
 Then restart Klipper (you can just do this from Fluidd or Mainsail)
 
-**Important:** Do not enable `./KAMP/Adaptive_Meshing.cfg` if you are using klipper built in `BED_MESH_CALIBRATE ADAPTIVE=1`.
-
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
 # Updating
