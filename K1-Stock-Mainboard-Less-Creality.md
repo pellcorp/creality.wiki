@@ -259,7 +259,7 @@ For `/usr/data/printer_data/config/`:
 - bltouch-k1m.cfg
 - microprobe.cfg
 - microprobe-k1.cfg
-- microprobe-k1.cfg
+- microprobe-k1m.cfg
 - fluidd.cfg
 - mainsail.cfg
 
