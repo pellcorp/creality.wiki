@@ -225,24 +225,7 @@ So you would trigger an update like this:
 /usr/data/pellcorp/k1/installer.sh --update
 ```
 
-## Reinstall Mode
-
-This mode deletes the `/usr/data/pellcorp.done` file and initiates a re-installation, and restarts of services that need it.
-
-So you would trigger an update like this:
-```
-/usr/data/pellcorp/k1/installer.sh --update
-```
-
-**Note:** A reinstall will automatically determine what probe you currently have, by checking
-for the presence of a `microprobe.cfg' or `bltouch.cfg' in the `/usr/data/printer_data/config` directory, but
- you can override this to setup for a different probe by passing an argument on the command line like so:
-
-```
-/usr/data/pellcorp/k1/installer.sh --reinstall bltouch
-```
-
-## What config files are overridden for an update?
+### Configuration overridden for an update
 
 For `/usr/data/printer_data/`:
 - moonraker.asvc
@@ -269,15 +252,30 @@ These directories (and sub-directories) are entirely replaced:
 - /usr/data/nginx/
 - /usr/data/moonraker-env/
 
-## What additional config files are overridden for a reinstall?
+## Reinstall Mode
 
-For `/usr/data/printer_data/`:
-- moonraker.secrets
+This mode deletes the `/usr/data/pellcorp.done` file and initiates a re-installation, and restarts of services that need it.
+
+So you would trigger an update like this:
+```
+/usr/data/pellcorp/k1/installer.sh --update
+```
+
+**Note:** A reinstall will automatically determine what probe you currently have, by checking
+for the presence of a `microprobe.cfg' or `bltouch.cfg' in the `/usr/data/printer_data/config` directory, but
+ you can override this to setup for a different probe by passing an argument on the command line like so:
+
+```
+/usr/data/pellcorp/k1/installer.sh --reinstall bltouch
+```
+
+### Additional configuration overridden for an reinstall
+
+So all the files overriden or an update plus the following:
 
 For `/usr/data/printer_data/config/`:
 - KAMP_Settings.cfg
 - webcam.conf
-- notifier.conf
 - bltouch.cfg
 - bltouch-k1.cfg
 - bltouch-k1m.cfg
