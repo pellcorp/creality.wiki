@@ -229,7 +229,7 @@ This mode is also handy if for some reason a section failed, say due to a git ti
 
 ## Update Mode
 
-This mode should be the default for an existing installation, as it will install new features but also update existing features as required and restart services as required.
+This mode will install new features but also update existing features as required and restart services as required.
 
 So you would trigger an update like this:
 ```
