@@ -152,7 +152,7 @@ By default with no arguments, the installer.sh will setup for a microprobe, if y
 
 Here is an example of a good run: [Installer Log](installer.log)
 
-## Currently this script is only supported for the K1 and K1C and K1M
+## Currently this script is only supported for the K1 and K1C and K1M (manual steps are required for K1M)
 
 This has official support for the K1, K1C and K1M, but unfortunately at this point the probe configuration for a K1M
 may be incomplete and there may be some post install manual steps required!
@@ -215,7 +215,7 @@ I am introducing basic update support for an existing installation
 
 ## Updating my repo
 
-First of all you need to upgrade the pellcorp/creality repo, you can do this like so:
+First of all you need to upgrade the [pellcorp/creality](https://github.com/pellcorp/creality/) repo, you can do this like so:
 
 ```
 /usr/data/pellcorp/k1/installer.sh --update-repo
@@ -223,9 +223,9 @@ First of all you need to upgrade the pellcorp/creality repo, you can do this lik
 
 ## Install Mode
 
-The default 'install' mode will run the install phase for each part that has not previously been successfully completed.  The installer keeps track of what sections have been completed by writing to the `/usr/data/pellcorp.done` file.
+The default 'install' mode will run the install for each step that has not previously been successfully completed.  The installer keeps track of what steps have been completed by writing to the `/usr/data/pellcorp.done` file.
 
-This mode is also handy if for some reason a section failed, say due to a git timeout, you can just rerun the installer and it will start from the point it failed.
+This mode is also handy if for some reason a section failed, say due to a git timeout, you can just rerun the installer and it will start from the step it failed.
 
 ## Update Mode
 
@@ -252,10 +252,10 @@ for the presence of a `microprobe.cfg' or `bltouch.cfg' in the `/usr/data/printe
 
 ## What config files overridden for an update?
 
-For /usr/data/printer_data/:
+For `/usr/data/printer_data/`:
 - moonraker.asvc
 
-For /usr/data/printer_data/config/:
+For `/usr/data/printer_data/config/`:
 - moonraker.conf
 - fan_control.cfg
 - custom_gcode.cfg
@@ -269,6 +269,18 @@ For /usr/data/printer_data/config/:
 - fluidd.cfg
 - mainsail.cfg
 
+For /etc/init.d:
+- S13mcu_update
+- S50dropbear
+- S50nginx_service
+- S55klipper_service
+- S56moonraker_service
+- S58factoryreset
+
+These directories (and sub-directories) are entirely replaced:
+- /usr/data/nginx/
+- /usr/data/moonraker-env/
+
 ## What additional config files overridden for a reinstall?
 
 The following additional files are overridden for a reinstall:
@@ -281,6 +293,12 @@ For `/usr/data/printer_data/config/`:
 - webcam.conf
 - notifier.cfg
 
+These directories (and sub-directories) are entirely replaced:
+- /usr/data/nginx/
+- /usr/data/klipper/
+- /usr/data/fluidd/
+- /usr/data/mainsail/
+- /usr/data/KAMP/
 
 # Post Installation
 
