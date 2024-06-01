@@ -191,7 +191,9 @@ This is a successful update:
 
 This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer!
 
-Out of the box the installer will enable KAMP purge lines but we will use the built in adaptive mesh instead of KAMP, but that is easy to change!
+By default the installer makes the PURGE_LINE and SMART_PARK macros available from KAMP, but we use the 
+Klipper built in adaptive mesh feature.   Although the SMARK_MACRO is enabled, it is not used by default
+for START_PRINT defined in custom_gcode.cfg.
 
 ## Enable KAMP Adaptive Mesh 
 
