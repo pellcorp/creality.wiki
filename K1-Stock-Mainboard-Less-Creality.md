@@ -193,6 +193,36 @@ This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on
 
 Out of the box the installer will enable KAMP purge lines but we will use the built in adaptive mesh instead of KAMP, but that is easy to change!
 
+## Enable KAMP Adaptive Mesh 
+
+If you want to use KAMP adaptive mesh instead of klipper adaptive mesh
+
+In your START_PRINT macro (so either in the custom_gcode.cfg or wherever you have defined your START_PRINT macro)
+
+Disable this line:
+```
+BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5
+```
+
+Enable this line:
+```
+#BED_MESH_CALIBRATE	
+```
+
+In the `KAMP_Settings.cfg' file you need to enable this line:
+
+```
+[include ./KAMP/Adaptive_Meshing.cfg]
+```
+
+Then restart Klipper (you can just do this from Fluidd or Mainsail)
+
+## Enable KAMP Smark Park
+
+You need to add `SMART_PARK` to your START_PRINT macro while waiting for the nozzle to heat up
+
+Then restart Klipper (you can just do this from Fluidd or Mainsail)
+
 **Important:** Do not enable `./KAMP/Adaptive_Meshing.cfg` if you are using klipper built in `BED_MESH_CALIBRATE ADAPTIVE=1`.
 
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
