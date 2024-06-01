@@ -210,6 +210,79 @@ By default when first installed the `./KAMP/Line_Purge.cfg` will be enabled by A
 
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
+# Updating
+
+I am introducing basic update support for an existing installation
+
+## Updating my repo
+
+First of all you need to upgrade the pellcorp/creality repo, you can do this like so:
+
+```
+/usr/data/pellcorp/k1/installer.sh --update-repo
+```
+
+## Install Mode
+
+The default 'install' mode will run the install phase for each part that has not previously been successfully completed.  The installer keeps track of what sections have been completed by writing to the `/usr/data/pellcorp.done` file.
+
+This mode is also handy if for some reason a section failed, say due to a git timeout, you can just rerun the installer and it will start from the point it failed.
+
+## Update Mode
+
+This mode should be the default for an existing installation, as it will install new features but also update existing features as required and restart services as required.
+
+## Reinstall Mode
+
+This mode deletes the `/usr/data/pellcorp.done` file and initiates a reinstallation, and restarts of services that need it.
+
+**Note:** For a reinstall the moonraker database is backed up and restored, there is currently no way to avoid this, so if you want to have a new moonraker database, just delete it before you run the reinstall:
+
+```
+rm -rf /usr/data/printer_data/database/
+/usr/data/pellcorp/k1/installer.sh --reinstall
+```
+
+**Note:** A reinstall will automatically determine what probe you currently have, by checking
+for the presence of a `microprobe.cfg' or `bltouch.cfg' in the `/usr/data/printer_data/config` directory, but
+ you can override this to setup for a different probe by passing an argument on the command line like so:
+
+```
+/usr/data/pellcorp/k1/installer.sh --reinstall bltouch
+```
+
+## What config files overridden for an update?
+
+For /usr/data/printer_data/:
+- moonraker.asvc
+
+For /usr/data/printer_data/config/:
+- moonraker.conf
+- fan_control.cfg
+- custom_gcode.cfg
+- sensorless.cfg
+- bltouch.cfg
+- bltouch-k1.cfg
+- bltouch-k1m.cfg
+- microprobe.cfg
+- microprobe-k1.cfg
+- microprobe-k1.cfg
+- fluidd.cfg
+- mainsail.cfg
+
+## What additional config files overridden for a reinstall?
+
+The following additional files are overridden for a reinstall:
+
+For `/usr/data/printer_data/`:
+- moonraker.secrets
+
+For `/usr/data/printer_data/config/`:
+- KAMP_Settings.cfg
+- webcam.conf
+- notifier.cfg
+
+
 # Post Installation
 
 At least PID tuning (bed and extruder) and input shaping is required for acceptable printing.  If you try and print
