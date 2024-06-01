@@ -276,6 +276,8 @@ For `/etc/init.d`:
 - S56moonraker_service
 - S58factoryreset
 
+**Note:** For an update the `KAMP_Settings.cfg` is updated to enable LINE_PURGE and SMART_PARK.
+
 These directories (and sub-directories) are entirely replaced:
 - /usr/data/nginx/
 - /usr/data/moonraker-env/
