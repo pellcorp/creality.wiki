@@ -245,7 +245,7 @@ for the presence of a `microprobe.cfg' or `bltouch.cfg' in the `/usr/data/printe
 /usr/data/pellcorp/k1/installer.sh --reinstall bltouch
 ```
 
-## What config files overridden for an update?
+## What config files are overridden for an update?
 
 For `/usr/data/printer_data/`:
 - moonraker.asvc
@@ -258,7 +258,7 @@ For `/usr/data/printer_data/config/`:
 - fluidd.cfg
 - mainsail.cfg
 - GuppyScreen/*
-- GuppyScreen/Scripts/*
+- GuppyScreen/scripts/*
 
 For `/etc/init.d`:
 - S13mcu_update
@@ -341,17 +341,6 @@ Note the default value for pressure advance is set to: `0.04`
 ## Z Offset calibration
 
 For the microprobe and bltouch a default z-offset is configured, but its a good idea to do a probe calibration, I suggest doing this calibration after heating the nozzle to your normal temp or you can just adjust your z-offset while printing a test print.
-
-## Default Mesh Profile
-
-By default the `custom_gcode.cfg` file does **not** use adaptive mesh, it assumes you have created a 'default' bed mesh and will use that for all prints.   You can change the `custom_gcode.cfg` to enable adaptive bed meshes as follows:
-
-```
-BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5
-#BED_MESH_PROFILE LOAD=default
-```
-
-To create a default bed mesh for your printer, heat your bed to your desired temperature for at least 10 minutes and then generate the mesh and save it!
 
 # Errors
 
