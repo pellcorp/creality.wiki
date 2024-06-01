@@ -151,9 +151,7 @@ By default with no arguments, the installer.sh will setup for a microprobe, if y
 /usr/data/pellcorp/k1/installer.sh bltouch
 ```
 
-Here is an example of a good run: [Installer Log](installer.log)
-
-## Currently this script is only supported for the K1 and K1C and K1M (manual steps are required for K1M)
+## This script is supported for the K1 and K1C and K1M (manual steps are required for K1M)
 
 This has official support for the K1, K1C and K1M, but unfortunately at this point the probe configuration for a K1M
 may be incomplete and there may be some post install manual steps required!
