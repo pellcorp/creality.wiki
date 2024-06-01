@@ -47,6 +47,10 @@ made in the default configuration, and I have listed the models I assumed you wo
 
 The configuration assumes you are using this mount: https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
 
+The default microprobe.cfg assumes a V2 microprobe so a post install changes will be required for a V1.
+
+Have a look at the microprobe.cfg after the install has finished and have a look at the commented V1 pin config.
+
 ### Bltouch
 
 The configuration assumes you are using this mount: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
