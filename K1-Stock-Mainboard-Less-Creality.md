@@ -4,10 +4,6 @@
 
 Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), Fluidd, Mainsail, KAMP, Guppyscreen, Entware and up to date Klipper and no creality gcode!
 
-This project is a work in progress.  I am still actively working on it, so keep that in mind, there are bound to be issues that might need fixing or assumptions I have made that do not suit your situation.   
-
-I made this project mostly for my needs, so its expected that you might have different needs and want to tweak things.   I will do my best to help you, but I am not an expert.
-
 # Is this for me?
 
 - This guide is for anyone who wants to use a Microprobe, Bltouch or Crtouch with their K1, and use latest klipper and no Creality Gcode.
@@ -114,7 +110,7 @@ If you are factory resetting after running my installer, you can use the followi
 /etc/init.d/S58factoryreset reset
 ```
 
-**NOTE:** Using this factory reset method may produce a 3002 error on the screen, this is because one or more of the MCU firmware is too new, just physically restart the printer a second time and the error will go away.  If you are going to rerun the installer.sh don't bother as and we dont need the screen anyway as we are about to install guppy screen.
+**NOTE:** Using this factory reset method may produce a 3002 error on the screen, this is because one or more of the MCU firmware is too new, just physically restart the printer a second time and the error will go away.  If you are going to rerun the installer.sh don't bother as we don't need the screen anyway as we are about to install guppy screen.
 
 ![error3002.png](image/error3002.png)
 
