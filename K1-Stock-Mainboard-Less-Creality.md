@@ -239,6 +239,20 @@ First of all you need to upgrade the [pellcorp/creality](https://github.com/pell
 ```
 /usr/data/pellcorp/k1/installer.sh --update-repo
 ```
+### Old Repo Update
+
+If instead of new changes from git you get a message which looks like this:
+
+```
+/usr/data/nginx/sbin/nginx is already running
+
+Please power cycle your printer to activate updated klipper and perform any nozzle firmware update!
+```
+You have a very old version of the pellcorp/creality repo and need to update it manually first, like so:
+
+```
+cd /usr/data/pellcorp && git pull && cd
+```
 
 ## Install Mode
 
