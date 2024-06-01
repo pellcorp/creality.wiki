@@ -281,9 +281,7 @@ These directories (and sub-directories) are entirely replaced:
 - /usr/data/nginx/
 - /usr/data/moonraker-env/
 
-## What additional config files overridden for a reinstall?
-
-The following additional files are overridden for a reinstall:
+## What additional config files are overridden for a reinstall?
 
 For `/usr/data/printer_data/`:
 - moonraker.secrets
