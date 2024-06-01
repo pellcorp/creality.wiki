@@ -210,7 +210,7 @@ By default when first installed the `./KAMP/Line_Purge.cfg` will be enabled by A
 
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
-# Updating
+# Updating **COMING SOON**
 
 I am introducing basic update support for an existing installation
 
