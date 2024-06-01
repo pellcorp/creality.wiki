@@ -23,7 +23,7 @@ https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 # Assumptions
 
-This guide currently assumes you have a K1, K1C or K1 Max.
+This guide assumes you have a K1, K1C or K1 Max.
 
 Current there will be some post installation fixes (microprobe or bltouch config only) required for the K1 Max.
 
