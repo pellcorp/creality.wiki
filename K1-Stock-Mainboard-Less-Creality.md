@@ -255,12 +255,6 @@ For `/usr/data/printer_data/config/`:
 - fan_control.cfg
 - custom_gcode.cfg
 - sensorless.cfg
-- bltouch.cfg
-- bltouch-k1.cfg
-- bltouch-k1m.cfg
-- microprobe.cfg
-- microprobe-k1.cfg
-- microprobe-k1m.cfg
 - fluidd.cfg
 - mainsail.cfg
 
@@ -287,6 +281,12 @@ For `/usr/data/printer_data/config/`:
 - KAMP_Settings.cfg
 - webcam.conf
 - notifier.cfg
+- bltouch.cfg
+- bltouch-k1.cfg
+- bltouch-k1m.cfg
+- microprobe.cfg
+- microprobe-k1.cfg
+- microprobe-k1m.cfg
 
 These directories (and sub-directories) are entirely replaced:
 - /usr/data/nginx/
