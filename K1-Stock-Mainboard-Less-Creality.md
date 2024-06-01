@@ -119,16 +119,17 @@ If you are factory resetting after running my installer, you can use the followi
 
 There is now an installation script to do all following steps:
 
+- Disable creality services
+- Install Emergency Factory Reset feature
+- Install Entware and Enable SFTP / SCP
 - Install Moonraker
 - Install Nginx
-- Disable creality services
 - Install Fluidd and Fluidd Config
 - Install Mainsail and Mainsail Config
 - Install KAMP
 - Install Vanilla Klipper
 - Install Guppyscreen
 - Setup Microprobe or Bltouch
-- Install Entware and Enable SFTP / SCP
 
 ## Installer
 
