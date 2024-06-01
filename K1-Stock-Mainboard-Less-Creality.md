@@ -232,10 +232,19 @@ This mode is also handy if for some reason a section failed, say due to a git ti
 
 This mode should be the default for an existing installation, as it will install new features but also update existing features as required and restart services as required.
 
+So you would trigger an update like this:
+```
+/usr/data/pellcorp/k1/installer.sh --update
+```
+
 ## Reinstall Mode
 
 This mode deletes the `/usr/data/pellcorp.done` file and initiates a re-installation, and restarts of services that need it.
 
+So you would trigger an update like this:
+```
+/usr/data/pellcorp/k1/installer.sh --update
+```
 
 **Note:** A reinstall will automatically determine what probe you currently have, by checking
 for the presence of a `microprobe.cfg' or `bltouch.cfg' in the `/usr/data/printer_data/config` directory, but
