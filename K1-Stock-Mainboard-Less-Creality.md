@@ -186,25 +186,11 @@ This is a successful update:
 
 # KAMP Configuration
 
-This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer.
+This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer!
 
-The `KAMP_Settings.cfg` is available from Fluidd or Mainsail file browser, and you can configure 
-KAMP to enable the whole KAMP experience including Adaptive mesh, or just use the Line Purge and
-Smart Park features.
+Out of the box the installer will enable KAMP purge lines but we will use the built in adaptive mesh instead of KAMP, but that is easy to change!
 
-You should only need to touch the first section which looks like this:
-
-```
-# Below you can include specific configuration files depending on what you want KAMP to do:
-
-#[include ./KAMP/Adaptive_Meshing.cfg]       # Include to enable adaptive meshing configuration.
-[include ./KAMP/Line_Purge.cfg]             # Include to enable adaptive line purging configuration.
-#[include ./KAMP/Voron_Purge.cfg]            # Include to enable adaptive Voron logo purging configuration.
-#[include ./KAMP/Smart_Park.cfg]             # Include to enable the Smart Park function, which parks the printhead near the print area for final heating.
-```
-By default when first installed the `./KAMP/Line_Purge.cfg` will be enabled by Adaptive Klipper meshes will be used instead of KAMP ones.
-
-**Important:** Do not enable `./KAMP/Adaptive_Meshing.cfg` if you are using klipper built in `BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5` feature as they will conflict in unfortunate ways!!!!
+**Important:** Do not enable `./KAMP/Adaptive_Meshing.cfg` if you are using klipper built in `BED_MESH_CALIBRATE ADAPTIVE=1`.
 
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
