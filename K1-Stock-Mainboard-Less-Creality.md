@@ -21,6 +21,10 @@ https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 - If you wish to use the Guilouz Helper script, this guide is not the guide you are looking for!   The Guilouz Helper and Creality scripts for Mainsail and Fluid are **not** compatible with this project.
 
+# MCU Firmware updates 
+
+It is important to know that the installer will cause the firmware on your nozzle MCU to be updated to a later version.  If you decide to factory reset to go back to stock or the Guilouz Helper script you will have a 3002 error initially due to this incompatible firmware, just power cycle your printer once more and the error should go away, as the stock firmware will reinstall the older MCU firmware!
+
 # Assumptions
 
 This guide assumes you have a K1, K1C or K1 Max.
@@ -33,10 +37,6 @@ If you need more help with that, you can take a look at one of these guides:
 
 - https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2
 - https://github.com/pellcorp/creality/wiki/K1-Bltouch
-
-# MCU Firmware updates 
-
-It is important to know that the installer will cause the firmware on your nozzle MCU to be updated to a later version.  If you decide to factory reset to go back to stock or the Guilouz Helper script you will have a 3002 error initially due to this incompatible firmware, just power cycle your printer once more and the error should go away, as the stock firmware will reinstall the older MCU firmware!
 
 ## Probes
 
