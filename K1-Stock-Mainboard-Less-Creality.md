@@ -233,14 +233,8 @@ This mode should be the default for an existing installation, as it will install
 
 ## Reinstall Mode
 
-This mode deletes the `/usr/data/pellcorp.done` file and initiates a reinstallation, and restarts of services that need it.
+This mode deletes the `/usr/data/pellcorp.done` file and initiates a re-installation, and restarts of services that need it.
 
-**Note:** For a reinstall the moonraker database is backed up and restored, there is currently no way to avoid this, so if you want to have a new moonraker database, just delete it before you run the reinstall:
-
-```
-rm -rf /usr/data/printer_data/database/
-/usr/data/pellcorp/k1/installer.sh --reinstall
-```
 
 **Note:** A reinstall will automatically determine what probe you currently have, by checking
 for the presence of a `microprobe.cfg' or `bltouch.cfg' in the `/usr/data/printer_data/config` directory, but
@@ -298,7 +292,18 @@ These directories (and sub-directories) are entirely replaced:
 - /usr/data/klipper/
 - /usr/data/fluidd/
 - /usr/data/mainsail/
+- /usr/data/moonraker/
 - /usr/data/KAMP/
+
+### Moonraker Database
+
+For a reinstall the moonraker database is automatically backed up and restored.  There is currently no way to avoid this, so if you want to have a new moonraker database, just delete it before you run the reinstall.
+
+For example:
+```
+rm -rf /usr/data/printer_data/database/
+/usr/data/pellcorp/k1/installer.sh --reinstall
+```
 
 # Post Installation
 
