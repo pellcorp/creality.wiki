@@ -152,11 +152,10 @@ By default with no arguments, the installer.sh will setup for a microprobe, if y
 
 Here is an example of a good run: [Installer Log](installer.log)
 
-## Currently this script is only supported for the K1 with K1C support coming soon!
+## Currently this script is only supported for the K1 and K1C and K1M
 
-This script has only ever been tested on a k1, so I have prevented it being used on anything else, you can modify the script
-to remove this check, but you do it at your own risk.   If a few K1M or K1C users want to provide me the tweaked config files
-required for the microprobes to work with the k1c and k1m, we can add official support.
+This has official support for the K1, K1C and K1M, but unfortunately at this point the probe configuration for a K1M
+may be incomplete and there may be some post install manual steps required!
 
 ## Dreaded error: RPC failed
 
@@ -186,7 +185,7 @@ This is a successful update:
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
 
-# KAMP Configuration (Coming soon)
+# KAMP Configuration
 
 This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer.
 
