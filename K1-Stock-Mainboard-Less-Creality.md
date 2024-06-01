@@ -34,13 +34,9 @@ If you need more help with that, you can take a look at one of these guides:
 - https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2
 - https://github.com/pellcorp/creality/wiki/K1-Bltouch
 
-# Using my custom rooted firmware
+# MCU Firmware updates 
 
-You can use my custom prerooted firmware, I have done all of the testing for the installer against this firmware freshly factory reset.  You can download the image here: https://github.com/pellcorp/downloads/blob/main/creality/k1/firmware/CR4CU220812S11_ota_img_V6.1.3.3.8.img.  It is based on Creality firmware version 1.3.3.8, refer to https://github.com/pellcorp/creality/tree/main/firmware for more information.
-
-## Important
-
-The installer will update the firmware on your nozzle MCU, if you decide to factory reset to go back to stock or the Guilouz Helper script you will have a 3002 error initially due to this incompatible firmware, just power cycle your printer once more and the error should go away, as the stock firmware will reinstall the older MCU firmware!
+It is important to know that the installer will cause the firmware on your nozzle MCU to be updated to a later version.  If you decide to factory reset to go back to stock or the Guilouz Helper script you will have a 3002 error initially due to this incompatible firmware, just power cycle your printer once more and the error should go away, as the stock firmware will reinstall the older MCU firmware!
 
 ## Probes
 
@@ -69,7 +65,7 @@ It is very easy, you just need to create a empty file called `emergency_factory_
 
 **IMPORTANT:** This factory reset method will rename the `emergency_factory_reset` to `emergency_factory_reset.old` to avoid a boot loop, so if you need to use this method again you will need to rename the file.
 
-**IMPORTANT:** This factory reset method will remove the special service file `/etc/init.d/S58factoryreset` from the k1 (unless you are using my prerooted image), so you won't be able to use it to recover a k1 unless the installer is run again.
+**IMPORTANT:** This factory reset method will remove the special service file `/etc/init.d/S58factoryreset` from the k1 so you won't be able to use it to recover a k1 unless the installer is run again.
 
 **Note:** This method does not reset wifi or root access
 
