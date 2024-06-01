@@ -208,9 +208,10 @@ By default when first installed the `./KAMP/Line_Purge.cfg` will be enabled by A
 
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
-# Updating **COMING SOON**
+# Updating
 
-I am introducing basic update support for an existing installation
+There is now basic support for updating or reinstalling an existing installation without needing a factory reset.   This cannot be used
+to update a printer which runs the helper-script or creality fluidd or mainsail scripts!!!
 
 ## Updating my repo
 
