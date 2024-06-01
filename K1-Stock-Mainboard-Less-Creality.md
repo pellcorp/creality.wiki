@@ -302,9 +302,9 @@ These directories (and sub-directories) are entirely replaced:
 
 This mode deletes the `/usr/data/pellcorp.done` file and initiates a re-installation, and restarts of services that need it.
 
-So you would trigger an update like this:
+So you would trigger an reinstall like this:
 ```
-/usr/data/pellcorp/k1/installer.sh --update
+/usr/data/pellcorp/k1/installer.sh --reinstall
 ```
 
 **Note:** A reinstall will automatically determine what probe you currently have, by checking
