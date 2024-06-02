@@ -1,0 +1,10 @@
+src/atsam/usb_cdc_ep.h
+src/configs
+src/dirzctl.c
+src/fan_check.c
+src/gd32
+src/hx711s.c
+src/prtouch_v2_cm23.o
+src/prtouch_v2_cm3.o
+src/prtouch_v2_cm4.o
+src/prtouch_v2_compile.c
