@@ -178,7 +178,25 @@ cat /tmp/mcu_update.log
 This is a successful update:
 
 ```
-[2020-03-01 20:00:13] fw_update success
+root@K1-2EDB /root [#] cat /tmp/mcu_update.log 
+[2020-03-01 20:00:05] handshake /dev/ttyS7 success
+[2020-03-01 20:00:05] mcu0 ready
+[2020-03-01 20:00:05] handshake /dev/ttyS9 success
+[2020-03-01 20:00:05] bed0 ready
+[2020-03-01 20:00:05] handshake /dev/ttyS1 success
+[2020-03-01 20:00:05] noz0 ready
+[2020-03-01 20:00:05] get_version mcu0_120_G32-mcu0_004_000
+[2020-03-01 20:00:05] mcu0_version: mcu0_120_G32-mcu0_004_000
+[2020-03-01 20:00:05] old version: mcu0_120_G32-mcu0_004_000, will update: /usr/data/pellcorp/k1/fw/K1/mcu0_120_G32-mcu0_005_000.bin
+[2020-03-01 20:00:10] fw_update success
+[2020-03-01 20:00:10] get_version bed0_110_G21-bed0_004_000
+[2020-03-01 20:00:10] bed0_version: bed0_110_G21-bed0_004_000
+[2020-03-01 20:00:10] old version: bed0_110_G21-bed0_004_000, will update: /usr/data/pellcorp/k1/fw/K1/bed0_110_G21-bed0_005_000.bin
+[2020-03-01 20:00:15] fw_update success
+[2020-03-01 20:00:15] get_version noz0_120_G30-noz0_003_000
+[2020-03-01 20:00:15] noz0_version: noz0_120_G30-noz0_003_000
+[2020-03-01 20:00:15] old version: noz0_120_G30-noz0_003_000, will update: /usr/data/pellcorp/k1/fw/K1/noz0_120_G30-noz0_008_000.bin
+[2020-03-01 20:00:20] fw_update success
 ```
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
