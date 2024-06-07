@@ -1,8 +1,13 @@
 Ballaswag has been working on an alternative to my Simple AF K1 Klipper which is to completely replace user space on the K1 with a new build root, which the lot:
 
-- Latest Klipper
-- Moonraker
-- Fluidd 
+- Guppy Screen
+- Pellcorp klipper
+- moonraker
+- fluidd
+- mainsail
+- ustreamer
+- python 3.11.8
+- and other goodies.
 
 # Building
 
