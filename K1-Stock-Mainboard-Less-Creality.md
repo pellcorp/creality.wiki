@@ -427,7 +427,3 @@ The fork of klipper I have is as close to upstream as possible, it has the absol
 
 I have provided a guide for how I build my version fork of klipper:
 https://github.com/pellcorp/klipper/wiki/Building-Klipper
-
-There are actually 3 different branches of klipper in my klipper fork of interest: https://github.com/pellcorp/klipper/wiki/Klipper-Branches
-
-TODO - I have build updated versions of the nozzle, bed, main board and host klipper, but I have not as yet tested them, hopefully soon, to date we continue to use the firmware provided from https://github.com/k1-klipper/klipper project.
