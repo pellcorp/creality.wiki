@@ -22,6 +22,16 @@ docker run -ti -v $PWD:$PWD pellcorp/k1-klipper-fw-build bash -c "cd $PWD && mak
 docker run -ti -v $PWD:$PWD pellcorp/k1-klipper-fw-build bash -c "cd $PWD && make guppyscreen"
 ```
 
+# TODO
+
+Currently what gets built is focused around the BTT Eddy and there are things missing from Simple AF, such as:
+
+- supervisorctl - for allowing moonraker to restart services
+- No KAMP
+- No revised custom fan controls
+- update manager entries for fluidd, mainsail, KAMP
+- the custom_macros.cfg is out of date or has stuff that is not relevant
+
 # References
 
 https://discord.com/channels/1154500511777693819/1174579391037182082/1247824812370558996
