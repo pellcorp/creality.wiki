@@ -134,7 +134,7 @@ There is now an installation script to do all following steps:
 
 ```
 git config --global http.sslVerify false
-git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
+git clone --branch main --depth 1 https://github.com/pellcorp/creality.git /usr/data/pellcorp
 sync
 ```
 
