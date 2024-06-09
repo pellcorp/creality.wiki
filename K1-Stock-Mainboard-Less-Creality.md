@@ -75,6 +75,8 @@ There is an assumption that you be using a slicer like Orca Slicer and Machine s
 
 ![image](https://github.com/pellcorp/creality/assets/274990/8d66736d-1421-4438-ac53-f2ee271af461)
 
+![image](https://github.com/pellcorp/creality/assets/274990/557edc46-fc4e-4183-9577-00d1ef2db2d7)
+
 # Emergency Factory Reset
 
 If the worst happens and you somehow get locked out (for instance for whatever reason the dropbear ssh session does not start or wifi config gets all screwy, it is possible to trigger a emergency factory reset.
