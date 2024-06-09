@@ -17,7 +17,7 @@ https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 # MCU Firmware updates 
 
-It is important to know that the installer will cause the firmware on your nozzle MCU to be updated to a later version.  If you decide to factory reset to go back to stock or the Guilouz Helper script you will have a 3002 error initially due to this incompatible firmware, just power cycle your printer once more and the error should go away, as the stock firmware will reinstall the older MCU firmware!
+It is important to know that the installer will cause the firmware on your nozzle, bed and levelling MCUs to be updated to a later version.  If you decide to factory reset to go back to stock or the Guilouz Helper script you will have a 3002 error initially due to this incompatible firmware, just power cycle your printer once more and the error should go away, as the stock firmware will reinstall the older MCUs firmware!
 
 # Assumptions
 
