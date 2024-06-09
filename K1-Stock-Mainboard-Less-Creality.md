@@ -6,11 +6,9 @@ Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work
 
 # Is this for me?
 
-- This guide is for anyone who wants to use a Microprobe, Bltouch or Crtouch with their K1, and use latest klipper and no Creality Gcode.
+- This guide is for anyone who wants to use a Microprobe, Bltouch, Crtouch or Carto **Coming Soon** with their K1, and use latest klipper and no Creality Gcode.
 
 - If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
-
-- If you wish to use a cartogropher probe, this is is not the guide you are looking for, check out this instead: https://discord.com/channels/1154500511777693819/1185022622933733477
 
 - If you want to use your strain guages but not prtouch, then check this out instead:
 https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
@@ -27,7 +25,7 @@ This guide assumes you have a K1, K1C or K1 Max.
 
 Current there will be some post installation fixes (microprobe or bltouch config only) required for the K1 Max.
 
-I have made the assumption that you have a physically mounted Microprobe, Bltouch or CrTouch and connected it to the toolhead board with the right cable.
+I have made the assumption that you have a physically mounted Microprobe, Bltouch, CrTouch or Cartographer **Coming Soon** and connected to your K1 with the right cable.
 
 If you need more help with that, you can take a look at one of these guides:
 
@@ -36,8 +34,7 @@ If you need more help with that, you can take a look at one of these guides:
 
 ## Probes
 
-This process assumes a Microprobe, Bltouch or CrTouch are used for levelling, and manual z-offset calibration, some assumptions have been
-made in the default configuration, and I have listed the models I assumed you would use to mount the probe for the `microprobe.cfg` and `bltouch.cfg`.
+This process assumes a Microprobe, Bltouch, CrTouch or Cartographer **Coming Soon** are used for levelling, and manual z-offset calibration, some assumptions have been made in the default configuration, and I have listed the models I assumed you would use to mount the probe for the `microprobe.cfg` and `bltouch.cfg`.
 
 ### Microprobe
 
@@ -56,6 +53,29 @@ The configuration assumes you are using this mount: https://www.printables.com/m
 ### CrTouch
 
 I don't have a crtouch, thus I can't really provide any guidance or a sample config file at this time.
+
+### Cartographer **COMING SOON**
+
+Initial support for the Cartographer is being worked on and will hopefully be released soon.    Most of the details and config files for this are referenced and/or copied from https://github.com/K1-Klipper/cartographer-klipper.
+
+There are some manual steps required for the cartographer, specifically figuring out the serial address of your cartographer and adding
+it to the cartographer.cfg is currently not automated, although that could change in a future release.
+
+#### Serial Device
+
+Find the serial device for the cartographer, from the command line:
+
+```
+ls /dev/serial/by-id/usb-Cartographer*
+```
+
+And then replace this like:
+
+```
+serial: /dev/serial/by-id/%REPLACE_ME%   # change this line to have your cartographer id.
+```
+
+With your serial device, and restart klipper.
 
 ## Emergency Factory Reset
 
