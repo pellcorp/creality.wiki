@@ -58,6 +58,10 @@ I don't have a crtouch, thus I can't really provide any guidance or a sample con
 
 Initial support for the Cartographer is being worked on and will hopefully be released soon.
 
+The configuration assumes you are using this mount: https://makerworld.com/en/models/200689
+
+Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing)
+
 ## Emergency Factory Reset
 
 If the worst happens and you somehow get locked out (for instance for whatever reason the dropbear ssh session does not start or wifi config gets all screwy, it is possible to trigger a emergency factory reset.
