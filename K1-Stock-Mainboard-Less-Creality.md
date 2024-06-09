@@ -337,7 +337,7 @@ So you would trigger an reinstall like this:
 ```
 
 **Note:** A reinstall will automatically determine what probe you currently have, by checking
-for the presence of a `microprobe.cfg' or `bltouch.cfg' in the `/usr/data/printer_data/config` directory, but
+for the presence of a `microprobe.cfg', `bltouch.cfg' or 'cartographer.cfg' in the `/usr/data/printer_data/config` directory, but
  you can override this to setup for a different probe by passing an argument on the command line like so:
 
 ```
