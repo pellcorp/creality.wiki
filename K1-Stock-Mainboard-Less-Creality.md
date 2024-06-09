@@ -508,7 +508,7 @@ https://github.com/pellcorp/k1-qemu
 
 # Pellcorp Klipper
 
-The fork of klipper I have is as close to upstream as possible, it has the absolute minimum of changes to support running on a K1, the changes required to build the MCU firmware are a bit more complicated the the version of klipper that runs klippy.
+The fork of klipper I have is as close to upstream as possible, it has the absolute minimum of changes to support running on a K1.
 
 I have provided a guide for how I build my version fork of klipper:
 https://github.com/pellcorp/klipper/wiki/Building-Klipper
