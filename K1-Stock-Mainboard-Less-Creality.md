@@ -84,21 +84,16 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-upda
 
 ## Factory Reset 
 
-You **must** do a factory reset before running the installer.sh.
+You **must** do a factory reset before running the installer.sh.   Follow these steps to do a factory reset, which retains root access and skips the startup calibration checks:
 
 ```
-echo "all" | nc -U /var/run/wipe.sock
+sed -i 's/"self_test_sw":1/"self_test_sw":0/' /usr/data/creality/userdata/config/system_config.json
+wget --no-check-certificate  https://raw.githubusercontent.com/pellcorp/creality/main/k1/services/S58factoryreset
+chmod +x S58factoryreset
+./S58factoryreset reset
 ```
 
-This method will reset wifi credentials and root access.
-
-If you are factory resetting after running my installer, you can use the following method, which will not remove root access or reset your wifi credentials:
-
-```
-/etc/init.d/S58factoryreset reset
-```
-
-**NOTE:** Using this factory reset method may produce a 3002 error on the screen, this is because one or more of the MCU firmware is too new, just physically restart the printer a second time and the error will go away.  If you are going to rerun the installer.sh don't bother as we don't need the screen anyway as we are about to install guppy screen.
+**NOTE:** Using this factory reset method may produce a 3002 error on the screen, this is because one or more of the MCU firmware is too new, just physically restart the printer a second time and the error will go away.  If you are going to run the installer.sh don't bother as the firmware will be updated anyway.
 
 ![error3002.png](image/error3002.png)
 
