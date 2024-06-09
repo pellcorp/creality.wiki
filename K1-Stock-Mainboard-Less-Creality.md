@@ -15,10 +15,6 @@ https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 - If you wish to use the Guilouz Helper script, this guide is not the guide you are looking for!   The Guilouz Helper and Creality scripts for Mainsail and Fluid are **not** compatible with this project.
 
-# MCU Firmware updates 
-
-It is important to know that the installer will cause the firmware on your nozzle, bed and levelling MCUs to be updated to a later version.  If you decide to factory reset to go back to stock or the Guilouz Helper script you will have a 3002 error initially due to this incompatible firmware, just power cycle your printer once more and the error should go away, as the stock firmware will reinstall the older MCUs firmware!
-
 # Assumptions
 
 This guide assumes you have a K1, K1C or K1 Max.
@@ -77,26 +73,6 @@ There is an assumption that you be using a slicer like Orca Slicer and Machine s
 
 ![image](https://github.com/pellcorp/creality/assets/274990/ae4ddb2d-2c1b-47f1-88b0-eddc2c53b01d)
 
-# Root the printer
-
-If you are using my image, your printer is already rooted, otherwise follow this guide:
-https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
-
-## Factory Reset 
-
-You **must** do a factory reset before running the installer.sh.   Follow these steps to do a factory reset, which retains root access and skips the startup calibration checks:
-
-```
-sed -i 's/"self_test_sw":1/"self_test_sw":0/' /usr/data/creality/userdata/config/system_config.json
-wget --no-check-certificate  https://raw.githubusercontent.com/pellcorp/creality/main/k1/services/S58factoryreset
-chmod +x S58factoryreset
-./S58factoryreset reset
-```
-
-**NOTE:** Using this factory reset method may produce a 3002 error on the screen, this is because one or more of the MCU firmware is too new, just physically restart the printer a second time and the error will go away.  If you are going to run the installer.sh don't bother as the firmware will be updated anyway.
-
-![error3002.png](image/error3002.png)
-
 # Installation
 
 There is now an installation script to do all following steps:
@@ -114,6 +90,26 @@ There is now an installation script to do all following steps:
 - Install Guppyscreen
 - Setup Microprobe, Bltouch or Cartographer **COMING SOON**
 
+## Root the printer
+
+You need root access, if you are not already root, then follow this guide
+https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
+
+## Factory Reset 
+
+You **must** do a factory reset before running the installer.sh.   Follow these steps to do a factory reset, which retains root access and skips the startup calibration checks:
+
+```
+sed -i 's/"self_test_sw":1/"self_test_sw":0/' /usr/data/creality/userdata/config/system_config.json
+wget --no-check-certificate  https://raw.githubusercontent.com/pellcorp/creality/main/k1/services/S58factoryreset
+chmod +x S58factoryreset
+./S58factoryreset reset
+```
+
+**NOTE:** Using this factory reset method may produce a 3002 error on the screen, this is because one or more of the MCU firmware is too new, just physically restart the printer a second time and the error will go away.  If you are going to run the installer.sh don't bother as the firmware will be updated anyway.
+
+![error3002.png](image/error3002.png)
+
 ## Installer
 
 ```
@@ -122,15 +118,15 @@ git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
 sync
 ```
 
-You can run the script:
+You can run the script, you must specify the probe you want to use
+
+### Microprobe
 
 ```
-/usr/data/pellcorp/k1/installer.sh
+/usr/data/pellcorp/k1/installer.sh microprobe
 ```
 
 ### Bltouch 
-
-By default with no arguments, the installer.sh will setup for a microprobe, if you have a bltouch or cartographer pass an argument to the installer.sh script as `bltouch` or `cartographer`, so you would run:
 
 ```
 /usr/data/pellcorp/k1/installer.sh bltouch
@@ -138,18 +134,11 @@ By default with no arguments, the installer.sh will setup for a microprobe, if y
 
 ### Cartographer
 
-Or for the cartographer:
-
 ```
 /usr/data/pellcorp/k1/installer.sh cartographer
 ```
 
-## This script is supported for the K1 and K1C and K1M (some manual steps may be required for K1M)
-
-This has official support for the K1, K1C and K1M, but unfortunately at this point the probe configuration for a K1M
-may be incomplete and there may be some post install manual steps required!
-
-## Dreaded error: RPC failed
+### Dreaded error: RPC failed
 
 You might get this error:
 
@@ -162,7 +151,7 @@ fatal: index-pack failed
 
 Just rerun the installer.sh script in this case it saves its last successful stage as it goes and will start from the stage that failed.
 
-## Power Cycle Printer
+### Power Cycle Printer
 
 You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly
 
@@ -194,39 +183,6 @@ root@K1-2EDB /root [#] cat /tmp/mcu_update.log
 ```
 
 **Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
-
-# KAMP Configuration
-
-This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer!
-
-By default the installer makes the LINE_PURGE and SMART_PARK macros available from KAMP, but we use the 
-Klipper built in adaptive mesh feature.
-
-## Enable KAMP Adaptive Mesh 
-
-If you want to use KAMP adaptive mesh instead of klipper adaptive mesh
-
-In your START_PRINT macro (so either in the custom_gcode.cfg or wherever you have defined your START_PRINT macro)
-
-Disable this line:
-```
-BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5
-```
-
-Enable this line:
-```
-#BED_MESH_CALIBRATE	
-```
-
-In the `KAMP_Settings.cfg' file you need to enable this line:
-
-```
-[include ./KAMP/Adaptive_Meshing.cfg]
-```
-
-Then restart Klipper (you can just do this from Fluidd or Mainsail)
-
-**Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
 # Updating
 
@@ -428,6 +384,39 @@ Note the default value for pressure advance is set to: `0.04`
 ## Z Offset calibration
 
 For the microprobe and bltouch a default z-offset is configured, but its a good idea to do a probe calibration, I suggest doing this calibration after heating the nozzle to your normal temp or you can just adjust your z-offset while printing a test print.
+
+# KAMP Configuration
+
+This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer!
+
+By default the installer makes the LINE_PURGE and SMART_PARK macros available from KAMP, but we use the 
+Klipper built in adaptive mesh feature.
+
+## Enable KAMP Adaptive Mesh 
+
+If you want to use KAMP adaptive mesh instead of klipper adaptive mesh
+
+In your START_PRINT macro (so either in the custom_gcode.cfg or wherever you have defined your START_PRINT macro)
+
+Disable this line:
+```
+BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5
+```
+
+Enable this line:
+```
+#BED_MESH_CALIBRATE	
+```
+
+In the `KAMP_Settings.cfg' file you need to enable this line:
+
+```
+[include ./KAMP/Adaptive_Meshing.cfg]
+```
+
+Then restart Klipper (you can just do this from Fluidd or Mainsail)
+
+**Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
 # Errors
 
