@@ -390,7 +390,7 @@ with your serial device, and restart klipper.
 
 1. Move your bed plate 2-3 mm away from the nozzle 
 2. On the homescreen of your web UIX, press the **`CARTO_CALIBRATE`** macro and wait for the Z offset wizard to pop up.
-Follow the [Paper Test Method]
+Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
 ### IMPORTANT SAFETY CHECK
