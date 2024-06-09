@@ -34,13 +34,22 @@ If you need more help with that, you can take a look at one of these guides:
 
 ## Probes
 
-This process assumes a Microprobe, Bltouch, CrTouch or Cartographer **Coming Soon** are used for levelling, and manual z-offset calibration, some assumptions have been made in the default configuration, and I have listed the models I assumed you would use to mount the probe for the `microprobe.cfg` and `bltouch.cfg`.
+This process assumes you are using one of the following probes for levelling:
+
+- Microprobe
+- Bltouch
+- CrTouch
+- Cartographer **Coming Soon** 
+
+It is assumed that you will use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for manual z-offset calibration.
+
+Some assumptions have been made in the default configuration, and I have listed the models I assumed you would use to mount the probe.
 
 ### Microprobe
 
 The configuration assumes you are using this mount: https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
 
-The default microprobe.cfg assumes a V2 microprobe so a post install changes will be required for a V1.
+**IMPORTANT:** The default microprobe.cfg assumes a V2 microprobe so a post install changes will be required for a V1.
 
 Have a look at the microprobe.cfg after the install has finished and have a look at the commented V1 pin config.
 
@@ -52,11 +61,9 @@ The configuration assumes you are using this mount: https://www.printables.com/m
 
 ### CrTouch
 
-I don't have a crtouch, thus I can't really provide any guidance or a sample config file at this time.
+I don't have a crtouch, thus I can't provide any guidance or a sample config file at this time.
 
 ### Cartographer **COMING SOON**
-
-Initial support for the Cartographer is being worked on and will hopefully be released soon.
 
 The configuration assumes you are using this mount: https://makerworld.com/en/models/200689
 
