@@ -133,6 +133,7 @@ There is now an installation script to do all following steps:
 - Disable creality services
 - Install Emergency Factory Reset feature
 - Install Entware and Enable SFTP / SCP
+- Replace Creality cam_app and old mjpg_streamer with entware mjpg_streamer
 - Install Moonraker
 - Install Nginx
 - Install Fluidd and Fluidd Config
