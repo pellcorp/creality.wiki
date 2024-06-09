@@ -2,7 +2,7 @@
 
 # What is this?
 
-Instructions on setting up your K1 with a Microprobe (Blouch or Crtouch can work too), Fluidd, Mainsail, KAMP, Guppyscreen, Entware and up to date Klipper and no creality gcode!
+Instructions on setting up your K1 with a Microprobe, Blouch, Crtouch or Cartographer **Coming Soon**, Fluidd, Mainsail, KAMP, Guppyscreen, Entware and up to date Klipper and no creality gcode!
 
 # Is this for me?
 
