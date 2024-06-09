@@ -148,7 +148,7 @@ There is now an installation script to do all following steps:
 - Install KAMP
 - Install Vanilla Klipper
 - Install Guppyscreen
-- Setup Microprobe or Bltouch
+- Setup Microprobe, Bltouch or Cartographer **COMING SOON**
 
 ## Installer
 
@@ -164,13 +164,19 @@ You can run the script:
 /usr/data/pellcorp/k1/installer.sh
 ```
 
-By default with no arguments, the installer.sh will setup for a microprobe, if you have a bltouch pass an argument to the installer.sh script as `bltouch`, so you would run:
+By default with no arguments, the installer.sh will setup for a microprobe, if you have a bltouch or cartographer pass an argument to the installer.sh script as `bltouch` or `cartographer`, so you would run:
 
 ```
 /usr/data/pellcorp/k1/installer.sh bltouch
 ```
 
-## This script is supported for the K1 and K1C and K1M (manual steps are required for K1M)
+Or for the cartographer:
+
+```
+/usr/data/pellcorp/k1/installer.sh cartographer
+```
+
+## This script is supported for the K1 and K1C and K1M (some manual steps may be required for K1M)
 
 This has official support for the K1, K1C and K1M, but unfortunately at this point the probe configuration for a K1M
 may be incomplete and there may be some post install manual steps required!
@@ -226,8 +232,7 @@ root@K1-2EDB /root [#] cat /tmp/mcu_update.log
 This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer!
 
 By default the installer makes the LINE_PURGE and SMART_PARK macros available from KAMP, but we use the 
-Klipper built in adaptive mesh feature.   Although the SMARK_MACRO is enabled, it is not used by default
-for START_PRINT defined in custom_gcode.cfg.
+Klipper built in adaptive mesh feature.
 
 ## Enable KAMP Adaptive Mesh 
 
@@ -250,12 +255,6 @@ In the `KAMP_Settings.cfg' file you need to enable this line:
 ```
 [include ./KAMP/Adaptive_Meshing.cfg]
 ```
-
-Then restart Klipper (you can just do this from Fluidd or Mainsail)
-
-## Enable KAMP Smark Park
-
-You need to add `SMART_PARK` to your START_PRINT macro while waiting for the nozzle to heat up
 
 Then restart Klipper (you can just do this from Fluidd or Mainsail)
 
@@ -351,7 +350,7 @@ for the presence of a `microprobe.cfg' or `bltouch.cfg' in the `/usr/data/printe
 
 ### Additional configuration overridden for an reinstall
 
-So all the files overriden or an update plus the following:
+So all the files overridden for an update plus the following:
 
 For `/usr/data/printer_data/config/`:
 - KAMP_Settings.cfg
@@ -362,6 +361,9 @@ For `/usr/data/printer_data/config/`:
 - microprobe.cfg
 - microprobe-k1.cfg
 - microprobe-k1m.cfg
+- cartographer.cfg
+- cartographer-k1.cfg
+- cartographer-k1m.cfg
 
 These directories (and sub-directories) are entirely replaced:
 - /usr/data/nginx/
@@ -401,6 +403,12 @@ PID_CALIBRATE HEATER=heater_bed TARGET=60
 There is no default configuration for input shaping so its basically disabled out of the box.
 
 You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `SAVE CONFIG` at the end, to choose the automatically selected shaper config, be aware though that the shaper chosen might be suboptimal due to a slight different in vibrations between two options, so you should probably review the output and potentially choose an alternative if it gives you higher recommended max acceleration for minimal increase in vibration
+
+
+## Cartographer specific
+
+Please make sure you follow these steps carefully to avoid damage to your printer:
+https://github.com/K1-Klipper/cartographer-klipper?tab=readme-ov-file#first-steps-and-calibration
 
 ## Other Calibrations
 
