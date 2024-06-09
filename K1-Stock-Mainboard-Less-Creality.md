@@ -56,26 +56,7 @@ I don't have a crtouch, thus I can't really provide any guidance or a sample con
 
 ### Cartographer **COMING SOON**
 
-Initial support for the Cartographer is being worked on and will hopefully be released soon.    Most of the details and config files for this are referenced and/or copied from https://github.com/K1-Klipper/cartographer-klipper.
-
-There are some manual steps required for the cartographer, specifically figuring out the serial address of your cartographer and adding
-it to the cartographer.cfg is currently not automated, although that could change in a future release.
-
-#### Serial Device
-
-Find the serial device for the cartographer, from the command line:
-
-```
-ls /dev/serial/by-id/usb-Cartographer*
-```
-
-And then replace this like:
-
-```
-serial: /dev/serial/by-id/%REPLACE_ME%   # change this line to have your cartographer id.
-```
-
-With your serial device, and restart klipper.
+Initial support for the Cartographer is being worked on and will hopefully be released soon.
 
 ## Emergency Factory Reset
 
@@ -385,26 +366,27 @@ rm -rf /usr/data/printer_data/database/
 
 # Post Installation
 
-At least PID tuning (bed and extruder) and input shaping is required for acceptable printing.  If you try and print after running the installer.sh and a power cycle but before any calibration you will most likely have horrendous quality, the worst you have ever seen on the k1.   After PID tuning and input shaping you should see the same kind of quality as you get with stock k1 + input shaper fix.
+## Cartographer
 
-## Pid Tuning
+### Serial Device configuration
 
-https://www.klipper3d.org/Config_checks.html?h=pid#calibrate-pid-settings
+**TODO:** This step may soon be automated, but for the moment it is still manual.
 
-For example you might run these:
+After installing you must update the cartographer.cfg with the correct cartographer serial device address.  Find the serial device for the cartographer, from the command line:
 
 ```
-PID_CALIBRATE HEATER=extruder TARGET=230
-PID_CALIBRATE HEATER=heater_bed TARGET=60
+ls /dev/serial/by-id/usb-Cartographer*
 ```
 
-## Input Shaping
+Then replace the line from `cartographer.cfg`:
 
-There is no default configuration for input shaping so its basically disabled out of the box.
+```
+serial: /dev/serial/by-id/%REPLACE_ME%   # change this line to have your cartographer id.
+```
 
-You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `SAVE CONFIG` at the end, to choose the automatically selected shaper config, be aware though that the shaper chosen might be suboptimal due to a slight different in vibrations between two options, so you should probably review the output and potentially choose an alternative if it gives you higher recommended max acceleration for minimal increase in vibration
+with your serial device, and restart klipper.
 
-## Cartographer specific
+### Calibration
 
 1. Move your bed plate 2-3 mm away from the nozzle 
 2. On the homescreen of your web UIX, press the **`CARTO_CALIBRATE`** macro and wait for the Z offset wizard to pop up.
@@ -431,7 +413,28 @@ print_start EXTRUDER_TEMP=[first_layer_temperature] BED_TEMP=[first_layer_bed_te
 
 **Source:** https://github.com/K1-Klipper/cartographer-klipper/blob/master/README.md
 
-## Other Calibrations
+## Tuning
+
+At least PID tuning (bed and extruder) and input shaping is required for acceptable printing.  If you try and print after running the installer.sh and a power cycle but before any calibration you will most likely have horrendous quality, the worst you have ever seen on the k1.   After PID tuning and input shaping you should see the same kind of quality as you get with stock k1 + input shaper fix.
+
+### Pid Tuning
+
+https://www.klipper3d.org/Config_checks.html?h=pid#calibrate-pid-settings
+
+For example you might run these:
+
+```
+PID_CALIBRATE HEATER=extruder TARGET=230
+PID_CALIBRATE HEATER=heater_bed TARGET=60
+```
+
+### Input Shaping
+
+There is no default configuration for input shaping so its basically disabled out of the box.
+
+You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `SAVE CONFIG` at the end, to choose the automatically selected shaper config, be aware though that the shaper chosen might be suboptimal due to a slight different in vibrations between two options, so you should probably review the output and potentially choose an alternative if it gives you higher recommended max acceleration for minimal increase in vibration
+
+### Other Calibrations
 
 https://github.com/SoftFever/OrcaSlicer/wiki/Calibration
 
