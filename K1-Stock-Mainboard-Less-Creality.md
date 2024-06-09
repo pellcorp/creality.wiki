@@ -75,37 +75,7 @@ There is an assumption that you be using a slicer like Orca Slicer and Machine s
 
 ![image](https://github.com/pellcorp/creality/assets/274990/8d66736d-1421-4438-ac53-f2ee271af461)
 
-![image](https://github.com/pellcorp/creality/assets/274990/557edc46-fc4e-4183-9577-00d1ef2db2d7)
-
-# Emergency Factory Reset
-
-If the worst happens and you somehow get locked out (for instance for whatever reason the dropbear ssh session does not start or wifi config gets all screwy, it is possible to trigger a emergency factory reset.
-
-It is very easy, you just need to create a empty file called `emergency_factory_reset` on a USB key and make sure the USB key is plugged in, then power cycle the printer, this will initiate a factory reset.
-
-**IMPORTANT:** This factory reset method will rename the `emergency_factory_reset` to `emergency_factory_reset.old` to avoid a boot loop, so if you need to use this method again you will need to rename the file.
-
-**IMPORTANT:** This factory reset method will remove the special service file `/etc/init.d/S58factoryreset` from the k1 so you won't be able to use it to recover a k1 unless the installer is run again.
-
-**Note:** This method does not reset wifi or root access
-
-# USB key plugged in with debugmode_JumpSelftest
-
-To skip the start up checks you will be asked to go through if you do the factory reset via the **Restore to default** option from k1 display screen system menu!
-
-**IMPORTANT:** This is essential if you have a probe mounted on the back, to avoid any homing that would damage your probe or print head!!!
-
-### Easy Method
-
-Just make sure there is an empty file called `debugmode_JumpSelftest` on the USB key.
-
-You can even do it from the cli of the k1 like so:
-
-```
-touch /tmp/udisk/sda1/debugmode_JumpSelftest
-```
-
-**Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#skip-the-startup-self-check
+![image](https://github.com/pellcorp/creality/assets/274990/ae4ddb2d-2c1b-47f1-88b0-eddc2c53b01d)
 
 # Root the printer
 
@@ -114,9 +84,7 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-upda
 
 ## Factory Reset 
 
-You **must** do a factory reset before running the installer.sh.   
-
-If you are running this from a stock printer, you must use this method:
+You **must** do a factory reset before running the installer.sh.
 
 ```
 echo "all" | nc -U /var/run/wipe.sock
@@ -519,3 +487,33 @@ The fork of klipper I have is as close to upstream as possible, it has the absol
 
 I have provided a guide for how I build my version fork of klipper:
 https://github.com/pellcorp/klipper/wiki/Building-Klipper
+
+# Emergency Factory Reset
+
+If the worst happens and you somehow get locked out (for instance for whatever reason the dropbear ssh session does not start or wifi config gets all screwy, it is possible to trigger a emergency factory reset.
+
+It is very easy, you just need to create a empty file called `emergency_factory_reset` on a USB key and make sure the USB key is plugged in, then power cycle the printer, this will initiate a factory reset.
+
+**IMPORTANT:** This factory reset method will rename the `emergency_factory_reset` to `emergency_factory_reset.old` to avoid a boot loop, so if you need to use this method again you will need to rename the file.
+
+**IMPORTANT:** This factory reset method will remove the special service file `/etc/init.d/S58factoryreset` from the k1 so you won't be able to use it to recover a k1 unless the installer is run again.
+
+**Note:** This method does not reset wifi or root access
+
+# USB key plugged in with debugmode_JumpSelftest
+
+To skip the start up checks you will be asked to go through if you do the factory reset via the **Restore to default** option from k1 display screen system menu!
+
+**IMPORTANT:** This is essential if you have a probe mounted on the back, to avoid any homing that would damage your probe or print head!!!
+
+### Easy Method
+
+Just make sure there is an empty file called `debugmode_JumpSelftest` on the USB key.
+
+You can even do it from the cli of the k1 like so:
+
+```
+touch /tmp/udisk/sda1/debugmode_JumpSelftest
+```
+
+**Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#skip-the-startup-self-check
