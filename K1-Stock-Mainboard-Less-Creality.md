@@ -156,11 +156,15 @@ You can run the script:
 /usr/data/pellcorp/k1/installer.sh
 ```
 
+### Bltouch 
+
 By default with no arguments, the installer.sh will setup for a microprobe, if you have a bltouch or cartographer pass an argument to the installer.sh script as `bltouch` or `cartographer`, so you would run:
 
 ```
 /usr/data/pellcorp/k1/installer.sh bltouch
 ```
+
+### Cartographer
 
 Or for the cartographer:
 
