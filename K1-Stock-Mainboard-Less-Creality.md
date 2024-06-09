@@ -69,7 +69,13 @@ The configuration assumes you are using this mount: https://makerworld.com/en/mo
 
 Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing)
 
-## Emergency Factory Reset
+## Slicer Settings
+
+There is an assumption that you be using a slicer like Orca Slicer and Machine start print G-code like:
+
+![image](https://github.com/pellcorp/creality/assets/274990/8d66736d-1421-4438-ac53-f2ee271af461)
+
+# Emergency Factory Reset
 
 If the worst happens and you somehow get locked out (for instance for whatever reason the dropbear ssh session does not start or wifi config gets all screwy, it is possible to trigger a emergency factory reset.
 
@@ -81,7 +87,7 @@ It is very easy, you just need to create a empty file called `emergency_factory_
 
 **Note:** This method does not reset wifi or root access
 
-## USB key plugged in with debugmode_JumpSelftest
+# USB key plugged in with debugmode_JumpSelftest
 
 To skip the start up checks you will be asked to go through if you do the factory reset via the **Restore to default** option from k1 display screen system menu!
 
