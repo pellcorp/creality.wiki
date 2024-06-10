@@ -73,6 +73,8 @@ There is an assumption that you are using a slicer like Orca licer and Machine G
 
 ![image](https://github.com/pellcorp/creality/assets/274990/ae4ddb2d-2c1b-47f1-88b0-eddc2c53b01d)
 
+**WARNING:** The 
+
 # Installation
 
 There is now an installation script to do all following steps:
@@ -173,7 +175,7 @@ Just rerun the installer.sh script (with the same probe argument) in this case i
 
 ### Firmware busy! Please shutdown Klipper and then retry.
 
-If you see this restarting klipper ignore it, it just means we need to power cycle the printer.
+If you see this restarting klipper ignore it, it just means you need to power cycle the printer.
 
 ### Power Cycle Printer
 
