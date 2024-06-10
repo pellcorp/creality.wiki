@@ -126,7 +126,7 @@ So you will need to do whatever you do to reset your known_hosts on your machine
 ssh-keygen -R "ip_of_your_printer"
 ```
 
-Using this factory reset method may produce a 3002 error on the screen, this is because one or more of the MCU firmware is too new, just physically restart the printer a second time and the error will go away.  If you are going to run the installer.sh don't bother as the firmware will be updated anyway.
+If you factory reset your printer after using this project, the creality stock screen will most likely show a 3002 error.  This is perfectly normal, it just means that the firmware flashed to the Nozzle, Bed and MCU is too new.  If you wish to return to stock and/or Guilouz helper, just physically restart the printer a second time and the error will go away.  If you are going to reinstall this project, you do not need to do anything, we will be replacing the stock screen with guppyscreen soon enough.
 
 ![error3002.png](image/error3002.png)
 
