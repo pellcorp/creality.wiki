@@ -132,7 +132,7 @@ git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
 sync
 ```
 
-You can run the script, you must specify the probe you want to use
+To run the script, you must specify the probe you want to use.
 
 ### Microprobe
 
@@ -152,7 +152,9 @@ You can run the script, you must specify the probe you want to use
 /usr/data/pellcorp/k1/installer.sh cartographer
 ```
 
-### Dreaded error: RPC failed
+## Installer Errors
+
+### RPC failed; curl 18 transfer closed
 
 You might get this error:
 
@@ -164,6 +166,10 @@ fatal: index-pack failed
 ```
 
 Just rerun the installer.sh script (with the same probe argument) in this case it saves its last successful stage as it goes and will start from the stage that failed.
+
+### Firmware busy! Please shutdown Klipper and then retry.
+
+If you see this restarting klipper ignore it, it just means we need to power cycle the printer.
 
 ### Power Cycle Printer
 
