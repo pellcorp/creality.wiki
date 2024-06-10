@@ -293,7 +293,7 @@ BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5
 
 Enable this line:
 ```
-#BED_MESH_CALIBRATE	
+BED_MESH_CALIBRATE	
 ```
 
 In the `KAMP_Settings.cfg' file you need to enable this line:
