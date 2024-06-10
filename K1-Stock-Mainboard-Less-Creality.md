@@ -199,7 +199,9 @@ After the installation finishes, you do need to power cycle the printer to make 
 
 ### Serial Device configuration
 
-You must update the cartographer.cfg with the correct cartographer serial device address.    The `cartographer.cfg` can be found in the same directory as printer.cfg, but you are best to just use your browser and open fluidd to complete the rest of these steps.
+You may have to update the cartographer.cfg with the correct cartographer serial device address, if the installer was not able to determine it, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
+
+Open the `cartographer.cfg` in fluidd or mainsail and edit it there if needed.
 
 Find the serial device for the cartographer, from the command line:
 ```
@@ -209,10 +211,16 @@ ls /dev/serial/by-id/usb-Cartographer*
 Then replace the line from `cartographer.cfg`:
 
 ```
-serial: /dev/serial/by-id/%REPLACE_ME%   # change this line to have your cartographer id.
+serial: %CARTO_SERIAL_ID%   # change this line to have your cartographer id.
 ```
 
-with your serial device, and restart klipper.
+So it should then look something like:
+
+```
+serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
+```
+
+Restart klipper if you had to change the serial entry.
 
 ### Booty Gantry Bed Mesh changes
 
