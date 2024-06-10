@@ -179,7 +179,7 @@ If you see this restarting klipper ignore it, it just means you need to power cy
 
 ### Power Cycle Printer
 
-After the installation finishes, you do need to power cycle the printer to make sure that the Nozzle, Bed and Mcu firmware are updated.   Once the printer has been power cycled you verify the firmware has been updated by checking the /tmp/mcu_update.log, specfically you are looking for these lines:
+After the installation finishes, you do need to power cycle the printer to make sure that the Nozzle, Bed and Mcu firmware are updated.   Once the printer has been power cycled you verify the firmware has been updated by checking the `/tmp/mcu_update.log`, specfically you are looking for these lines:
 
 ```
 [2020-03-01 20:00:05] old version: mcu0_120_G32-mcu0_004_000, will update: /usr/data/pellcorp/k1/fw/K1/mcu0_120_G32-mcu0_005_000.bin
