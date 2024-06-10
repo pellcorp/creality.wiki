@@ -277,7 +277,7 @@ For the microprobe and bltouch a default z-offset is configured, but its a good 
 
 This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer!
 
-By default the installer makes the LINE_PURGE and SMART_PARK macros available from KAMP, but we use the 
+By default the installer uses the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, but we use the 
 Klipper built in adaptive mesh feature.
 
 ## Enable KAMP Adaptive Mesh 
