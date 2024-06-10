@@ -171,7 +171,8 @@ fatal: early EOF
 fatal: index-pack failed
 ```
 
-Just rerun the installer.sh script (with the same probe argument) in this case it saves its last successful stage as it goes and will start from the stage that failed.
+Just rerun the installer.sh script (with the same probe argument), it will start from the stage that failed (most of the time this
+will be the Installing Klipper stage!)
 
 ### Firmware busy! Please shutdown Klipper and then retry.
 
