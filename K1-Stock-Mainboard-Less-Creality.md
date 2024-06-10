@@ -118,7 +118,11 @@ Someone could be eavesdropping on you right now (man-in-the-middle attack)!
 It is also possible that a host key has just been changed.
 ```
 
-So you will need to do whatever you do to reset your known_hosts on your machine.
+So you will need to do whatever you do to reset your known_hosts on your machine, in many cases all you will need to do is run this from your PC:
+
+```
+ssh-keygen -R "ip_of_your_printer"
+```
 
 Using this factory reset method may produce a 3002 error on the screen, this is because one or more of the MCU firmware is too new, just physically restart the printer a second time and the error will go away.  If you are going to run the installer.sh don't bother as the firmware will be updated anyway.
 
