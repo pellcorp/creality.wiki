@@ -67,13 +67,13 @@ Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenY
 
 ## Slicer Settings
 
-There is an assumption that you are using a slicer like Orca licer and Machine G-code like:
+There is an assumption that you are using a slicer like OrcaSlicer and Machine G-code like:
 
 ![image](https://github.com/pellcorp/creality/assets/274990/8d66736d-1421-4438-ac53-f2ee271af461)
 
 ![image](https://github.com/pellcorp/creality/assets/274990/ae4ddb2d-2c1b-47f1-88b0-eddc2c53b01d)
 
-**WARNING:** The 
+**WARNING:** If you have used a cartographer with k1-klipper, please note that the `print_start` macro specified in their docs **is not supported** by this project.   You **must** change your Slicer Start Print Machine G-Code as above!!!
 
 # Installation
 
