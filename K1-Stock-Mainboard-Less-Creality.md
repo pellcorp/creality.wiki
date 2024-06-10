@@ -424,7 +424,7 @@ For a reinstall the moonraker database is automatically backed up and restored. 
 For example:
 ```
 rm -rf /usr/data/printer_data/database/
-/usr/data/pellcorp/k1/installer.sh --reinstall [microprobe|bltouch|cartographer]
+/usr/data/pellcorp/k1/installer.sh --reinstall
 ```
 
 # References
