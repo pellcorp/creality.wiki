@@ -67,7 +67,7 @@ Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenY
 
 ## Slicer Settings
 
-There is an assumption that you be using a slicer like Orca Slicer and Machine start print G-code like:
+There is an assumption that you are using a slicer like Orca licer and Machine G-code like:
 
 ![image](https://github.com/pellcorp/creality/assets/274990/8d66736d-1421-4438-ac53-f2ee271af461)
 
