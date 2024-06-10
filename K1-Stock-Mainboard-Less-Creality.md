@@ -215,8 +215,7 @@ with your serial device, and restart klipper.
 
 ### Booty Gantry Bed Mesh changes
 
-If you are using the booty gantry and gantry mount, you will need to adjust the bed mesh configuration in the `cartographer-k1.cfg`, which you can find in the files section of Fluidd.
-
+If you are using the booty gantry and gantry mount, you will need to adjust the bed mesh configuration in the `cartographer-k1.cfg` or `cartographer-k1m.cfg`, which you can find in the files section of Fluidd.
 
 ### Calibration
 
