@@ -345,9 +345,12 @@ This mode is also handy if for some reason a section failed, say due to a git ti
 This mode will install new features but also update existing features as required and restart services as required.
 
 So you would trigger an update like this:
+
 ```
 /usr/data/pellcorp/k1/installer.sh --update
 ```
+
+**Note:** An update will automatically determine what probe you are using and perform the update as though you had specified a probe argument.   You can force an update with a different probe (for instance from a microprobe to a cartographer), by passing the probe as an argument.
 
 ### Configuration overridden for an update
 
@@ -383,17 +386,12 @@ These directories (and sub-directories) are entirely replaced:
 This mode deletes the `/usr/data/pellcorp.done` file and initiates a re-installation, and restarts of services that need it.
 
 So you would trigger an reinstall like this:
+
 ```
 /usr/data/pellcorp/k1/installer.sh --reinstall
 ```
 
-**Note:** A reinstall will automatically determine what probe you currently have, by checking
-for the presence of a `microprobe.cfg', `bltouch.cfg' or 'cartographer.cfg' in the `/usr/data/printer_data/config` directory, but
- you can override this to setup for a different probe by passing an argument on the command line like so:
-
-```
-/usr/data/pellcorp/k1/installer.sh --reinstall bltouch
-```
+**Note:** An reinstall will automatically determine what probe you are using and perform the reinstall as though you had specified a probe argument.   You can force a reinstall with a different probe (for instance from a microprobe to a cartographer), by passing the probe as an argument.
 
 ### Additional configuration overridden for an reinstall
 
@@ -427,7 +425,7 @@ For a reinstall the moonraker database is automatically backed up and restored. 
 For example:
 ```
 rm -rf /usr/data/printer_data/database/
-/usr/data/pellcorp/k1/installer.sh --reinstall
+/usr/data/pellcorp/k1/installer.sh --reinstall [microprobe|bltouch|cartographer]
 ```
 
 # References
@@ -459,21 +457,3 @@ It is very easy, you just need to create a empty file called `emergency_factory_
 **IMPORTANT:** This factory reset method will remove the special service file `/etc/init.d/S58factoryreset` from the k1 so you won't be able to use it to recover a k1 unless the installer is run again.
 
 **Note:** This method does not reset wifi or root access
-
-# USB key plugged in with debugmode_JumpSelftest
-
-To skip the start up checks you will be asked to go through if you do the factory reset via the **Restore to default** option from k1 display screen system menu!
-
-**IMPORTANT:** This is essential if you have a probe mounted on the back, to avoid any homing that would damage your probe or print head!!!
-
-### Easy Method
-
-Just make sure there is an empty file called `debugmode_JumpSelftest` on the USB key.
-
-You can even do it from the cli of the k1 like so:
-
-```
-touch /tmp/udisk/sda1/debugmode_JumpSelftest
-```
-
-**Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#skip-the-startup-self-check
