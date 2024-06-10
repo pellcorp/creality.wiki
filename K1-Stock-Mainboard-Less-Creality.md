@@ -211,6 +211,11 @@ serial: /dev/serial/by-id/%REPLACE_ME%   # change this line to have your cartogr
 
 with your serial device, and restart klipper.
 
+### Booty Gantry Bed Mesh changes
+
+If you are using the booty gantry and gantry mount, you will need to adjust the bed mesh configuration in the `cartographer-k1.cfg`, which you can find in the files section of Fluidd.
+
+
 ### Calibration
 
 1. Move your bed plate 2-3 mm away from the nozzle 
