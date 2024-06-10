@@ -106,7 +106,21 @@ chmod +x S58factoryreset
 ./S58factoryreset reset
 ```
 
-**NOTE:** Using this factory reset method may produce a 3002 error on the screen, this is because one or more of the MCU firmware is too new, just physically restart the printer a second time and the error will go away.  If you are going to run the installer.sh don't bother as the firmware will be updated anyway.
+After a factory reset you will get an error from ssh when trying to connect to your printer, something like:
+
+```
+# ssh 192.168.1.149
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+```
+
+So you will need to do whatever you do to reset your known_hosts on your machine.
+
+Using this factory reset method may produce a 3002 error on the screen, this is because one or more of the MCU firmware is too new, just physically restart the printer a second time and the error will go away.  If you are going to run the installer.sh don't bother as the firmware will be updated anyway.
 
 ![error3002.png](image/error3002.png)
 
@@ -149,40 +163,132 @@ fatal: early EOF
 fatal: index-pack failed
 ```
 
-Just rerun the installer.sh script in this case it saves its last successful stage as it goes and will start from the stage that failed.
+Just rerun the installer.sh script (with the same probe argument) in this case it saves its last successful stage as it goes and will start from the stage that failed.
 
 ### Power Cycle Printer
 
-You need to power cycle the printer at this point, its really important to verify that the nozzle MCU is still working correctly
+After the installation finishes, you do need to power cycle the printer to make sure that the Nozzle, Bed and Mcu firmware are updated.   Once the printer has been power cycled you verify the firmware has been updated by checking the /tmp/mcu_update.log, specfically you are looking for these lines:
 
 ```
-cat /tmp/mcu_update.log
-```
-This is a successful update:
-
-```
-root@K1-2EDB /root [#] cat /tmp/mcu_update.log 
-[2020-03-01 20:00:05] handshake /dev/ttyS7 success
-[2020-03-01 20:00:05] mcu0 ready
-[2020-03-01 20:00:05] handshake /dev/ttyS9 success
-[2020-03-01 20:00:05] bed0 ready
-[2020-03-01 20:00:05] handshake /dev/ttyS1 success
-[2020-03-01 20:00:05] noz0 ready
-[2020-03-01 20:00:05] get_version mcu0_120_G32-mcu0_004_000
-[2020-03-01 20:00:05] mcu0_version: mcu0_120_G32-mcu0_004_000
 [2020-03-01 20:00:05] old version: mcu0_120_G32-mcu0_004_000, will update: /usr/data/pellcorp/k1/fw/K1/mcu0_120_G32-mcu0_005_000.bin
 [2020-03-01 20:00:10] fw_update success
-[2020-03-01 20:00:10] get_version bed0_110_G21-bed0_004_000
-[2020-03-01 20:00:10] bed0_version: bed0_110_G21-bed0_004_000
 [2020-03-01 20:00:10] old version: bed0_110_G21-bed0_004_000, will update: /usr/data/pellcorp/k1/fw/K1/bed0_110_G21-bed0_005_000.bin
 [2020-03-01 20:00:15] fw_update success
-[2020-03-01 20:00:15] get_version noz0_120_G30-noz0_003_000
-[2020-03-01 20:00:15] noz0_version: noz0_120_G30-noz0_003_000
 [2020-03-01 20:00:15] old version: noz0_120_G30-noz0_003_000, will update: /usr/data/pellcorp/k1/fw/K1/noz0_120_G30-noz0_008_000.bin
 [2020-03-01 20:00:20] fw_update success
 ```
 
-**Source:** https://github.com/K1-Klipper/installer_script_k1_and_max?tab=readme-ov-file
+# Post Installation
+
+**Note:** After you have restarted your printer, fluidd will be available so you can do most of the remaining configuration from your browser.
+
+## Cartographer
+
+### Serial Device configuration
+
+You must update the cartographer.cfg with the correct cartographer serial device address.    The `cartographer.cfg` can be found in the same directory as printer.cfg, but you are best to just use your browser and open fluidd to complete the rest of these steps.
+
+Find the serial device for the cartographer, from the command line:
+```
+ls /dev/serial/by-id/usb-Cartographer*
+```
+
+Then replace the line from `cartographer.cfg`:
+
+```
+serial: /dev/serial/by-id/%REPLACE_ME%   # change this line to have your cartographer id.
+```
+
+with your serial device, and restart klipper.
+
+### Calibration
+
+1. Move your bed plate 2-3 mm away from the nozzle 
+2. On the homescreen of your web UIX, press the **`CARTO_CALIBRATE`** macro and wait for the Z offset wizard to pop up.
+Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
+Upon completion *`SAVE_CONFIG`*
+
+### IMPORTANT SAFETY CHECK
+
+While your motors are disabled, manually move the bed away from the nozzle (at least a fist away) and type into klipper’s console: **`M119`**.
+
+If your Z endstop is “OPEN” you are safe to continue however if it is “TRIGGERED” re-do step 2 or begin troubleshooting.
+
+3. If you have verified that your Z endstop is functioning correctly, please home all. If the nozzle crashes please e-stop the printer and re-try from step 1.
+4. You may now run **`CARTO_BED_MESH`** to produce your first mesh! Save this one complete, make any tramming adjustments you require to make the bed flat. It is expected you will have up to 1.4mm variance from PRTouch as there is a known issue with their mesh accuracy.
+5. Once you have your first bed mesh you will need to change your machine settings in your slicer Start G-Code to the following:
+
+``` gcode
+M104 S0 ; Stops OrcaSlicer from sending temp waits separately
+M140 S0
+START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
+```
+
+**Source:** https://github.com/K1-Klipper/cartographer-klipper/blob/master/README.md
+
+## Tuning
+
+At least PID tuning (bed and extruder) and input shaping is required for acceptable printing.  If you try and print after running the installer.sh and a power cycle but before any calibration you will most likely have horrendous quality, the worst you have ever seen on the k1.   After PID tuning and input shaping you should see the same kind of quality as you get with stock k1 + input shaper fix.
+
+### Pid Tuning
+
+https://www.klipper3d.org/Config_checks.html?h=pid#calibrate-pid-settings
+
+For example you might run these:
+
+```
+PID_CALIBRATE HEATER=extruder TARGET=230
+PID_CALIBRATE HEATER=heater_bed TARGET=60
+```
+
+### Input Shaping
+
+There is no default configuration for input shaping so its basically disabled out of the box.
+
+You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `SAVE CONFIG` at the end, to choose the automatically selected shaper config, be aware though that the shaper chosen might be suboptimal due to a slight different in vibrations between two options, so you should probably review the output and potentially choose an alternative if it gives you higher recommended max acceleration for minimal increase in vibration
+
+### Other Calibrations
+
+https://github.com/SoftFever/OrcaSlicer/wiki/Calibration
+
+Note the default value for pressure advance is set to: `0.04`
+
+## Z Offset calibration
+
+For the microprobe and bltouch a default z-offset is configured, but its a good idea to do a probe calibration, I suggest doing this calibration after heating the nozzle to your normal temp or you can just adjust your z-offset while printing a test print.
+
+# KAMP Configuration
+
+This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer!
+
+By default the installer makes the LINE_PURGE and SMART_PARK macros available from KAMP, but we use the 
+Klipper built in adaptive mesh feature.
+
+## Enable KAMP Adaptive Mesh 
+
+If you want to use KAMP adaptive mesh instead of klipper adaptive mesh
+
+In your START_PRINT macro (so either in the custom_gcode.cfg or wherever you have defined your START_PRINT macro)
+
+Disable this line:
+```
+BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5
+```
+
+Enable this line:
+```
+#BED_MESH_CALIBRATE	
+```
+
+In the `KAMP_Settings.cfg' file you need to enable this line:
+
+```
+[include ./KAMP/Adaptive_Meshing.cfg]
+```
+
+Then restart Klipper (you can just do this from Fluidd or Mainsail)
+
+**Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
 # Updating
 
@@ -305,153 +411,6 @@ For example:
 ```
 rm -rf /usr/data/printer_data/database/
 /usr/data/pellcorp/k1/installer.sh --reinstall
-```
-
-# Post Installation
-
-## Cartographer
-
-### Serial Device configuration
-
-**TODO:** This step may soon be automated, but for the moment it is still manual.
-
-After installing you must update the cartographer.cfg with the correct cartographer serial device address.  Find the serial device for the cartographer, from the command line:
-
-```
-ls /dev/serial/by-id/usb-Cartographer*
-```
-
-Then replace the line from `cartographer.cfg`:
-
-```
-serial: /dev/serial/by-id/%REPLACE_ME%   # change this line to have your cartographer id.
-```
-
-with your serial device, and restart klipper.
-
-### Calibration
-
-1. Move your bed plate 2-3 mm away from the nozzle 
-2. On the homescreen of your web UIX, press the **`CARTO_CALIBRATE`** macro and wait for the Z offset wizard to pop up.
-Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
-Upon completion *`SAVE_CONFIG`*
-
-### IMPORTANT SAFETY CHECK
-
-While your motors are disabled, manually move the bed away from the nozzle (at least a fist away) and type into klipper’s console: **`M119`**.
-
-If your Z endstop is “OPEN” you are safe to continue however if it is “TRIGGERED” re-do step 2 or begin troubleshooting.
-
-3. If you have verified that your Z endstop is functioning correctly, please home all. If the nozzle crashes please e-stop the printer and re-try from step 1.
-4. You may now run **`CARTO_BED_MESH`** to produce your first mesh! Save this one complete, make any tramming adjustments you require to make the bed flat. It is expected you will have up to 1.4mm variance from PRTouch as there is a known issue with their mesh accuracy.
-5. Once you have your first bed mesh you will need to change your machine settings in your slicer Start G-Code to the following:
-
-``` gcode
-M104 S0 ; Stops OrcaSlicer from sending temp waits separately
-M140 S0
-START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
-```
-
-**Source:** https://github.com/K1-Klipper/cartographer-klipper/blob/master/README.md
-
-## Tuning
-
-At least PID tuning (bed and extruder) and input shaping is required for acceptable printing.  If you try and print after running the installer.sh and a power cycle but before any calibration you will most likely have horrendous quality, the worst you have ever seen on the k1.   After PID tuning and input shaping you should see the same kind of quality as you get with stock k1 + input shaper fix.
-
-### Pid Tuning
-
-https://www.klipper3d.org/Config_checks.html?h=pid#calibrate-pid-settings
-
-For example you might run these:
-
-```
-PID_CALIBRATE HEATER=extruder TARGET=230
-PID_CALIBRATE HEATER=heater_bed TARGET=60
-```
-
-### Input Shaping
-
-There is no default configuration for input shaping so its basically disabled out of the box.
-
-You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `SAVE CONFIG` at the end, to choose the automatically selected shaper config, be aware though that the shaper chosen might be suboptimal due to a slight different in vibrations between two options, so you should probably review the output and potentially choose an alternative if it gives you higher recommended max acceleration for minimal increase in vibration
-
-### Other Calibrations
-
-https://github.com/SoftFever/OrcaSlicer/wiki/Calibration
-
-Note the default value for pressure advance is set to: `0.04`
-
-## Z Offset calibration
-
-For the microprobe and bltouch a default z-offset is configured, but its a good idea to do a probe calibration, I suggest doing this calibration after heating the nozzle to your normal temp or you can just adjust your z-offset while printing a test print.
-
-# KAMP Configuration
-
-This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer!
-
-By default the installer makes the LINE_PURGE and SMART_PARK macros available from KAMP, but we use the 
-Klipper built in adaptive mesh feature.
-
-## Enable KAMP Adaptive Mesh 
-
-If you want to use KAMP adaptive mesh instead of klipper adaptive mesh
-
-In your START_PRINT macro (so either in the custom_gcode.cfg or wherever you have defined your START_PRINT macro)
-
-Disable this line:
-```
-BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5
-```
-
-Enable this line:
-```
-#BED_MESH_CALIBRATE	
-```
-
-In the `KAMP_Settings.cfg' file you need to enable this line:
-
-```
-[include ./KAMP/Adaptive_Meshing.cfg]
-```
-
-Then restart Klipper (you can just do this from Fluidd or Mainsail)
-
-**Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
-
-# Errors
-
-If you get this error:
-![image](https://github.com/pellcorp/creality/assets/274990/53a669b3-7b35-4550-bfbb-28fa5347b661)
-
-You have not disabled the prtouch2 section!
-
-If you get this error:
-
-![image](https://github.com/pellcorp/creality/assets/274990/e7b06c69-538d-429f-9989-0e5ab5beee84)
-
-You have not disabled the `[bl24c16f]` section!
-
-If you get this error:
-
-![image](https://github.com/pellcorp/creality/assets/274990/d3509744-6976-4991-a7e3-6066a220befc)
-
-It means the nozzle mcu was not updated correctly!  Check the log:
-
-```
-cat /tmp/mcu_update.log
-```
-
-This indicates the nozzle was not updated:
-
-[2020-03-01 20:00:06] we should keep only one firmware file for noz0_120_G30 board!
-[2020-03-01 20:00:06] startup app success
-
-The error ended up being that there was an older nozzle bin file there that we needed to delete, this is a successful update:
-
-```
-[2020-03-01 20:00:06] noz0_version: noz0_120_G30-noz0_003_000
-[2020-03-01 20:00:06] old version: noz0_120_G30-noz0_003_000, will update: /usr/share/klipper/fw/K1/noz0_120_G30-noz0_007_000.bin
-[2020-03-01 20:00:13] fw_update success
 ```
 
 # References
