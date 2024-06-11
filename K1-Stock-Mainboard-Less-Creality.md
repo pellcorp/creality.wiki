@@ -197,6 +197,8 @@ After the installation finishes, you do need to power cycle the printer to make 
 
 ## Cartographer
 
+**IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
+
 ### Serial Device configuration
 
 You may have to update the cartographer.cfg with the correct cartographer serial device address, if the installer was not able to determine it, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
