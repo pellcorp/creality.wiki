@@ -37,6 +37,29 @@ Even though throughout the config we reference bltouch, the config is almost exa
 
 This is not the guide you are looking for, you need to refer to https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2
 
+## Cable / connectors
+
+The probe and the TOUCH port on the Nozzle MCU board both mate with a 5-pin Molex Picoblade connector. A 5-pin cable is needed to connect the probe to the TOUCH port.
+
+Some sellers may call the connector "Micro JST SH 1.25" but that is [incorrect](https://www.reddit.com/r/AskElectronics/comments/m6mibq/comment/gr6w1m0). Several premade cables are compatible. Most notably the Creality cable for their CR Touch probe:
+- https://www.aliexpress.us/item/1005004960067376.html
+- https://www.amazon.com/dp/B0BKPFY24M/
+- https://www.bastelgarage.ch/0-1m-creality-cr-touch-bl-touch-adapterkabel-sprite-extruder
+
+Alternatively, two pre-crimped cables can be soldered together:
+- https://www.amazon.de/dp/B0BNF6J1RJ
+
+Or a cable built from pre-crimped wires and connector housings:
+- https://www.amazon.de/dp/B08RMQP6YP
+
+![image-1.png](image/image-1.png)
+
+![image.png](image/image.png)
+
+Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LIDAR) side of the printhead and only the external cover of the printhead has to be removed.
+
+![image-2.png](image/image-2.png)
+
 ## Mounting Adaptors
 
 ### Bltouch
