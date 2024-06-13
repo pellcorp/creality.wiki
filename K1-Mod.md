@@ -17,7 +17,7 @@ Ive actually forked the repo to use my klipper fork
 git clone https://github.com/pellcorp/creality_k1_klipper_mod.git
 cd creality_k1_klipper_mod
 git submodule update --init --recursive --remote
-cd submodules/buildroot && git switch k1-main
+cd submodules/buildroot && git switch k1-main && cd -
 docker run -ti -v $PWD:$PWD pellcorp/k1-klipper-fw-build bash -c "cd $PWD && make sdk"
 docker run -ti -v $PWD:$PWD pellcorp/k1-klipper-fw-build bash -c "cd $PWD && make guppyscreen"
 ```
