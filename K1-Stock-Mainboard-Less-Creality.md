@@ -108,24 +108,6 @@ chmod +x S58factoryreset
 ./S58factoryreset reset
 ```
 
-After a factory reset you will get an error from ssh when trying to connect to your printer, something like:
-
-```
-# ssh 192.168.1.149
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
-Someone could be eavesdropping on you right now (man-in-the-middle attack)!
-It is also possible that a host key has just been changed.
-```
-
-So you will need to do whatever you do to reset your known_hosts on your machine, in many cases all you will need to do is run this from your PC:
-
-```
-ssh-keygen -R "ip_of_your_printer"
-```
-
 If you factory reset your printer after using this project, the creality stock screen will most likely show a 3002 error.  This is perfectly normal, it just means that the firmware flashed to the Nozzle, Bed and MCU is too new.  If you wish to return to stock and/or Guilouz helper, just physically restart the printer a second time and the error will go away.  If you are going to reinstall this project, you do not need to do anything, we will be replacing the stock screen with guppyscreen soon enough.
 
 ![error3002.png](image/error3002.png)
