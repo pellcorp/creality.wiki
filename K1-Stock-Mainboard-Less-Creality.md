@@ -311,6 +311,9 @@ First of all you need to upgrade the [pellcorp/creality](https://github.com/pell
 ```
 /usr/data/pellcorp/k1/installer.sh --update-repo
 ```
+
+**Note:** You can do this step from moonraker now as well in the Update Software section of Fluidd or Mainsail.
+
 ### Old Repo Update
 
 If instead of new changes from git you get a message which looks like this:
