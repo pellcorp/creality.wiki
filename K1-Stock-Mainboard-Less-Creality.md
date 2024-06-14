@@ -299,7 +299,7 @@ Then restart Klipper (you can just do this from Fluidd or Mainsail)
 
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
-# Updating
+# Updating and Reinstalling
 
 There is now basic support for updating or reinstalling an existing installation without needing a factory reset.   This cannot be used
 to update a printer which runs the helper-script or creality fluidd or mainsail scripts!!!
