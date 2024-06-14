@@ -344,7 +344,17 @@ So you would trigger an update like this:
 
 **Note:** An update will automatically determine what probe you are using and perform the update as though you had specified a probe argument.   You can force an update with a different probe (for instance from a microprobe to a cartographer), by passing the probe as an argument.
 
-### Configuration overridden for an update
+### Configuration updated
+
+The `KAMP_Settings.cfg` is updated to enable LINE_PURGE and SMART_PARK.
+
+The printer.cfg will be modified if new features have been added that require changes to the printer.cfg file, this would normally be existing sections being removed, because they are redefined and expanded somewhere else.  For example the `virtual_sdcard` section will be removed 
+from the printer.cfg because its already defined in the fluidd client.cfg file, but there are many other examples of this.
+
+The printer.cfg file is backed up to printer.cfg.bkp whenever the installer.sh script is run, but it will happily override
+a previous backup of the printer.cfg.bkp file, so be aware of that.
+
+### Configuration overridden
 
 For `/usr/data/printer_data/`:
 - moonraker.asvc
@@ -354,8 +364,6 @@ For `/usr/data/printer_data/config/`:
 - fan_control.cfg
 - custom_gcode.cfg
 - sensorless.cfg
-- fluidd.cfg
-- mainsail.cfg
 - GuppyScreen/*
 - GuppyScreen/scripts/*
 
@@ -366,8 +374,6 @@ For `/etc/init.d`:
 - S55klipper_service
 - S56moonraker_service
 - S58factoryreset
-
-**Note:** For an update the `KAMP_Settings.cfg` is updated to enable LINE_PURGE and SMART_PARK.
 
 These directories (and sub-directories) are entirely replaced:
 - /usr/data/nginx/
