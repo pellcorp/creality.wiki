@@ -2,11 +2,11 @@
 
 # What is this?
 
-Instructions on setting up your K1 with a Microprobe, Blouch, Crtouch or Cartographer **Coming Soon**, Fluidd, Mainsail, KAMP, Guppyscreen, Entware and up to date Klipper and no creality gcode!
+Instructions on setting up your K1 with a Microprobe, Blouch, Crtouch or Cartographer, Fluidd, Mainsail, KAMP, Guppyscreen, Entware and up to date Klipper and no creality gcode!
 
 # Is this for me?
 
-- This guide is for anyone who wants to use a Microprobe, Bltouch, Crtouch or Cartographer **Coming Soon** with their K1, and use latest klipper and no Creality Gcode.
+- This guide is for anyone who wants to use a Microprobe, Bltouch, Crtouch or Cartographer with their K1, and use latest klipper and no Creality Gcode.
 
 - If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
 
@@ -19,9 +19,7 @@ https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 This guide assumes you have a K1, K1C or K1 Max.
 
-Current there will be some post installation fixes (microprobe or bltouch config only) required for the K1 Max.
-
-I have made the assumption that you have a physically mounted Microprobe, Bltouch, CrTouch or Cartographer **Coming Soon** and connected to your K1 with the right cable.
+I have made the assumption that you have a physically mounted Microprobe, Bltouch, CrTouch or Cartographer and connected to your K1 with the right cable.
 
 If you need more help with that, you can take a look at one of these guides:
 
@@ -35,7 +33,7 @@ This process assumes you are using one of the following probes for levelling:
 - Microprobe
 - Bltouch
 - CrTouch
-- Cartographer **Coming Soon** 
+- Cartographer
 
 It is assumed that you will use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for manual z-offset calibration.
 
@@ -59,7 +57,7 @@ The configuration assumes you are using this mount: https://www.printables.com/m
 
 I don't have a crtouch, thus I can't provide any guidance or a sample config file at this time.
 
-### Cartographer **COMING SOON**
+### Cartographer
 
 The configuration assumes you are using this mount: https://makerworld.com/en/models/200689
 
@@ -90,7 +88,7 @@ There is now an installation script to do all following steps:
 - Install KAMP
 - Install Vanilla Klipper
 - Install Guppyscreen
-- Setup Microprobe, Bltouch or Cartographer **COMING SOON**
+- Setup Microprobe, Bltouch or Cartographer
 
 ## Root the printer
 
