@@ -102,7 +102,6 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-upda
 You **must** do a factory reset before running the installer.sh.   Follow these steps to do a factory reset, which retains root access and skips the startup calibration checks:
 
 ```
-sed -i 's/"self_test_sw":1/"self_test_sw":0/' /usr/data/creality/userdata/config/system_config.json
 wget --no-check-certificate  https://raw.githubusercontent.com/pellcorp/creality/main/k1/services/S58factoryreset
 chmod +x S58factoryreset
 ./S58factoryreset reset
