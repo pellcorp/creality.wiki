@@ -117,8 +117,6 @@ git clone https://github.com/pellcorp/creality.git /usr/data/pellcorp
 sync
 ```
 
-If you keep getting the RPC timeouts cloning the repo, there is an alternative:
-
 <details>
 <summary>If you RPC timeouts cloning the repo, you can try this:</summary>
 <pre>
