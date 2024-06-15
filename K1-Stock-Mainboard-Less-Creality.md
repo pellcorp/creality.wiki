@@ -120,7 +120,7 @@ sync
 If you keep getting the RPC timeouts cloning the repo, there is an alternative:
 
 <details>
-<summary>If you RPC timeouts cloning the repo:</summary>
+<summary>If you RPC timeouts cloning the repo, you can try this:</summary>
 <pre>
 mkdir -p /root/.ssh
 echo 'dbclient -y -i ~/.ssh/pellcorp-identity $*' > /root/.git-ssh.sh
