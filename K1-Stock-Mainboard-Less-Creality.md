@@ -2,11 +2,11 @@
 
 # What is this?
 
-Instructions on setting up your K1 with a Microprobe, Blouch, Crtouch or Cartographer, Fluidd, Mainsail, KAMP, Guppyscreen, Entware and up to date Klipper and no creality gcode!
+Instructions on setting up your K1, K1c or K1 Max with a Microprobe, Blouch, Crtouch or Cartographer, Fluidd, Mainsail, KAMP, Guppyscreen, Entware and up to date Klipper and no creality gcode!
 
 # Is this for me?
 
-- This guide is for anyone who wants to use a Microprobe, Bltouch, Crtouch or Cartographer with their K1, and use latest klipper and no Creality Gcode.
+- This guide is for anyone who wants to use a Microprobe, Bltouch, Crtouch or Cartographer with their K1, K1C or K1 Max and use latest klipper and no Creality Gcode.
 
 - If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
 
