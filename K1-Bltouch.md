@@ -293,3 +293,5 @@ You need to do z offset, use the Calibrate Probe tool from Fluidd or Mainsail fo
 # Special Thanks
 
 Special thanks to everyone in the mod discord, but special thanks to Mr.Ferro, Fernando, StarCom, Dramler and ZeyHex for their investigation of pins and recommended config.
+
+Mr.Ferro (aka as StarCom) also provided the bltouch images I have used in this guide.
