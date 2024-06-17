@@ -149,7 +149,7 @@ pin_move_time: 0.500
 x_offset: 0.0
 y_offset: 25.25 
 z_offset: 1.925
-speed: 5
+speed: 10
 lift_speed: 20
 samples: 3
 probe_with_touch_mode: true
@@ -169,7 +169,7 @@ Add **[bedmesh]**:
 
 ```
 [bed_mesh]
-speed: 500
+speed: 100
 horizontal_move_z: 8
 mesh_min: 5,30
 mesh_max: 210,209
@@ -177,6 +177,7 @@ probe_count: 12,12
 algorithm: bicubic
 bicubic_tension: 0.1
 ```
+
 **Note:** These are the defaults as taken from the discord, but if you need to do a large print probing the bed, even with adaptive bed mesh is going to take longer than the old prtouch code, so you should experiment with **probe_count**, **speed**, **lift_speed** and **samples**.  There is a trade off between speed and accuracy, I actually have changed the speed and lift_speed to 10, samples to 2, and probe count to 6,6, but you need to experiment to find the optimal combination for your use case.
 
 ### Modify sections
