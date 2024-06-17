@@ -59,7 +59,8 @@ I don't have a crtouch, thus I can't provide any guidance or a sample config fil
 
 ### Cartographer
 
-The configuration assumes you are using this mount: https://makerworld.com/en/models/200689
+The configuration assumes you are using the D3vil Design mount, models for which can be found here:
+https://github.com/pellcorp/creality/tree/main/guide/model
 
 Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing)
 
