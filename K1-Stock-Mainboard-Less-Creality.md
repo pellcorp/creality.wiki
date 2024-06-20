@@ -85,7 +85,7 @@ There is now an installation script to do all following steps:
 - Install Moonraker
 - Install Nginx
 - Install Fluidd and Fluidd Config
-- Install Mainsail and Mainsail Config
+- Install Mainsail
 - Install KAMP
 - Install Vanilla Klipper
 - Install Guppyscreen
