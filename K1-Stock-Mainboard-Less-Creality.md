@@ -159,7 +159,7 @@ To run the script, you must specify the probe you want to use.
 /usr/data/pellcorp/k1/installer.sh cartographer
 ```
 
-## Installation Overrides
+## Configuration Overrides
 
 If you have a specially customised K1, such as a booty gantry or something else different from the default that Simple AF does not specifically cater for, you can define a `/usr/data/pellcorp-overrides.cfg` which will apply overrides to **any ini style** config files as the last step.
 
