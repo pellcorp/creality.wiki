@@ -161,7 +161,10 @@ To run the script, you must specify the probe you want to use.
 
 ## Configuration Overrides
 
-If you have a specially customised K1, such as a booty gantry or something else different from the default that Simple AF does not specifically cater for, you can define a `/usr/data/pellcorp-overrides.cfg` which will apply overrides to **any ini style** config files as the last step.
+If you have a specially customised K1, such as a booty gantry or something else different from the default that Simple AF does not specifically cater for.
+
+You can define a `/usr/data/pellcorp-overrides.cfg` which will apply overrides to **any ini style** config files, you can also create a
+`/usr/data/pellcorp-overrides` directory instead of the single .cfg file and have individual files in that directory for each configuration file you want to override.
 
 <details>
 <summary>Example /usr/data/pellcorp-overrides.cfg</summary>
@@ -195,6 +198,65 @@ run_current: 0.7
 sensor_type: Generic 3950
 
 -- fan_control.cfg
+[output_pin Bento_Air_Scrubbers]
+pin: PA0
+pwm: True
+cycle_time: 0.0100
+hardware_pwm: false
+value: 0.00
+scale: 255
+shutdown_value: 0.0
+
+[output_pin bed_fans]
+pin: PB2
+pwm: True
+cycle_time: 0.0100
+hardware_pwm: false
+value: 0.00
+scale: 255
+shutdown_value: 0.0
+
+[controller_fan mcu]
+__action__: DELETED
+</pre>
+</details>
+
+Or alternatively individual files:
+
+<details>
+<summary>/usr/data/pellcorp-overrides/printer.cfg</summary>
+<pre>
+[stepper_x]
+rotation_distance: 40
+position_endstop: 304
+position_min: 0.5
+position_max: 304
+
+[tmc2209 stepper_x]
+interpolate: False
+run_current:1.4
+
+[stepper_y]
+rotation_distance: 40
+position_max: 284
+
+[tmc2209 stepper_y]
+interpolate: False
+run_current: 1.4
+
+[extruder]
+rotation_distance: 4.637
+
+[tmc2209 extruder]
+run_current: 0.7
+
+[heater_bed]
+sensor_type: Generic 3950
+</details>
+
+<details>
+<summary>/usr/data/pellcorp-overrides/fan_control.cfg</summary>
+<pre>
 [output_pin Bento_Air_Scrubbers]
 pin: PA0
 pwm: True
