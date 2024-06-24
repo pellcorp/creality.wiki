@@ -163,8 +163,13 @@ To run the script, you must specify the probe you want to use.
 
 If you have a specially customised K1, such as a booty gantry or something else different from the default that Simple AF does not specifically cater for.
 
-You can define a `/usr/data/pellcorp-overrides.cfg` which will apply overrides to **any ini style** config files, you can also create a
-`/usr/data/pellcorp-overrides` directory instead of the single .cfg file and have individual files in that directory for each configuration file you want to override.
+It is not possible to manipulate json files or any files that are not stored in the `/usr/data/printer_data/config` directory, for instance moonraker.secrets and moonraker.asvc files cannot be modified!
+
+The installer will backup the target config file to `/usr/data/printer_data/config/configfile.ext.override.bkp` before applying the overrides.
+
+### /usr/data/pellcorp-overrides.cfg
+
+You can define a `/usr/data/pellcorp-overrides.cfg` which will apply overrides to **any ini style** config files.  You can specify each config file only once, the `--` and config file name must not have any path specified and it must have exactly one space after `--` for the parser to work.
 
 <details>
 <summary>Example /usr/data/pellcorp-overrides.cfg</summary>
@@ -221,7 +226,9 @@ __action__: DELETED
 </pre>
 </details>
 
-Or alternatively individual files:
+### /usr/data/pellcorp-overrides directory
+
+You can also define the overrides in a `/usr/data/pellcorp-overrides` directory instead of the single specially formatted config file:
 
 <details>
 <summary>/usr/data/pellcorp-overrides/printer.cfg</summary>
@@ -279,28 +286,6 @@ shutdown_value: 0.0
 __action__: DELETED
 </pre>
 </details>
-
-The basic format is to specify the file you want to target in the `/usr/data/printer_data/config` directory as:
-
-```
--- configfile.ext
-[section name]
-key: value
-key2: value
-
-[section2 name]
-key: value
-key2: value
-```
-
-Where `configfile.ext`, might be `printer.cfg`, `fan_control.cfg`, `cartographer.cfg`, and so on, any .cfg or .conf
-file in the `/usr/data/printer_data/config` directory.   
-
-**IMPORTANT:** It is not possible to manipulate json files or any files that are not stored in the `/usr/data/printer_data/config` directory, for instance moonraker.secrets and moonraker.asvc files cannot be modified!
-
-**IMPORTANT:** You can specify each config file only once, the `--` and config file name must not have any path specified and it must have exactly one space after `--` for the parser to work.
-
-The installer will backup the target config file to `/usr/data/printer_data/config/configfile.ext.override.bkp` before applying the overrides.
 
 ### Delete a Section
 
