@@ -159,6 +159,107 @@ To run the script, you must specify the probe you want to use.
 /usr/data/pellcorp/k1/installer.sh cartographer
 ```
 
+## Installation Overrides
+
+If you have a specially customised K1, such as a booty gantry or something else different from the default that Simple AF does not specifically cater for, you can define a `/usr/data/pellcorp-overrides.cfg` which will apply overrides to **any ini style** config files as the last step.
+
+<details>
+<summary>Example /usr/data/pellcorp-overrides.cfg</summary>
+<pre>
+-- printer.cfg
+[stepper_x]
+rotation_distance: 40
+position_endstop: 304
+position_min: 0.5
+position_max: 304
+
+[tmc2209 stepper_x]
+interpolate: False
+run_current:1.4
+
+[stepper_y]
+rotation_distance: 40
+position_max: 284
+
+[tmc2209 stepper_y]
+interpolate: False
+run_current: 1.4
+
+[extruder]
+rotation_distance: 4.637
+
+[tmc2209 extruder]
+run_current: 0.7
+
+[heater_bed]
+sensor_type: Generic 3950
+
+-- fan_control.cfg
+[output_pin Bento_Air_Scrubbers]
+pin: PA0
+pwm: True
+cycle_time: 0.0100
+hardware_pwm: false
+value: 0.00
+scale: 255
+shutdown_value: 0.0
+
+[output_pin bed_fans]
+pin: PB2
+pwm: True
+cycle_time: 0.0100
+hardware_pwm: false
+value: 0.00
+scale: 255
+shutdown_value: 0.0
+
+[controller_fan mcu]
+__action__: DELETED
+</pre>
+</details>
+
+The basic format is to specify the file you want to target in the `/usr/data/printer_data/config` directory as:
+
+```
+-- configfile.ext
+[section name]
+key: value
+key2: value
+
+[section2 name]
+key: value
+key2: value
+```
+
+Where `configfile.ext`, might be 'printer.cfg', 'fan_control.cfg', 'cartographer.cfg', and so on, any .cfg or .conf
+file in the `/usr/data/printer_data/config` directory.   
+
+**IMPORTANT:** It is not possible to manipulate json files or any files that are not stored in the `/usr/data/printer_data/config` directory, for instance moonraker.secrets and moonraker.asvc files cannot be modified!
+
+**IMPORTANT:** You can specify each config file only once.
+
+### Delete a Section
+
+To delete a section to specify the special `__action__: DELETED` entry under the section name such as:
+
+```
+[section name]
+__action__: DELETED
+```
+
+### Delete a Section Value 
+
+If you want to delete a value in a section you specify the special `__DELETED__` value, so for example to delete `homing_retract_dist` from the `[stepper_z]` section:
+
+```
+[stepper_z]
+homing_retract_dist: __DELETED__
+```
+
+### Add or Replace Section Value
+
+To add or replace an existing value in a section, just specify the new value, the installer will correctly add or replace it.
+
 ## Installer Errors
 
 ### RPC failed; curl 18 transfer closed
