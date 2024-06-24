@@ -231,12 +231,14 @@ key: value
 key2: value
 ```
 
-Where `configfile.ext`, might be 'printer.cfg', 'fan_control.cfg', 'cartographer.cfg', and so on, any .cfg or .conf
+Where `configfile.ext`, might be `printer.cfg`, `fan_control.cfg`, `cartographer.cfg`, and so on, any .cfg or .conf
 file in the `/usr/data/printer_data/config` directory.   
 
 **IMPORTANT:** It is not possible to manipulate json files or any files that are not stored in the `/usr/data/printer_data/config` directory, for instance moonraker.secrets and moonraker.asvc files cannot be modified!
 
-**IMPORTANT:** You can specify each config file only once.
+**IMPORTANT:** You can specify each config file only once, the `--` and config file name must not have any path specified and it must have exactly one space after `--` for the parser to work.
+
+The installer will backup the target config file to `/usr/data/printer_data/config/configfile.ext.override.bkp` before applying the overrides.
 
 ### Delete a Section
 
