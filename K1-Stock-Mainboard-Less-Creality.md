@@ -192,21 +192,9 @@ After the installation finishes, you do need to power cycle the printer to make 
 [2020-03-01 20:00:20] fw_update success
 ```
 
-# Post Installation
+### Cartographer Serial Device configuration
 
-**Note:** After you have restarted your printer, fluidd will be available so you can do most of the remaining configuration from your browser.
-
-## Cartographer
-
-**IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
-
-### Troubleshooting
-
-https://docs.cartographer3d.com/cartographer-probe/troubleshooting
-
-### Serial Device configuration
-
-You may have to update the cartographer.cfg with the correct cartographer serial device address, if the installer was not able to determine it, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
+You may have to update the cartographer.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
 
 Open the `cartographer.cfg` in fluidd or mainsail and edit it there if needed.
 
@@ -218,7 +206,7 @@ ls /dev/serial/by-id/usb-Cartographer*
 Then replace the line from `cartographer.cfg`:
 
 ```
-serial: %CARTO_SERIAL_ID%   # change this line to have your cartographer id.
+serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
 ```
 
 So it should then look something like:
@@ -227,7 +215,20 @@ So it should then look something like:
 serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
 ```
 
-Restart klipper if you had to change the serial entry.
+Restart klipper if you had to change the `serial` entry.
+
+
+# Post Installation
+
+**Note:** After you have restarted your printer, fluidd will be available so you can do most of the remaining configuration from your browser.
+
+## Cartographer
+
+**IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
+
+### Troubleshooting
+
+https://docs.cartographer3d.com/cartographer-probe/troubleshooting
 
 ### Booty Gantry Bed Mesh changes
 
