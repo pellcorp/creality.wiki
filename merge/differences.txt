@@ -19,6 +19,7 @@ src/avr/Kconfig
 src/avr/usbserial.c
 src/basecmd.c
 src/command.c
+src/command.h
 src/generic/armcm_boot.c
 src/generic/armcm_link.lds.S
 src/generic/armcm_reset.c
@@ -37,6 +38,7 @@ src/linux/Kconfig
 src/linux/main.c
 src/linux/Makefile
 src/lpc176x/Kconfig
+src/lpc176x/Makefile
 src/Makefile
 src/pru/gpio.c
 src/pru/internal.h

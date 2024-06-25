@@ -11,10 +11,10 @@ differences=$CURRENT_DIR/differences.txt
 klipper_only=$CURRENT_DIR/klipper-only.txt
 k1_only=$CURRENT_DIR/k1-only.txt
 
-diff --brief --recursive K1_Series_Klipper/src klipper/src > /tmp/changes.$$.txt
-sed -i 's/.*and klipper/differ| /g' /tmp/changes.$$.txt
+diff --brief --recursive K1_Series_Klipper/src klipper3d/src > /tmp/changes.$$.txt
+sed -i 's/.*and klipper3d/differ| /g' /tmp/changes.$$.txt
 sed -i 's/Only in K1_Series_Klipper/k1| /g' /tmp/changes.$$.txt
-sed -i 's/Only in klipper/klipper| /g' /tmp/changes.$$.txt
+sed -i 's/Only in klipper3d/klipper| /g' /tmp/changes.$$.txt
 sed -i 's/ differ//g' /tmp/changes.$$.txt
 sed -i 's/\/src: /src\//g' /tmp/changes.$$.txt
 sed -i 's/: /\//g' /tmp/changes.$$.txt
