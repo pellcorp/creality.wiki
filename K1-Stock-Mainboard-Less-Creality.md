@@ -163,7 +163,7 @@ To run the script, you must specify the probe you want to use.
 
 If you have a specially customised K1, such as a booty gantry or something else different from the default that Simple AF does not specifically cater for.
 
-It is not possible to manipulate json files or any files that are not stored in the `/usr/data/printer_data/config` directory, for instance moonraker.secrets and moonraker.asvc files cannot be modified!
+It is not possible to manipulate json files or any files that are not stored in the `/usr/data/printer_data/config` directory.  The moonraker.secrets can be overriden, but in this case if its in the pellcorp-overrides directory or pellcorp-overrides.cfg file it will replace the entire file in the /usr/data/printer_data directory.  Otherwise only ini style config files can be modified.
 
 The installer will backup the target config file to `/usr/data/printer_data/config/configfile.ext.override.bkp` before applying the overrides.
 
