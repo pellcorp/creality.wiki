@@ -325,10 +325,6 @@ fatal: index-pack failed
 Just rerun the installer.sh script (with the same probe argument), it will start from the stage that failed (most of the time this
 will be the Installing Klipper stage!)
 
-### Firmware busy! Please shutdown Klipper and then retry.
-
-If you see this restarting klipper ignore it, it just means you need to power cycle the printer.
-
 ### Power Cycle Printer
 
 After the installation finishes, you do need to power cycle the printer to make sure that the Nozzle, Bed and Mcu firmware are updated.   Once the printer has been power cycled you verify the firmware has been updated by checking the `/tmp/mcu_update.log`, specfically you are looking for these lines:
