@@ -163,72 +163,19 @@ To run the script, you must specify the probe you want to use.
 
 If you have a specially customised K1, such as a booty gantry or something else different from the default that Simple AF does not specifically cater for.
 
-It is not possible to manipulate json files or any files that are not stored in the `/usr/data/printer_data/config` directory.  The moonraker.secrets can be overriden, but in this case if its in the pellcorp-overrides directory or pellcorp-overrides.cfg file it will replace the entire file in the /usr/data/printer_data directory.  Otherwise only ini style config files can be modified.
+It is not possible to manipulate json files or any files that are not stored in the `/usr/data/printer_data/config` directory.  The moonraker.secrets can be overriden, but in this case if its in the pellcorp-overrides directory it will replace the entire file in the /usr/data/printer_data directory.  Otherwise only ini style config files can be modified.
 
 The installer will backup the target config file to `/usr/data/printer_data/config/configfile.ext.override.bkp` before applying the overrides.
 
-### /usr/data/pellcorp-overrides.cfg
-
-You can define a `/usr/data/pellcorp-overrides.cfg` which will apply overrides to **any ini style** config files.  You can specify each config file only once, the `--` and config file name must not have any path specified and it must have exactly one space after `--` for the parser to work.
-
-<details>
-<summary>Example /usr/data/pellcorp-overrides.cfg</summary>
-<pre>
--- printer.cfg
-[stepper_x]
-rotation_distance: 40
-position_endstop: 304
-position_min: 0.5
-position_max: 304
-
-[tmc2209 stepper_x]
-interpolate: False
-run_current:1.4
-
-[stepper_y]
-rotation_distance: 40
-position_max: 284
-
-[tmc2209 stepper_y]
-interpolate: False
-run_current: 1.4
-
-[extruder]
-rotation_distance: 4.637
-
-[tmc2209 extruder]
-run_current: 0.7
-
-[heater_bed]
-sensor_type: Generic 3950
-
--- fan_control.cfg
-[output_pin Bento_Air_Scrubbers]
-pin: PA0
-pwm: True
-cycle_time: 0.0100
-hardware_pwm: false
-value: 0.00
-scale: 255
-shutdown_value: 0.0
-
-[output_pin bed_fans]
-pin: PB2
-pwm: True
-cycle_time: 0.0100
-hardware_pwm: false
-value: 0.00
-scale: 255
-shutdown_value: 0.0
-
-[controller_fan mcu]
-__action__: DELETED
-</pre>
-</details>
-
 ### /usr/data/pellcorp-overrides directory
 
-You can also define the overrides in a `/usr/data/pellcorp-overrides` directory instead of the single specially formatted config file:
+The project now provides a script you can use to automatically generate the `/usr/data/pellcorp-overrides` set of post installation customisation config files, just run the following:
+
+```
+/usr/data/pellcorp/k1/config-overrides.sh -f
+```
+
+An example of what the config overrides might look like:
 
 <details>
 <summary>/usr/data/pellcorp-overrides/printer.cfg</summary>
@@ -440,7 +387,7 @@ For the microprobe and bltouch a default z-offset is configured, but its a good 
 
 This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer!
 
-The installer enables the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, but we use the Klipper built in adaptive mesh feature, since the KAMP adaptive mesh and the klipper adaptive mesh are exactly the same feature wise, and even by the same author, this project won't offer KAMP adaptive mesh as a default configuration option.
+The installer enables the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, but we use the Klipper built in adaptive mesh feature, since the KAMP adaptive mesh and the klipper adaptive mesh are exactly the same feature wise, and even by the same author, this project won't offer KAMP adaptive mesh as a configuration option.
 
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
@@ -451,7 +398,7 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/change-date-and-
 
 # Updating and Reinstalling
 
-There is now basic support for updating or reinstalling an existing installation without needing a factory reset.   This cannot be used
+There is now support for updating an existing installation without needing a factory reset.   This cannot be used
 to update a printer which runs the helper-script or creality fluidd or mainsail scripts!!!
 
 ## Updating my repo
@@ -485,17 +432,13 @@ The default 'install' mode will run the install for each step that has not previ
 
 This mode is also handy if for some reason a section failed, say due to a git timeout, you can just rerun the installer and it will start from the step it failed.
 
-## Update Mode
+## Reinstall Mode
 
-This mode will install new features but also update existing features as required and restart services as required.
+This mode deletes the `/usr/data/pellcorp.done` file and initiates a re-installation, and restarts of services that need it.
 
-So you would trigger an update like this:
+A reinstall essentially is almost 100% the same as a factory reset, except you do not need to git clone the pellcorp repo, so all of your customisations will be wiped out, you should be taking advantage of [Automatic Configuration Overrides](#configuration-overrides) so that factory resets or reinstallations are less painful.
 
-```
-/usr/data/pellcorp/k1/installer.sh --update
-```
-
-**Note:** An update will automatically determine what probe you are using and perform the update as though you had specified a probe argument.   You can force an update with a different probe (for instance from a microprobe to a cartographer), by passing the probe as an argument.
+**Note:** An reinstall will automatically determine what probe you are using and perform the reinstall as though you had specified a probe argument.   You can force a reinstall with a different probe (for instance from a microprobe to a cartographer), by passing the probe as an argument.
 
 ### Configuration updated
 
@@ -519,36 +462,6 @@ For `/usr/data/printer_data/config/`:
 - sensorless.cfg
 - GuppyScreen/*
 - GuppyScreen/scripts/*
-
-For `/etc/init.d`:
-- S13mcu_update
-- S50dropbear
-- S50nginx_service
-- S55klipper_service
-- S56moonraker_service
-- S58factoryreset
-
-These directories (and sub-directories) are entirely replaced:
-- /usr/data/nginx/
-- /usr/data/moonraker-env/
-
-## Reinstall Mode
-
-This mode deletes the `/usr/data/pellcorp.done` file and initiates a re-installation, and restarts of services that need it.
-
-So you would trigger an reinstall like this:
-
-```
-/usr/data/pellcorp/k1/installer.sh --reinstall
-```
-
-**Note:** An reinstall will automatically determine what probe you are using and perform the reinstall as though you had specified a probe argument.   You can force a reinstall with a different probe (for instance from a microprobe to a cartographer), by passing the probe as an argument.
-
-### Additional configuration overridden for an reinstall
-
-So all the files overridden for an update plus the following:
-
-For `/usr/data/printer_data/config/`:
 - KAMP_Settings.cfg
 - webcam.conf
 - bltouch.cfg
@@ -561,7 +474,17 @@ For `/usr/data/printer_data/config/`:
 - cartographer-k1.cfg
 - cartographer-k1m.cfg
 
+For `/etc/init.d`:
+- S13mcu_update
+- S50dropbear
+- S50nginx_service
+- S55klipper_service
+- S56moonraker_service
+- S58factoryreset
+
 These directories (and sub-directories) are entirely replaced:
+- /usr/data/nginx/
+- /usr/data/moonraker-env/
 - /usr/data/nginx/
 - /usr/data/klipper/
 - /usr/data/fluidd/
