@@ -167,13 +167,19 @@ It is not possible to manipulate json files or any files that are not stored in 
 
 The installer will backup the target config file to `/usr/data/printer_data/config/configfile.ext.override.bkp` before applying the overrides.
 
-### /usr/data/pellcorp-overrides directory
+### Automatic Configuration Overrides
 
-The project now provides a script you can use to automatically generate the `/usr/data/pellcorp-overrides` set of post installation customisation config files, just run the following:
+A recently added feature is the ability to automatically generate configuration overrides, it requires you to have factory reset against a recent release so that the proper files and settings are backed up so they can be referred to during the config-overrides process.
+
+You can automatically generate the `/usr/data/pellcorp-overrides` set of post installation customisation config files, by just running the following:
 
 ```
 /usr/data/pellcorp/k1/config-overrides.sh -f
 ```
+
+**WARNING:** The `-f` argument will force the deletion of any config overrides already in the `/usr/data/pellcorp-overrides`, bare that in mind.
+
+**Note:** A Gcode Macro to make this a bit easier will be released soon.
 
 An example of what the config overrides might look like:
 
