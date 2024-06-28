@@ -440,34 +440,14 @@ For the microprobe and bltouch a default z-offset is configured, but its a good 
 
 This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer!
 
-By default the installer uses the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, but we use the 
-Klipper built in adaptive mesh feature.
-
-## Enable KAMP Adaptive Mesh 
-
-If you want to use KAMP adaptive mesh instead of klipper adaptive mesh
-
-In your START_PRINT macro (so either in the custom_gcode.cfg or wherever you have defined your START_PRINT macro)
-
-Disable this line:
-```
-BED_MESH_CALIBRATE ADAPTIVE=1 ADAPTIVE_MARGIN=5
-```
-
-Enable this line:
-```
-BED_MESH_CALIBRATE	
-```
-
-In the `KAMP_Settings.cfg' file you need to enable this line:
-
-```
-[include ./KAMP/Adaptive_Meshing.cfg]
-```
-
-Then restart Klipper (you can just do this from Fluidd or Mainsail)
+The installer enables the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, but we use the Klipper built in adaptive mesh feature, since the KAMP adaptive mesh and the klipper adaptive mesh are exactly the same feature wise, and even by the same author, this project won't offer KAMP adaptive mesh as a default configuration option.
 
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
+
+# Configuring Timezone
+
+The /etc/init.d/S58factoryreset has recently been updated not to delete the /etc/localtime, so you can configure it once and it should survive any number of factory resets, following the excellent guide here:
+https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/change-date-and-time/
 
 # Updating and Reinstalling
 
