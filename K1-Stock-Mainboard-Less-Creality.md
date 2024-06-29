@@ -171,15 +171,15 @@ The installer will backup the target config file to `/usr/data/printer_data/conf
 
 A recently added feature is the ability to automatically generate configuration overrides, it requires you to have factory reset against a recent release so that the proper files and settings are backed up so they can be referred to during the config-overrides process.
 
-You can automatically generate the `/usr/data/pellcorp-overrides` set of post installation customisation config files, by just running the following:
+You can automatically generate the `/usr/data/pellcorp-overrides` set of post installation customisation config files, by just running the CONFIG_OVERRIDES macro from Fluidd or Mainsail.
+
+You can also run the script directly from the command line like so:
 
 ```
 /usr/data/pellcorp/k1/config-overrides.sh -f
 ```
 
 **WARNING:** The `-f` argument will force the deletion of any config overrides already in the `/usr/data/pellcorp-overrides`, bare that in mind.
-
-**Note:** A Gcode Macro to make this a bit easier will be released soon.
 
 An example of what the config overrides might look like:
 
