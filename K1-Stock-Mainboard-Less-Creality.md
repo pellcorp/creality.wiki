@@ -99,6 +99,7 @@ There is now an installation script to do all following steps:
 - Install Vanilla Klipper
 - Install Guppyscreen
 - Setup Microprobe, Bltouch or Cartographer
+- Support for post installation customisation
 
 ## Root the printer
 
