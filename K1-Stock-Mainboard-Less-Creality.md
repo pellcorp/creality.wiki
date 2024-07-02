@@ -282,18 +282,21 @@ will be the Installing Klipper stage!)
 
 You can also prefix the installer command with `KLIPPER_GIT_CLONE=ssh` to force git to clone via ssh, this will take a **lot** longer, but it will never time out, so its good in a pinch if you are getting repeated klipper repo clone failures.
 
-### Power Cycle Printer
+### MCU Firmware updates are pending
 
-After the installation finishes, you do need to power cycle the printer to make sure that the Nozzle, Bed and Mcu firmware are updated.   Once the printer has been power cycled you verify the firmware has been updated by checking the `/tmp/mcu_update.log`, specfically you are looking for these lines:
+At the end of the installer process if you get a message like this:
 
 ```
-[2020-03-01 20:00:05] old version: mcu0_120_G32-mcu0_004_000, will update: /usr/data/pellcorp/k1/fw/K1/mcu0_120_G32-mcu0_005_000.bin
-[2020-03-01 20:00:10] fw_update success
-[2020-03-01 20:00:10] old version: bed0_110_G21-bed0_004_000, will update: /usr/data/pellcorp/k1/fw/K1/bed0_110_G21-bed0_005_000.bin
-[2020-03-01 20:00:15] fw_update success
-[2020-03-01 20:00:15] old version: noz0_120_G30-noz0_003_000, will update: /usr/data/pellcorp/k1/fw/K1/noz0_120_G30-noz0_008_000.bin
-[2020-03-01 20:00:20] fw_update success
+MCU Firmware updates are pending you need to power cycle your printer!
 ```
+
+It means that new MCU firmware updates need to be applied and this can only be done by power cycling the printer.  After your printer is power cycled you can verify firmware was updated with the `CHECK_FIRMWARE` macro from Fluidd or Mainsail or you can run the `/usr/data/pellcorp/k1/check-firmware.sh`, in either case if you see this message:
+
+```
+Your MCU Firmware is up to date!
+```
+
+Your printer MCU firmware was updated successfully.   If you do still see the `MCU Firmware updates are pending you need to power cycle your printer!` message after a power cycle, check the `/tmp/mcu_update.log`, you may be asked to provide it on Discord if you need additional assistance.
 
 ### Cartographer Serial Device configuration
 
