@@ -280,6 +280,8 @@ fatal: index-pack failed
 Just rerun the installer.sh script (with the same probe argument), it will start from the stage that failed (most of the time this
 will be the Installing Klipper stage!)
 
+You can also prefix the installer command with `KLIPPER_GIT_CLONE=ssh` to force git to clone via ssh, this will take a **lot** longer, but it will never time out, so its good in a pinch if you are getting repeated klipper repo clone failures.
+
 ### Power Cycle Printer
 
 After the installation finishes, you do need to power cycle the printer to make sure that the Nozzle, Bed and Mcu firmware are updated.   Once the printer has been power cycled you verify the firmware has been updated by checking the `/tmp/mcu_update.log`, specfically you are looking for these lines:
