@@ -296,7 +296,7 @@ It means that new MCU firmware updates need to be applied and this can only be d
 Your MCU Firmware is up to date!
 ```
 
-Your printer MCU firmware was updated successfully.   If you do still see the `MCU Firmware updates are pending you need to power cycle your printer!` message after a power cycle, check the `/tmp/mcu_update.log`, you may be asked to provide it on Discord if you need additional assistance.
+Your printer MCU firmware was updated successfully.   If you still see the `MCU Firmware updates are pending you need to power cycle your printer!` message after a power cycle, check the `/tmp/mcu_update.log`, you may be asked to provide this file on Discord if you need additional assistance, sometimes an additional power cycle can solve the problem, there is a very short window of time (15 seconds) in which the MCU firmware can be updated, so  there is a chance it will work after an additional power cycle.
 
 ### Cartographer Serial Device configuration
 
@@ -347,7 +347,7 @@ If you are using the booty gantry and gantry mount, you will need to adjust the 
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
-### IMPORTANT SAFETY CHECK
+### Important Safety Check
 
 While your motors are disabled, manually move the bed away from the nozzle (at least a fist away) and type into klipper’s console: **`M119`**.
 
@@ -445,9 +445,9 @@ The default 'install' mode will run the install for each step that has not previ
 
 This mode is also handy if for some reason a section failed, say due to a git timeout, you can just rerun the installer and it will start from the step it failed.
 
-## Reinstall Mode
+## Reinstall or Update Mode
 
-This mode deletes the `/usr/data/pellcorp.done` file and initiates a re-installation, and restarts of services that need it.
+These mode deletes the `/usr/data/pellcorp.done` file and initiates a re-installation, and restarts of services that need it.  The only difference between a `--reinstall` and a `--update` is the klipper and moonraker repositories are not deleted and recloned for an update, otherwise the process is exactly the same.
 
 A reinstall essentially is almost 100% the same as a factory reset, except you do not need to git clone the pellcorp repo, so all of your customisations will be wiped out, you should be taking advantage of [Automatic Configuration Overrides](#configuration-overrides) so that factory resets or reinstallations are less painful.
 
@@ -507,7 +507,7 @@ These directories (and sub-directories) are entirely replaced:
 
 ### Moonraker Database
 
-For a reinstall the moonraker database is automatically backed up and restored.  There is currently no way to avoid this, so if you want to have a new moonraker database, just delete it before you run the reinstall.
+For a reinstall the moonraker database is automatically backed up and restored.  There is currently no way to avoid this, so if you want to have a new moonraker database, just delete it before you run the reinstall.   A update will not touch the moonraker database.
 
 For example:
 ```
