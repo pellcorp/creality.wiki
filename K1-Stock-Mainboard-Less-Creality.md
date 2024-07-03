@@ -515,6 +515,44 @@ rm -rf /usr/data/printer_data/database/
 /usr/data/pellcorp/k1/installer.sh --reinstall
 ```
 
+## Git Backups for Configuration Overrides **COMING SOON**
+
+If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES or `/usr/data/pellcorp/k1/config-overrides.sh` will generate a new git commit and push it to origin if any files are changed.   Setting the git repo will not be automated, but I will provide some docs to help.
+
+But basically the steps are:
+
+1) Create a new pellcorp-overrides repository on github:
+
+![image](https://github.com/pellcorp/creality/assets/274990/7aef3311-952d-4898-a915-0e428cab878d)
+
+2) Create a personal access token
+
+I would create a fine grained token and limit its access to just the new repository and make sure that Contents read and write access:
+
+![image](https://github.com/pellcorp/creality/assets/274990/8c65ba4d-ec62-4fc2-a7a0-86b262d24010)
+
+Make sure you limit it to just the new repository you created:
+
+![image](https://github.com/pellcorp/creality/assets/274990/4cd9d4b8-ea7c-4c8b-8759-e03a9eb865e4)
+
+**Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/helper-script/git-backup/
+
+
+ssh into your k1:
+
+username="githubusername"
+email_address=you@email.com
+github_token="The token generated above"
+
+```
+mkdir -p /usr/data/pellcorp-overrides
+cd /usr/data/pellcorp-overrides
+git init
+git config user.name "$username"
+git config user.email "$email_address"
+git remote add origin "https://$username:$github_token@github.com/$username/pellcorp-overrides.git"
+```
+
 # References
 
 I have created a discord topic on this:
