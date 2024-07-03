@@ -286,21 +286,25 @@ Make sure you limit it to just the new repository you created:
 
 **Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/helper-script/git-backup/
 
+You will need 3 pieces of information for this process to succeed:
+
+1) Your github username
+2) Your email address
+3) The github token you just created
+
 Ssh into your k1:
 
-username="githubusername"
-email_address=you@email.com
-github_token="The token generated above"
-
 ```
+github_username=myusername
+email_address=me@somewhere.com
+github_token="The token I just created"
 mkdir -p /usr/data/pellcorp-overrides
 cd /usr/data/pellcorp-overrides
 git init
-git config user.name "$username"
+git config user.name "$github_username"
 git config user.email "$email_address"
-git remote add origin "https://$username:$github_token@github.com/$username/pellcorp-overrides.git"
+git remote add origin "https://$github_username:$github_token@github.com/$github_username/pellcorp-overrides.git"
 ```
-
 
 ## Installer Errors
 
