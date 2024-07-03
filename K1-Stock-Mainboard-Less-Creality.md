@@ -272,9 +272,8 @@ But basically the steps are:
 
 1) Create a new pellcorp-overrides repository on github:
 
-![image](https://github.com/pellcorp/creality/assets/274990/193fdbde-9336-4cbc-863c-6ff14568cfca)
+![image](https://github.com/pellcorp/creality/assets/274990/c3ee311f-df19-4173-89d1-efe26eae8a87)
 
-**Note:** Add a README, it makes the initial setup process a little easier
 
 2) Create a personal access token
 
@@ -297,15 +296,11 @@ You will need 3 pieces of information for this process to succeed:
 Ssh into your k1:
 
 ```
-github_username=myusername
-email_address=me@somewhere.com
-github_token="The token I just created"
-mkdir -p /usr/data/pellcorp-overrides
-cd /usr/data/pellcorp-overrides
-git init
-git config user.name "$github_username"
-git config user.email "$email_address"
-git remote add origin "https://$github_username:$github_token@github.com/$github_username/pellcorp-overrides.git"
+export GITHUB_USERNAME=myusername
+export EMAIL_ADDRESS=me@somewhere.com
+export GITHUB_TOKEN="The token I just created"
+export GITHUB_REPO=pellcorp-overrides
+/usr/data/pellcorp/k1/config-overrides.sh --repo
 ```
 
 ## Installer Errors
