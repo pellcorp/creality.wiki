@@ -272,7 +272,9 @@ But basically the steps are:
 
 1) Create a new pellcorp-overrides repository on github:
 
-![image](https://github.com/pellcorp/creality/assets/274990/7aef3311-952d-4898-a915-0e428cab878d)
+![image](https://github.com/pellcorp/creality/assets/274990/193fdbde-9336-4cbc-863c-6ff14568cfca)
+
+**Note:** Add a README, it makes the initial setup process a little easier
 
 2) Create a personal access token
 
