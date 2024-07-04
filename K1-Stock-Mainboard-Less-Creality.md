@@ -263,7 +263,7 @@ To add or replace an existing value in a section, just specify the new value, th
 
 ## Git Backups for Configuration Overrides **COMING SOON**
 
-If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES or `/usr/data/pellcorp/k1/config-overrides.sh` will generate a new git commit and push it to origin if any files are changed.   Setting the git repo will not be automated, but I will provide some docs to help.
+If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES or `/usr/data/pellcorp/k1/config-overrides.sh` will generate a new git commit and push it to origin if any files are changed.
 
 But basically the steps are:
 
