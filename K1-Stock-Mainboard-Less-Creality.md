@@ -289,7 +289,7 @@ You will need 3 pieces of information for this process to succeed:
 2) Your email address
 3) The github token you just created
 
-Ssh into your k1:
+Ssh into your k1 and run the following:
 
 ```
 export GITHUB_USERNAME=myusername
