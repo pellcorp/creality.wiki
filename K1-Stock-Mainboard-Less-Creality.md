@@ -265,9 +265,9 @@ To add or replace an existing value in a section, just specify the new value, th
 
 If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES or `/usr/data/pellcorp/k1/config-overrides.sh` will generate a new git commit and push it to origin if any files are changed.
 
-But basically the steps are:
+The steps to setup github backups are:
 
-1) Create a new pellcorp-overrides repository on github:
+1) Create a new `pellcorp-overrides` repository on your github account:
 
 ![image](https://github.com/pellcorp/creality/assets/274990/c3ee311f-df19-4173-89d1-efe26eae8a87)
 
