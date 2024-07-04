@@ -42,7 +42,7 @@ Some assumptions have been made in the default configuration, and I have listed 
 
 The configuration assumes you are using this mount: https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
 
-**IMPORTANT:** The default microprobe.cfg assumes a V2 microprobe so a post install changes will be required for a V1.
+**IMPORTANT:** The default microprobe.cfg assumes a V2 microprobe so a post install change to microprobe.cfg will be required for a V1.
 
 Have a look at the microprobe.cfg after the install has finished and have a look at the commented V1 pin config.
 
