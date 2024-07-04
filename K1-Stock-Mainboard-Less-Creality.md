@@ -2,7 +2,7 @@
 
 # What is this?
 
-Instructions on setting up your K1, K1c or K1 Max with a Microprobe, Blouch, Crtouch or Cartographer, Fluidd, Mainsail, KAMP, Guppyscreen, Entware and up to date Klipper and no creality gcode!
+Instructions on setting up your K1, K1c or K1 Max with a Microprobe, Blouch, 3dtouch, Crtouch or Cartographer, Fluidd, Mainsail, KAMP, Guppyscreen, Entware and up to date Klipper and no creality gcode!
 
 # Is this for me?
 
