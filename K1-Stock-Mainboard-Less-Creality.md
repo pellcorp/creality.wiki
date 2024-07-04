@@ -178,7 +178,7 @@ You can also run the script directly from the command line like so:
 /usr/data/pellcorp/k1/config-overrides.sh
 ```
 
-**WARNING:** The `-f` argument will force the deletion of any config overrides already in the `/usr/data/pellcorp-overrides`, bare that in mind.
+**WARNING:** The config-overrides.sh will delete any existing config overrides already in the `/usr/data/pellcorp-overrides`!
 
 An example of what the config overrides might look like:
 
@@ -298,6 +298,8 @@ export GITHUB_TOKEN="The token I just created"
 export GITHUB_REPO=pellcorp-overrides
 /usr/data/pellcorp/k1/config-overrides.sh --repo
 ```
+
+If you want to setup the repository locally ignoring any local files in /usr/data/pellcorp-overrides, you can use the `--clean-repo` argument, instead of the `--repo` argument, which will rebase the local changes on top of the repo.
 
 ## Installer Errors
 
