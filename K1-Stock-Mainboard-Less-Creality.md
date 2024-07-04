@@ -261,7 +261,7 @@ homing_retract_dist: __DELETED__
 
 To add or replace an existing value in a section, just specify the new value, the installer will correctly add or replace it.
 
-## Git Backups for Configuration Overrides **COMING SOON**
+## Git Backups for Configuration Overrides
 
 If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES or `/usr/data/pellcorp/k1/config-overrides.sh` will generate a new git commit and push it to origin if any files are changed.
 
