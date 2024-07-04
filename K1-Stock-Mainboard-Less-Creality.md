@@ -154,6 +154,8 @@ To run the script, you must specify the probe you want to use.
 /usr/data/pellcorp/k1/installer.sh bltouch
 ```
 
+**Note:** For a Crtouch and 3dtouch you use the bltouch argument, you may need to adjust configuration after installation depending on what model you are using to mount the probe.
+
 ### Cartographer
 
 ```
