@@ -31,8 +31,7 @@ If you need more help with that, you can take a look at one of these guides:
 This process assumes you are using one of the following probes for levelling:
 
 - Microprobe
-- Bltouch
-- CrTouch
+- Bltouch, Crtouch or 3dtouch
 - Cartographer
 
 It is assumed that you will use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for manual z-offset calibration.
@@ -47,7 +46,7 @@ The configuration assumes you are using this mount: https://www.printables.com/m
 
 Have a look at the microprobe.cfg after the install has finished and have a look at the commented V1 pin config.
 
-### Bltouch
+### Bltouch or 3dtouch
 
 The configuration assumes you are using this mount: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
 
