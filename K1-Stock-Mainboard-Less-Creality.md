@@ -175,7 +175,7 @@ You can automatically generate the `/usr/data/pellcorp-overrides` set of post in
 You can also run the script directly from the command line like so:
 
 ```
-/usr/data/pellcorp/k1/config-overrides.sh -f
+/usr/data/pellcorp/k1/config-overrides.sh
 ```
 
 **WARNING:** The `-f` argument will force the deletion of any config overrides already in the `/usr/data/pellcorp-overrides`, bare that in mind.
@@ -271,10 +271,9 @@ But basically the steps are:
 
 ![image](https://github.com/pellcorp/creality/assets/274990/c3ee311f-df19-4173-89d1-efe26eae8a87)
 
-
 2) Create a personal access token
 
-I would create a fine grained token and limit its access to just the new repository and make sure that Contents read and write access:
+Click [here](https://github.com/settings/tokens) to create a personal access token.  Create a fine grained token and limit its access to just your pellcorp-overrides repository.   Make sure that Contents read and write access.
 
 ![image](https://github.com/pellcorp/creality/assets/274990/8c65ba4d-ec62-4fc2-a7a0-86b262d24010)
 
