@@ -184,13 +184,13 @@ This is a recently added feature and it requires you to have factory reset again
 
 If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES or `/usr/data/pellcorp/k1/config-overrides.sh` will generate a new git commit and push it to origin if any files are changed.
 
-The steps to setup github backups are:
+#### Create pellcorp-overrides repository
 
-1) Create a new `pellcorp-overrides` repository on your github account:
+Create a new `pellcorp-overrides` repository on your github account:
 
 ![image](https://github.com/pellcorp/creality/assets/274990/c3ee311f-df19-4173-89d1-efe26eae8a87)
 
-2) Create a personal access token
+#### Create a personal access token
 
 Click [here](https://github.com/settings/tokens?type=beta) to create a fine grained personal access token.  Create a fine grained token and limit its access to just your pellcorp-overrides repository.   Make sure that Contents read and write access.
 
@@ -202,13 +202,13 @@ Make sure you limit it to just the new repository you created:
 
 **Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/helper-script/git-backup/
 
+#### Create Local Repo
+
 You will need 3 pieces of information for this process to succeed:
 
 1) Your github username
 2) Your email address
 3) The github token you just created
-
-#### Create Local Repo
 
 Ssh into your k1 and run the following:
 
