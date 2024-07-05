@@ -136,6 +136,18 @@ cd /usr/data/pellcorp && git remote set-url origin https://github.com/pellcorp/c
 </pre>
 </details>
 
+### Config Overrides
+
+If you have pellcorp-overrides in github but not stored locally, you need to recreate the /usr/data/pellcorp-overrides directory, so:
+
+```
+export GITHUB_USERNAME=myusername
+export EMAIL_ADDRESS=me@somewhere.com
+export GITHUB_TOKEN="The token I just created"
+export GITHUB_REPO=pellcorp-overrides
+/usr/data/pellcorp/k1/config-overrides.sh --repo
+```
+
 To run the script, you must specify the probe you want to use.
 
 ### Microprobe
@@ -177,89 +189,6 @@ You can also run the script directly from the command line like so:
 ```
 /usr/data/pellcorp/k1/config-overrides.sh
 ```
-
-**WARNING:** The config-overrides.sh will delete any existing config overrides already in the `/usr/data/pellcorp-overrides`!
-
-An example of what the config overrides might look like:
-
-<details>
-<summary>/usr/data/pellcorp-overrides/printer.cfg</summary>
-<pre>
-[stepper_x]
-rotation_distance: 40
-position_endstop: 304
-position_min: 0.5
-position_max: 304
-
-[tmc2209 stepper_x]
-interpolate: False
-run_current:1.4
-
-[stepper_y]
-rotation_distance: 40
-position_max: 284
-
-[tmc2209 stepper_y]
-interpolate: False
-run_current: 1.4
-
-[extruder]
-rotation_distance: 4.637
-
-[tmc2209 extruder]
-run_current: 0.7
-
-[heater_bed]
-sensor_type: Generic 3950
-</details>
-
-<details>
-<summary>/usr/data/pellcorp-overrides/fan_control.cfg</summary>
-<pre>
-[output_pin Bento_Air_Scrubbers]
-pin: PA0
-pwm: True
-cycle_time: 0.0100
-hardware_pwm: false
-value: 0.00
-scale: 255
-shutdown_value: 0.0
-
-[output_pin bed_fans]
-pin: PB2
-pwm: True
-cycle_time: 0.0100
-hardware_pwm: false
-value: 0.00
-scale: 255
-shutdown_value: 0.0
-
-[controller_fan mcu]
-__action__: DELETED
-</pre>
-</details>
-
-### Delete a Section
-
-To delete a section to specify the special `__action__: DELETED` entry under the section name such as:
-
-```
-[section name]
-__action__: DELETED
-```
-
-### Delete a Section Value 
-
-If you want to delete a value in a section you specify the special `__DELETED__` value, so for example to delete `homing_retract_dist` from the `[stepper_z]` section:
-
-```
-[stepper_z]
-homing_retract_dist: __DELETED__
-```
-
-### Add or Replace Section Value
-
-To add or replace an existing value in a section, just specify the new value, the installer will correctly add or replace it.
 
 ## Git Backups for Configuration Overrides
 
@@ -581,3 +510,86 @@ It is very easy, you just need to create a empty file called `emergency_factory_
 **IMPORTANT:** This factory reset method will remove the special service file `/etc/init.d/S58factoryreset` from the k1 so you won't be able to use it to recover a k1 unless the installer is run again.
 
 **Note:** This method does not reset wifi or root access
+
+# Config Overrides
+
+An example of what the config overrides might look like:
+
+<details>
+<summary>/usr/data/pellcorp-overrides/printer.cfg</summary>
+<pre>
+[stepper_x]
+rotation_distance: 40
+position_endstop: 304
+position_min: 0.5
+position_max: 304
+
+[tmc2209 stepper_x]
+interpolate: False
+run_current:1.4
+
+[stepper_y]
+rotation_distance: 40
+position_max: 284
+
+[tmc2209 stepper_y]
+interpolate: False
+run_current: 1.4
+
+[extruder]
+rotation_distance: 4.637
+
+[tmc2209 extruder]
+run_current: 0.7
+
+[heater_bed]
+sensor_type: Generic 3950
+</details>
+
+<details>
+<summary>/usr/data/pellcorp-overrides/fan_control.cfg</summary>
+<pre>
+[output_pin Bento_Air_Scrubbers]
+pin: PA0
+pwm: True
+cycle_time: 0.0100
+hardware_pwm: false
+value: 0.00
+scale: 255
+shutdown_value: 0.0
+
+[output_pin bed_fans]
+pin: PB2
+pwm: True
+cycle_time: 0.0100
+hardware_pwm: false
+value: 0.00
+scale: 255
+shutdown_value: 0.0
+
+[controller_fan mcu]
+__action__: DELETED
+</pre>
+</details>
+
+### Delete a Section
+
+To delete a section to specify the special `__action__: DELETED` entry under the section name such as:
+
+```
+[section name]
+__action__: DELETED
+```
+
+### Delete a Section Value 
+
+If you want to delete a value in a section you specify the special `__DELETED__` value, so for example to delete `homing_retract_dist` from the `[stepper_z]` section:
+
+```
+[stepper_z]
+homing_retract_dist: __DELETED__
+```
+
+### Add or Replace Section Value
+
+To add or replace an existing value in a section, just specify the new value, the installer will correctly add or replace it.
