@@ -172,25 +172,15 @@ To run the script, you must specify the probe you want to use.
 
 ## Configuration Overrides
 
-If you have a specially customised K1, such as a booty gantry or something else different from the default that Simple AF does not specifically cater for.
+The `/usr/data/pellcorp-overrides` stores custom cfg and conf files as well as any customisations you have made to core config files such as printer.cfg, start_end.cfg, sensorless.cfg, etc.
 
-It is not possible to manipulate json files or any files that are not stored in the `/usr/data/printer_data/config` directory.  The moonraker.secrets can be overriden, but in this case if its in the pellcorp-overrides directory it will replace the entire file in the /usr/data/printer_data directory.  Otherwise only ini style config files can be modified.
+When you factory reset your printer or use the `--update` or `--reinstall` options to the installer.sh, your customisations are overriden, to avoid this being a problem there is a CONFIG_OVERRIDES macro which can be used to save these customisations so that they can be automatically reapplied the next time you have to factory reset or run an `--update` or `--reinstall`.   You can also save this stuff to a pellcorp-overrides repository on github.
 
-The installer will backup the target config file to `/usr/data/printer_data/config/configfile.ext.override.bkp` before applying the overrides.
-
-### Automatic Configuration Overrides
-
-A recently added feature is the ability to automatically generate configuration overrides, it requires you to have factory reset against a recent release so that the proper files and settings are backed up so they can be referred to during the config-overrides process.
+This is a recently added feature and it requires you to have factory reset against a recent release (27th June 2024 onwards).
 
 You can automatically generate the `/usr/data/pellcorp-overrides` set of post installation customisation config files, by just running the CONFIG_OVERRIDES macro from Fluidd or Mainsail.
 
-You can also run the script directly from the command line like so:
-
-```
-/usr/data/pellcorp/k1/config-overrides.sh
-```
-
-## Git Backups for Configuration Overrides
+### Git Backups for Configuration Overrides
 
 If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES or `/usr/data/pellcorp/k1/config-overrides.sh` will generate a new git commit and push it to origin if any files are changed.
 
