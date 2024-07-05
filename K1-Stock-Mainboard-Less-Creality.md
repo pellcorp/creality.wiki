@@ -176,11 +176,15 @@ This is a recently added feature and it requires you to have factory reset again
 
 If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES or `/usr/data/pellcorp/k1/config-overrides.sh` will generate a new git commit and push it to origin if any files are changed.
 
-#### Create pellcorp-overrides repository
+#### Create repository
 
 Create a new `pellcorp-overrides` repository on your github account:
 
 ![image](https://github.com/pellcorp/creality/assets/274990/c3ee311f-df19-4173-89d1-efe26eae8a87)
+
+**Note:** You don't actually have to call it pellcorp-overrides, you can call it whatever you want, but it should be a 
+repository dedicated to just doing backups for this project.   Currently config-overrides.sh --repo only supports a single
+configuration, hopefully soon I will add the ability to specify a branch so you can store multiple configurations in the same repository.
 
 #### Create a personal access token
 
