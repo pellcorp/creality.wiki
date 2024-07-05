@@ -178,7 +178,7 @@ When you factory reset your printer or use the `--update` or `--reinstall` optio
 
 This is a recently added feature and it requires you to have factory reset against a recent release (27th June 2024 onwards).
 
-You can automatically generate the `/usr/data/pellcorp-overrides` set of post installation customisation config files, by just running the CONFIG_OVERRIDES macro from Fluidd or Mainsail.
+**IMPORTANT:** You must run the CONFIG_OVERRIDES macro every time you make any chanages to either your own custom cfg or conf files, or make changes to any core config files, this is not automatically done for you, there is no process monitoring your config directory for changes, this is Simple AF after all, and automatically doing stuff is not simple af!
 
 ### Git Backups for Configuration Overrides
 
