@@ -208,6 +208,8 @@ You will need 3 pieces of information for this process to succeed:
 2) Your email address
 3) The github token you just created
 
+#### Create Local Repo
+
 Ssh into your k1 and run the following:
 
 ```
