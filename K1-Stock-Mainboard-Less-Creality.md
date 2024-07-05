@@ -138,15 +138,7 @@ cd /usr/data/pellcorp && git remote set-url origin https://github.com/pellcorp/c
 
 ### Config Overrides
 
-If you have pellcorp-overrides in github but not stored locally, you need to recreate the /usr/data/pellcorp-overrides directory, so:
-
-```
-export GITHUB_USERNAME=myusername
-export EMAIL_ADDRESS=me@somewhere.com
-export GITHUB_TOKEN="The token I just created"
-export GITHUB_REPO=pellcorp-overrides
-/usr/data/pellcorp/k1/config-overrides.sh --repo
-```
+If you have pellcorp-overrides in github but not stored locally, [you need to recreate the /usr/data/pellcorp-overrides directory](#create-local-repo)
 
 To run the script, you must specify the probe you want to use.
 
