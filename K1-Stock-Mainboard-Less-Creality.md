@@ -83,7 +83,7 @@ There is now an installation script to do all following steps:
 
 - Disable creality services
 - Install Emergency Factory Reset feature
-- Install Entware
+- Install Entware and Bash
 - Replace Creality cam_app and old mjpg_streamer with entware mjpg_streamer
 - Install Moonraker
 - Install Moonraker Timelapse
