@@ -79,7 +79,7 @@ END_PRINT
 
 # Installation
 
-There is now an installation script to do all following steps:
+The installation script will perform the following steps:
 
 - Disable creality services
 - Install Emergency Factory Reset feature
