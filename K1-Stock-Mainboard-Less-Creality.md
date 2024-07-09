@@ -95,6 +95,7 @@ There is now an installation script to do all following steps:
 - Install Guppyscreen
 - Setup Microprobe, Bltouch or Cartographer
 - Support for post installation customisation
+- Support Guppyflo **COMING SOON**
 
 ## Root the printer
 
@@ -357,6 +358,18 @@ This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on
 The installer enables the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, but we use the Klipper built in adaptive mesh feature, since the KAMP adaptive mesh and the klipper adaptive mesh are exactly the same feature wise, and even by the same author, this project won't offer KAMP adaptive mesh as a configuration option.
 
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
+
+# Guppyflo **COMING SOON**
+
+It will be possible to install guppyflo via a dedicated installer, currently won't be done as part of the primary installer.sh as it
+does configure an additional process which might be a bit heavy for some scenarios, for now you install it via:
+
+```
+/usr/data/pellcorp/k1/guppyflo-install.sh
+```
+
+**Source:** https://ballaswag.github.io/blog/secure-remote-access-for-the-creality-k1-k1c-max/
+
 
 # Configuring Timezone
 
