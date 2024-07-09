@@ -93,8 +93,7 @@ There is now an installation script to do all following steps:
 - Install KAMP
 - Install Vanilla Klipper
 - Install Guppyscreen
-- Setup Microprobe, Bltouch or Cartographer
-- Support for post installation customisation
+- Support Microprobe, Bltouch, CrTouch, 3dTouch or Cartographer
 - Support Guppyflo **COMING SOON**
 
 ## Root the printer
