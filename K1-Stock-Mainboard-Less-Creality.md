@@ -94,7 +94,7 @@ The installation script will perform the following steps:
 - Install Vanilla Klipper
 - Install Guppyscreen
 - Support Microprobe, Bltouch, CrTouch, 3dTouch or Cartographer
-- Support Guppyflo **COMING SOON**
+- Supports OctoEverywhere
 
 ## Root the printer
 
@@ -358,17 +358,16 @@ The installer enables the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, 
 
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
-# Guppyflo **COMING SOON**
+# Octoeverywhere
 
-It will be possible to install guppyflo via a dedicated installer, currently won't be done as part of the primary installer.sh as it
-does configure an additional process which might be a bit heavy for some scenarios, for now you install it via:
+You can install octoeverywhere using their installer, the basic instructions are:
 
 ```
-/usr/data/pellcorp/k1/guppyflo-install.sh
+git clone https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere.git /usr/data/octoeverywhere
+sh /usr/data/octoeverywhere/install.sh
 ```
 
-**Source:** https://ballaswag.github.io/blog/secure-remote-access-for-the-creality-k1-k1c-max/
-
+**Source:** https://blog.octoeverywhere.com/remote-access-for-the-creality-k1-and-k1-max/ (But only step 5)
 
 # Configuring Timezone
 
