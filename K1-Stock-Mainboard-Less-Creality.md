@@ -364,8 +364,13 @@ You can install octoeverywhere using their installer, the basic instructions are
 
 ```
 git clone https://github.com/QuinnDamerell/OctoPrint-OctoEverywhere.git /usr/data/octoeverywhere
-sh /usr/data/octoeverywhere/install.sh
+export PATH=/opt/bin:/opt/sbin:$PATH
+cd /usr/data/octoeverywhere/
+sh .install.sh
 ```
+
+**Note:** It is important you include the PATH command before running the octoeverwhere installer, this is because the installer
+is relying on entware version of python being first in the PATH to succeed!
 
 **Source:** https://blog.octoeverywhere.com/remote-access-for-the-creality-k1-and-k1-max/ (But only step 5)
 
