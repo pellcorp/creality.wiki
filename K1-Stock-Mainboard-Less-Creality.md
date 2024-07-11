@@ -94,7 +94,7 @@ The installation script will perform the following steps:
 - Install Vanilla Klipper
 - Install Guppyscreen
 - Support Microprobe, Bltouch, CrTouch, 3dTouch or Cartographer
-- Supports OctoEverywhere*
+- Supports OctoEverywhere
 
 ## Root the printer
 
@@ -170,7 +170,9 @@ When you factory reset your printer or use the `--update` or `--reinstall` optio
 
 This is a recently added feature and it requires you to have factory reset against a recent release (27th June 2024 onwards).
 
-**IMPORTANT:** You must run the CONFIG_OVERRIDES macro every time you make any chanages to either your own custom cfg or conf files, or make changes to any core config files, this is not automatically done for you, there is no process monitoring your config directory for changes, this is Simple AF after all, and automatically doing stuff is not simple af!
+**IMPORTANT:** You should run the CONFIG_OVERRIDES macro every time you make any chanages to either your own custom cfg or conf files, or make changes to any core config files.  There is no process monitoring your config directory for changes, this is Simple AF after all, and automatically doing stuff is not simple af!
+
+**Note:** The first step in both a `/usr/data/pellcorp/k1/installer.sh --update` or `/usr/data/pellcorp/k1/installer.sh  --reinstall` is to backup your config-overrides, so that they can be reapplied, but they will be lost if you do a factory reset.
 
 ### Git Backups for Configuration Overrides
 
