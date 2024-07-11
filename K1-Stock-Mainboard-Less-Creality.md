@@ -145,13 +145,13 @@ To run the script, you must specify the probe you want to use.
 ### Microprobe
 
 ```
-/usr/data/pellcorp/k1/installer.sh microprobe
+/usr/data/pellcorp/k1/installer.sh --install microprobe
 ```
 
 ### Bltouch 
 
 ```
-/usr/data/pellcorp/k1/installer.sh bltouch
+/usr/data/pellcorp/k1/installer.sh --install bltouch
 ```
 
 **Note:** For a Crtouch and 3dtouch you use the bltouch argument, you may need to adjust configuration after installation depending on what model you are using to mount the probe.
@@ -159,7 +159,7 @@ To run the script, you must specify the probe you want to use.
 ### Cartographer
 
 ```
-/usr/data/pellcorp/k1/installer.sh cartographer
+/usr/data/pellcorp/k1/installer.sh --install cartographer
 ```
 
 ## Configuration Overrides
