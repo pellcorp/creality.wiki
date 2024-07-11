@@ -426,9 +426,9 @@ This mode is also handy if for some reason a section failed, say due to a git ti
 
 These mode deletes the `/usr/data/pellcorp.done` file and initiates a re-installation, and restarts of services that need it.  The only difference between a `--reinstall` and a `--update` is the klipper and moonraker repositories are not deleted and recloned for an update, otherwise the process is exactly the same.
 
-A reinstall essentially is almost 100% the same as a factory reset, except you do not need to git clone the pellcorp repo, so all of your customisations will be wiped out, you should be taking advantage of [Automatic Configuration Overrides](#configuration-overrides) so that factory resets or reinstallations are less painful.
+A reinstall essentially is almost 100% the same as a factory reset, except you do not need to git clone the pellcorp repo.  An update is almost the same as a reinstall, except it will not reclone klipper or moonraker and it will not reinstall entware.   So if you have installed something like octoeverywhere, a reinstall will require a reinstall of octoeverywhere, whereas an update should not.
 
-**Note:** An reinstall will automatically determine what probe you are using and perform the reinstall as though you had specified a probe argument.   You can force a reinstall with a different probe (for instance from a microprobe to a cartographer), by passing the probe as an argument.
+**Note:** A update or reinstall will automatically determine what probe you are using and perform the update or reinstall as though you had specified a probe argument.   You can force a update or reinstall with a different probe (for instance from a microprobe to a cartographer), by passing the probe as an argument.
 
 ### Configuration updated
 
@@ -449,20 +449,19 @@ For `/usr/data/printer_data/config/`:
 - moonraker.conf
 - fan_control.cfg
 - custom_gcode.cfg
+- guppyscreen.cfg
 - sensorless.cfg
-- GuppyScreen/*
-- GuppyScreen/scripts/*
 - KAMP_Settings.cfg
 - webcam.conf
-- bltouch.cfg
 - bltouch-k1.cfg
 - bltouch-k1m.cfg
-- microprobe.cfg
 - microprobe-k1.cfg
 - microprobe-k1m.cfg
 - cartographer.cfg
 - cartographer-k1.cfg
 - cartographer-k1m.cfg
+
+**Note:** Configuration overrides will automatically restore any customisations to all of these files, so generally you don't have to worry about manually reapplying customisations after running update or a reinstall.
 
 For `/etc/init.d`:
 - S13mcu_update
@@ -474,12 +473,14 @@ For `/etc/init.d`:
 
 These directories (and sub-directories) are entirely replaced:
 - /usr/data/nginx/
-- /usr/data/moonraker-env/
-- /usr/data/nginx/
 - /usr/data/klipper/
 - /usr/data/fluidd/
 - /usr/data/mainsail/
 - /usr/data/moonraker/
+- /usr/data/moonraker-env/
+- /usr/data/guppyscreen/
+- /usr/data/cartographer-klipper/
+- /usr/data/moonraker-timelapse/
 - /usr/data/KAMP/
 
 ### Moonraker Database
