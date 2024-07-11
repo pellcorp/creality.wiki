@@ -42,15 +42,15 @@ Some assumptions have been made in the default configuration, and I have listed 
 
 The configuration assumes you are using this mount: https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
 
-**IMPORTANT:** The default microprobe.cfg assumes a V2 microprobe so a post install change to microprobe.cfg will be required for a V1.
+**IMPORTANT:** The default microprobe.cfg assumes a V2 microprobe so a post install change to `[probe]` section of `printer.cfg` will be required for a V1.
 
-Have a look at the microprobe.cfg after the install has finished and have a look at the commented V1 pin config.
+Have a look at the printer.cfg after the install has finished and have a look at the commented V1 pin config.
 
 ### Bltouch, 3dtouch or Crtouch
 
 The configuration assumes you are using this mount: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
 
-**Note:** The configuration file assumes a bltouch is mounted on the back of the tool head.   If you have a Crtouch or are mounting your bltouch or 3dtouch using a different model, you must make additional changes to the bltouch.cfg and bltouch-k1.cfg or bltouch-k1m.cfg files before trying to home your printer.
+**Note:** The configuration file assumes a bltouch is mounted on the back of the tool head.   If you have a Crtouch or are mounting your bltouch or 3dtouch using a different model, you must make additional changes to the bltouch-k1.cfg or bltouch-k1m.cfg files before trying to home your printer.
 
 ### Cartographer
 
