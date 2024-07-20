@@ -63,7 +63,7 @@ Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LI
   - [probe.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#bed-probing-hardware) Needed for BIQU Microprobe and other z-height probes
   - [screws_tilt_adjust.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#screws_tilt_adjust) Tool to help adjust bed screws tilt using Z probe
   - [axis_twist_compensation.py](https://www.klipper3d.org/Config_Reference.html?h=pixel#axis_twist_compensation) If your probe has a y-offset from the nozzle this will help correct for a twist in the x-axis
-  - [custom_macro.py] - custom version of creality custom_macro.py to remove prtouch references to allow use of stock start print macro and guilouz kamp.
+  - [custom_macro.py](https://github.com/pellcorp/creality/blob/main/guide/klippy/extras/custom_macro.py) - custom version of creality custom_macro.py to remove prtouch references to allow use of stock start print macro and guilouz kamp.
   - [safe_z_home](https://www.klipper3d.org/Config_Reference.html?h=pixel#safe_z_home) Can be used to define how to use the probe for z-homing
 
 ```
