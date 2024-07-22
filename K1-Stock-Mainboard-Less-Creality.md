@@ -503,12 +503,6 @@ rm -rf /usr/data/printer_data/database/
 I have created a discord topic on this:
 https://discord.com/channels/1154500511777693819/1237952020569260133
 
-# K1 Qemu 
-
-I used my k1-qemu project to test my installer.sh script, makes it easier to 'factory reset' and test the basics 
-
-https://github.com/pellcorp/k1-qemu
-
 # Pellcorp Klipper
 
 The fork of klipper I have is as close to upstream as possible, it has the absolute minimum of changes to support running on a K1.
