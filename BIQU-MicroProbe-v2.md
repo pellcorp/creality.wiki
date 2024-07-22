@@ -57,6 +57,7 @@ Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LI
 
 ![image-2.png](image/image-2.png)
 
+![IMG_6839](https://github.com/user-attachments/assets/cf895537-a1a1-449b-8456-1730aab4fe25)
 
 ## Installation
 
