@@ -241,7 +241,7 @@ fatal: index-pack failed
 Just rerun the installer.sh script (with the same probe argument), it will start from the stage that failed (most of the time this
 will be the Installing Klipper stage!)
 
-You can also prefix the installer command with `KLIPPER_GIT_CLONE=ssh` to force git to clone via ssh, this will take a **lot** longer, but it will never time out, so its good in a pinch if you are getting repeated klipper repo clone failures.
+You can also prefix the installer command with `AF_GIT_CLONE=ssh` to force git to clone via ssh, this will take a **lot** longer, but it will never time out, so its good in a pinch if you are getting repeated klipper repo clone failures.
 
 ### MCU Firmware updates are pending
 
