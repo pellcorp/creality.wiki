@@ -21,10 +21,12 @@ This guide assumes you have a K1, K1C or K1 Max and you are running stock creali
 
 I have made the assumption that you have a physically mounted Microprobe, Bltouch, 3dtouch, CrTouch or Cartographer and connected to your K1 with the right cable.
 
-If you need more help with that, you can take a look at one of these guides:
+If you need more help with physically mounting the probes, you can take a look at one of these guides:
 
 - https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2
 - https://github.com/pellcorp/creality/wiki/K1-Bltouch
+
+**IMPORTANT:** Any information other than physically mounting the probe in these guide should be ignored as its specific to helper script installations and is not compatible.
 
 ## Probes
 
