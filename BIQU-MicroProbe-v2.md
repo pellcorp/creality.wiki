@@ -1,6 +1,10 @@
 
 ![image](https://github.com/pellcorp/creality/assets/7646213/4cd5383c-78dc-4dc0-9046-d34a7b48b1f9)
 
+## Important
+
+This guide is **only** for use with the Helper Script, it is not to be used with Simple AF.
+
 ## Before you begin
 
 This guide is a work in progress and tries to account for many variations in configuration files and printer hardware. Since you may have already installed other mods or have a different firmware version installed, keep in mind that your configuration files may not be exactly as this guide expects them to be. 
