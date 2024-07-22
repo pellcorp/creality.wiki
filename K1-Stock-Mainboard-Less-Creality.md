@@ -307,8 +307,15 @@ If you are using the booty gantry and gantry mount, you will need to adjust the 
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
-**Note:** You can use force move for cartographer calibration 
-https://www.klipper3d.org/G-Codes.html?h=tower#force_move
+#### Force Move
+
+If you need to move your bed closer, you can make use of the [force_move](https://www.klipper3d.org/G-Codes.html?h=tower#force_move) command, such as:
+
+```
+FORCE_MOVE STEPPER=stepper_z DISTANCE=-10 VELOCITY=10
+```
+
+Which will move your bed up 10mm, be careful this will not stop if you enter something stupid like -1000 it will just destroy your bed while grinning at you!
 
 ### Important Safety Check
 
