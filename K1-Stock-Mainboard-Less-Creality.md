@@ -129,11 +129,11 @@ sync
 <summary>RPC Timeouts, try SSH Git Clone</summary>
 <pre>
 mkdir -p /root/.ssh
-wget --no-check-certificate "https://raw.githubusercontent.com/pellcorp/creality/main/k1/ssh/git-ssh.sh" -O /root.git-ssh.sh
-chmod 777 /root.git-ssh.sh
+wget --no-check-certificate "https://raw.githubusercontent.com/pellcorp/creality/main/k1/ssh/git-ssh.sh" -O /root/git-ssh.sh
+chmod 777 /root/git-ssh.sh
 wget --no-check-certificate "https://raw.githubusercontent.com/pellcorp/creality/main/k1/ssh/pellcorp-identity" -O /root/.ssh/pellcorp-identity
 export GIT_SSH_IDENTITY=pellcorp
-export GIT_SSH=/root/.git-ssh.sh
+export GIT_SSH=/root/git-ssh.sh
 git clone git@github.com:pellcorp/creality.git /usr/data/pellcorp
 cd /usr/data/pellcorp && git remote set-url origin https://github.com/pellcorp/creality.git && cd
 </pre>
