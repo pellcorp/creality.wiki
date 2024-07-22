@@ -61,6 +61,8 @@ https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
 
 Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing)
 
+If you want a cable bracket for stock then grab it from here https://makerworld.com/en/models/248418
+
 ## Slicer Settings
 
 There is an assumption that you are using a slicer like OrcaSlicer and Machine G-code like:
