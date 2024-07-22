@@ -48,6 +48,8 @@ The configuration assumes you are using this mount: https://www.printables.com/m
 
 Have a look at the printer.cfg after the install has finished and have a look at the commented V1 pin config.
 
+**Note:** The configuration file assumes a microprobe is mounted on the side of the tool head. You must make additional changes to the microprobe-k1.cfg or microprobe-k1m.cfg files before trying to home your printer.
+
 ### Bltouch, 3dtouch or Crtouch
 
 The configuration assumes you are using this mount: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
