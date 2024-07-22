@@ -284,7 +284,6 @@ serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
 
 Restart klipper if you had to change the `serial` entry.
 
-
 # Post Installation
 
 **Note:** After you have restarted your printer, fluidd will be available so you can do most of the remaining configuration from your browser.
@@ -307,6 +306,9 @@ If you are using the booty gantry and gantry mount, you will need to adjust the 
 2. On the homescreen of your web UIX, press the **`CARTO_CALIBRATE`** macro and wait for the Z offset wizard to pop up.
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
+
+**Note:** You can use force move for cartographer calibration 
+https://www.klipper3d.org/G-Codes.html?h=tower#force_move
 
 ### Important Safety Check
 
