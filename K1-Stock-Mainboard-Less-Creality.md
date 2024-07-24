@@ -2,7 +2,7 @@
 
 # What is this?
 
-Instructions on setting up your K1, K1c or K1 Max with a Microprobe, Blouch, 3dtouch, Crtouch or Cartographer, Fluidd, Mainsail, KAMP, Guppyscreen and vanilla Klipper and no creality gcode!
+Instructions on setting up your K1, K1c or K1 Max with a Microprobe, Blouch, 3dtouch, Crtouch, Cartographer or BTT Eddy **COMING SOON**, Fluidd, Mainsail, KAMP, Guppyscreen and vanilla Klipper and no creality gcode!
 
 The installation script will perform the following steps:
 
@@ -23,7 +23,7 @@ There is support for OctoEverywhere, please see below.
 
 # Is this for me?
 
-- This guide is for anyone who wants to use a Microprobe, Bltouch, 3dtouch, Crtouch or Cartographer with their K1, K1C or K1 Max and use vanilla klipper and no Creality Gcode.
+- This guide is for anyone who wants to use a Microprobe, Bltouch, 3dtouch, Crtouch, Cartographer or BTT Eddy **COMING SOON** with their K1, K1C or K1 Max and use vanilla klipper and no Creality Gcode.
 
 - If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
 
@@ -32,13 +32,13 @@ https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 - If you wish to use the Guilouz Helper script, this guide is not the guide you are looking for!   The Guilouz Helper and Creality scripts for Mainsail and Fluid are **not** compatible with this project.
 
-- lidar is not supported by this project, it uses proprietary code from creality and is generally understood to be a gimmick.
+- Lidar is not supported by this project, it uses proprietary code from creality, in addition for microprobe and in future btt eddy users, the lidar mount is used for mounting the probe.
 
 # Assumptions
 
 This guide assumes you have a K1, K1C or K1 Max and you are running stock creality firmware 1.3.3.5 or higher, or alternately you are using  [my prerooted firmware](https://github.com/pellcorp/creality/wiki/Prerooted-K1-Firmware).   Any other pre-rooted firmware is explicitly not supported and the installer.sh will validate this and refuse to proceed if you try to use it on different firmware.
 
-I have made the assumption that you have a physically mounted Microprobe, Bltouch, 3dtouch, CrTouch or Cartographer and connected to your K1 with the right cable.
+I have made the assumption that you have a physically mounted Microprobe, Bltouch, 3dtouch, CrTouch, Cartographer or BTT Eddy **COMING SOON** and connected to your K1 with the right cable.
 
 If you need more help with physically mounting the probes, you can take a look at one of these guides:
 
@@ -54,6 +54,7 @@ This process assumes you are using one of the following probes for levelling:
 - Microprobe
 - Bltouch, Crtouch or 3dtouch
 - Cartographer
+- BTT Eddy **COMING SOON**
 
 It is assumed that you will use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for manual z-offset calibration.
 
