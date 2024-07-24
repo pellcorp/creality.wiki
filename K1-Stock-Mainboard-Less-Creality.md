@@ -172,7 +172,7 @@ To run the script, you must specify the probe you want to use.
 /usr/data/pellcorp/k1/installer.sh --install cartographer
 ```
 
-## Installer Errors
+### Installer Errors
 
 ### RPC failed; curl 18 transfer closed
 
@@ -190,7 +190,7 @@ will be the Installing Klipper stage!)
 
 You can also prefix the installer command with `AF_GIT_CLONE=ssh` to force git to clone via ssh, this will take a **lot** longer, but it will never time out, so its good in a pinch if you are getting repeated klipper repo clone failures.
 
-### MCU Firmware updates are pending
+## MCU Firmware updates are pending
 
 At the end of the installer process if you get a message like this:
 
@@ -206,7 +206,7 @@ Your MCU Firmware is up to date!
 
 Your printer MCU firmware was updated successfully.   If you still see the `MCU Firmware updates are pending you need to power cycle your printer!` message after a power cycle, check the `/tmp/mcu_update.log`, you may be asked to provide this file on Discord if you need additional assistance, sometimes an additional power cycle can solve the problem, there is a very short window of time (15 seconds) in which the MCU firmware can be updated, so  there is a chance it will work after an additional power cycle.
 
-### Cartographer Serial Device configuration
+## Cartographer Serial Device configuration
 
 You may have to update the cartographer.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
 
@@ -241,7 +241,9 @@ This project does not support auto z-offset.
 
 For the microprobe and bltouch/3dtouch/cryouch it is **extremely** important to do the calibrate probe step to configure your z-offset, regardless of what model you have used to mount the probe!
 
-You can use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for this z-offset calibration.
+You should use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for this z-offset calibration.
+
+If you ignore this step or do not redo it after replacing a nozzle or printing a different filament at a higher or lower temp, you could damage your bed!
 
 ## Cartographer
 
@@ -262,24 +264,16 @@ If you are using the booty gantry and gantry mount, you will need to adjust the 
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
-#### Force Move
-
-If you need to move your bed closer, you can make use of the [force_move](https://www.klipper3d.org/G-Codes.html?h=tower#force_move) command, such as:
-
-```
-FORCE_MOVE STEPPER=stepper_z DISTANCE=-10 VELOCITY=10
-```
-
-Which will move your bed up 10mm, be careful this will not stop if you enter something stupid like -1000 it will just destroy your bed while grinning at you!
-
 ### Important Safety Check
 
 While your motors are disabled, manually move the bed away from the nozzle (at least a fist away) and type into klipper’s console: **`M119`**.
 
-If your Z endstop is “OPEN” you are safe to continue however if it is “TRIGGERED” re-do step 2 or begin troubleshooting.
+If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED` re-do step 2 or begin troubleshooting.
 
 3. If you have verified that your Z endstop is functioning correctly, please home all. If the nozzle crashes please e-stop the printer and re-try from step 1.
-4. You may now run **`CARTO_BED_MESH`** to produce your first mesh! Save this one complete, make any tramming adjustments you require to make the bed flat. It is expected you will have up to 1.4mm variance from PRTouch as there is a known issue with their mesh accuracy.
+
+4. You may now run **`CARTO_BED_MESH`** to produce your first mesh! Save this one complete, make any tramming adjustments you require to make the bed flat. 
+
 5. Once you have your first bed mesh you will need to change your machine settings in your slicer Start G-Code to the following:
 
 ``` gcode
@@ -310,7 +304,7 @@ values for BED_TEMP and HOTEND_TEMP so you can just run them by clicking on them
 
 ### Input Shaping
 
-There is no default configuration for input shaping so its basically disabled out of the box.
+There is no default configuration for input shaping so it is essentially disabled out of the box.
 
 You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `SAVE CONFIG` at the end, to choose the automatically selected shaper config, be aware though that the shaper chosen might be suboptimal due to a slight different in vibrations between two options, so you should probably review the output and potentially choose an alternative if it gives you higher recommended max acceleration for minimal increase in vibration
 
