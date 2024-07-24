@@ -15,6 +15,8 @@ https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 - If you wish to use the Guilouz Helper script, this guide is not the guide you are looking for!   The Guilouz Helper and Creality scripts for Mainsail and Fluid are **not** compatible with this project.
 
+- lidar is not supported by this project, it uses proprietary code from creality and is generally understood to be a gimmick.
+
 # Assumptions
 
 This guide assumes you have a K1, K1C or K1 Max and you are running stock creality firmware 1.3.3.5 or higher, or alternately you are using  [my prerooted firmware](https://github.com/pellcorp/creality/wiki/Prerooted-K1-Firmware).   Any other pre-rooted firmware is explicitly not supported and the installer.sh will validate this and refuse to proceed if you try to use it on different firmware.
