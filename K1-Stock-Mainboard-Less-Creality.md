@@ -173,33 +173,6 @@ To run the script, you must specify the probe you want to use.
 ```
 
 <details>
-<summary>Manual Cartographer Serial Device configuration</summary>
-
-You may have to update the cartographer.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
-
-Open the `cartographer.cfg` in fluidd or mainsail and edit it there if needed.
-
-Find the serial device for the cartographer, from the command line:
-```
-ls /dev/serial/by-id/usb-Cartographer*
-```
-
-Then replace the line from `cartographer.cfg`:
-
-```
-serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
-```
-
-So it should then look something like:
-
-```
-serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
-```
-
-Restart klipper if you had to change the `serial` entry.
-</details>
-
-<details>
 <summary>RPC failed; curl 18 transfer closed</summary>
 You might get this error:
 
@@ -249,6 +222,31 @@ If you ignore this step or do not redo it after replacing a nozzle or printing a
 ## Cartographer
 
 **IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
+
+### Manual Cartographer Serial Device configuration
+
+You may have to update the cartographer.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
+
+Open the `cartographer.cfg` in fluidd or mainsail and edit it there if needed.
+
+Find the serial device for the cartographer, from the command line:
+```
+ls /dev/serial/by-id/usb-Cartographer*
+```
+
+Then replace the line from `cartographer.cfg`:
+
+```
+serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
+```
+
+So it should then look something like:
+
+```
+serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
+```
+
+Restart klipper if you had to change the `serial` entry.
 
 ### Troubleshooting
 
@@ -361,8 +359,8 @@ First of all you need to upgrade the [pellcorp/creality](https://github.com/pell
 
 **Note:** You can do this step from moonraker now as well in the Update Software section of Fluidd or Mainsail.
 
-### Old Repo Update
-
+<details>
+<summary>Old Repo Update</summary>
 If instead of new changes from git you get a message which looks like this:
 
 ```
@@ -375,6 +373,7 @@ You have a very old version of the pellcorp/creality repo and need to update it 
 ```
 cd /usr/data/pellcorp && git pull && cd
 ```
+</details>
 
 ## Install Mode
 
