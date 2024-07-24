@@ -173,6 +173,33 @@ To run the script, you must specify the probe you want to use.
 ```
 
 <details>
+<summary>Manual Cartographer Serial Device configuration</summary>
+
+You may have to update the cartographer.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
+
+Open the `cartographer.cfg` in fluidd or mainsail and edit it there if needed.
+
+Find the serial device for the cartographer, from the command line:
+```
+ls /dev/serial/by-id/usb-Cartographer*
+```
+
+Then replace the line from `cartographer.cfg`:
+
+```
+serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
+```
+
+So it should then look something like:
+
+```
+serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
+```
+
+Restart klipper if you had to change the `serial` entry.
+</details>
+
+<details>
 <summary>RPC failed; curl 18 transfer closed</summary>
 You might get this error:
 
@@ -204,33 +231,6 @@ Your MCU Firmware is up to date!
 ```
 
 Your printer MCU firmware was updated successfully.   If you still see the `MCU Firmware updates are pending you need to power cycle your printer!` message after a power cycle, check the `/tmp/mcu_update.log`, you may be asked to provide this file on Discord if you need additional assistance, sometimes an additional power cycle can solve the problem, there is a very short window of time (15 seconds) in which the MCU firmware can be updated, so  there is a chance it will work after an additional power cycle.
-
-<details>
-<summary>Manual Cartographer Serial Device configuration</summary>
-
-You may have to update the cartographer.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
-
-Open the `cartographer.cfg` in fluidd or mainsail and edit it there if needed.
-
-Find the serial device for the cartographer, from the command line:
-```
-ls /dev/serial/by-id/usb-Cartographer*
-```
-
-Then replace the line from `cartographer.cfg`:
-
-```
-serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
-```
-
-So it should then look something like:
-
-```
-serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
-```
-
-Restart klipper if you had to change the `serial` entry.
-</details>
 
 # Post Installation
 
