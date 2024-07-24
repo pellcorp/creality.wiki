@@ -23,8 +23,8 @@ I have made the assumption that you have a physically mounted Microprobe, Bltouc
 
 If you need more help with physically mounting the probes, you can take a look at one of these guides:
 
-- https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2
-- https://github.com/pellcorp/creality/wiki/K1-Bltouch
+- https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2#cable--connectors
+- https://github.com/pellcorp/creality/wiki/K1-Bltouch#what-hardware-do-i-need
 
 **IMPORTANT:** Any information other than physically mounting the probe in these guide should be ignored as its specific to helper script installations and is not compatible.
 
