@@ -172,10 +172,8 @@ To run the script, you must specify the probe you want to use.
 /usr/data/pellcorp/k1/installer.sh --install cartographer
 ```
 
-### Installer Errors
-
-### RPC failed; curl 18 transfer closed
-
+<details>
+<summary>RPC failed; curl 18 transfer closed</summary>
 You might get this error:
 
 ```
@@ -189,6 +187,7 @@ Just rerun the installer.sh script (with the same probe argument), it will start
 will be the Installing Klipper stage!)
 
 You can also prefix the installer command with `AF_GIT_CLONE=ssh` to force git to clone via ssh, this will take a **lot** longer, but it will never time out, so its good in a pinch if you are getting repeated klipper repo clone failures.
+</details>
 
 ## MCU Firmware updates are pending
 
