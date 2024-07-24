@@ -395,7 +395,7 @@ is relying on entware version of python being first in the PATH to succeed!
 
 **Source:** https://blog.octoeverywhere.com/remote-access-for-the-creality-k1-and-k1-max/ (But only step 5)
 
-Note when using the camera the CPU usage is still pretty high and you could run into Timer too close issues on the K1, its possible this is specific to the Pellcorp Klipper firmware which currently does not have the timer too close creality hack, consideration is being given to applying that hack to future firmware releases.
+Note when using the camera the CPU usage is still pretty high and you could run into Timer too close issues on the K1.
 
 # Configuring Timezone
 
