@@ -294,9 +294,11 @@ Restart klipper if you had to change the `serial` entry.
 
 ## Microprobe and Bltouch Z offset
 
-For the microprobe and bltouch a default z-offset is configured, but its is really important to make sure this is accurate especially if you are using a separate mount to the ones assumed by this guide, but also because even the nozzle or how it is screwed in can change the offset.
+This project does not support auto z-offset.
 
-It is assumed that you will use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for manual z-offset calibration.
+For the microprobe and bltouch/3dtouch/cryouch it is **extremely** important to do the calibrate probe step to configure your z-offset, regardless of what model you have used to mount the probe!
+
+You can use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for this z-offset calibration.
 
 ## Cartographer
 
