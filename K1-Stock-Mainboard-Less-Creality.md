@@ -4,6 +4,23 @@
 
 Instructions on setting up your K1, K1c or K1 Max with a Microprobe, Blouch, 3dtouch, Crtouch or Cartographer, Fluidd, Mainsail, KAMP, Guppyscreen and vanilla Klipper and no creality gcode!
 
+The installation script will perform the following steps:
+
+- Disable creality services
+- Install Emergency Factory Reset feature
+- Install Entware and Bash
+- Replace Creality cam_app and old mjpg_streamer with entware mjpg_streamer
+- Install Moonraker
+- Install Moonraker Timelapse
+- Install Nginx
+- Install Fluidd and Fluidd Config
+- Install Mainsail
+- Install KAMP
+- Install Vanilla Klipper
+- Install Guppyscreen
+
+There is support for OctoEverywhere, please see below.
+
 # Is this for me?
 
 - This guide is for anyone who wants to use a Microprobe, Bltouch, 3dtouch, Crtouch or Cartographer with their K1, K1C or K1 Max and use vanilla klipper and no Creality Gcode.
@@ -86,23 +103,6 @@ END_PRINT
 **WARNING:** If you have used a cartographer with k1-klipper, please note that the `print_start` macro specified in their docs **is not supported** by this project.   You **must** change your Slicer Start Print Machine G-Code as above!!!
 
 # Installation
-
-The installation script will perform the following steps:
-
-- Disable creality services
-- Install Emergency Factory Reset feature
-- Install Entware and Bash
-- Replace Creality cam_app and old mjpg_streamer with entware mjpg_streamer
-- Install Moonraker
-- Install Moonraker Timelapse
-- Install Nginx
-- Install Fluidd and Fluidd Config
-- Install Mainsail
-- Install KAMP
-- Install Vanilla Klipper
-- Install Guppyscreen
-- Support Microprobe, Bltouch, CrTouch, 3dTouch or Cartographer
-- Supports OctoEverywhere
 
 ## Root the printer
 
