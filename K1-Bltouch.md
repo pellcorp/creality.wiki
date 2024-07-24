@@ -1,5 +1,7 @@
 # What is this about?
 
+This guide is only for use with the Helper Script, it is not to be used with Simple AF.
+
 The K1 has a cr touch mount point and a lidar mount point and a port on the nozzle pcb for a touch probe.  With a 3d print you can mount a crtouch or a bltouch on the back, there is also a mount point to mount a crtouch on the side, I am sure the existing model could be remixed for bltouch as well.
 
 # Precautions
