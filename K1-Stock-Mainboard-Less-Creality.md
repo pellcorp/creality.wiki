@@ -145,11 +145,12 @@ cd /usr/data/pellcorp && git remote set-url origin https://github.com/pellcorp/c
 </pre>
 </details>
 
-### Config Overrides
-
+<details>
+<summary>Config Overrides</summary>
 If you have pellcorp-overrides in github but not stored locally, [you need to recreate the /usr/data/pellcorp-overrides directory](#create-local-repo)
 
 To run the script, you must specify the probe you want to use.
+</details>
 
 ### Microprobe
 
@@ -170,64 +171,6 @@ To run the script, you must specify the probe you want to use.
 ```
 /usr/data/pellcorp/k1/installer.sh --install cartographer
 ```
-
-## Configuration Overrides
-
-The `/usr/data/pellcorp-overrides` stores custom cfg and conf files as well as any customisations you have made to core config files such as printer.cfg, start_end.cfg, sensorless.cfg, etc.
-
-When you factory reset your printer or use the `--update` or `--reinstall` options to the installer.sh, your customisations are overriden, to avoid this being a problem there is a CONFIG_OVERRIDES macro which can be used to save these customisations so that they can be automatically reapplied the next time you have to factory reset or run an `--update` or `--reinstall`.   You can also save this stuff to a pellcorp-overrides repository on github.
-
-This is a recently added feature and it requires you to have factory reset against a recent release (27th June 2024 onwards).
-
-**IMPORTANT:** You should run the CONFIG_OVERRIDES macro every time you make any chanages to either your own custom cfg or conf files, or make changes to any core config files.  There is no process monitoring your config directory for changes, this is Simple AF after all, and automatically doing stuff is not simple af!
-
-**Note:** The first step in both a `/usr/data/pellcorp/k1/installer.sh --update` or `/usr/data/pellcorp/k1/installer.sh  --reinstall` is to backup your config-overrides, so that they can be reapplied, but they will be lost if you do a factory reset.
-
-### Git Backups for Configuration Overrides
-
-If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES or `/usr/data/pellcorp/k1/config-overrides.sh` will generate a new git commit and push it to origin if any files are changed.
-
-#### Create repository
-
-Create a new `pellcorp-overrides` repository on your github account:
-
-![image](https://github.com/pellcorp/creality/assets/274990/c3ee311f-df19-4173-89d1-efe26eae8a87)
-
-**Note:** You don't actually have to call it pellcorp-overrides, you can call it whatever you want, but it should be a 
-repository dedicated to just doing backups for this project.   Currently config-overrides.sh --repo only supports a single
-configuration, hopefully soon I will add the ability to specify a branch so you can store multiple configurations in the same repository.
-
-#### Create a personal access token
-
-Click [here](https://github.com/settings/tokens?type=beta) to create a fine grained personal access token.  Create a fine grained token and limit its access to just your pellcorp-overrides repository.   Make sure that Contents read and write access.
-
-![image](https://github.com/pellcorp/creality/assets/274990/8c65ba4d-ec62-4fc2-a7a0-86b262d24010)
-
-Make sure you limit it to just the new repository you created:
-
-![image](https://github.com/pellcorp/creality/assets/274990/4cd9d4b8-ea7c-4c8b-8759-e03a9eb865e4)
-
-**Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/helper-script/git-backup/
-
-#### Create Local Repo
-
-You will need 3 pieces of information for this process to succeed:
-
-1) Your github username
-2) Your email address
-3) The github token you just created
-
-Ssh into your k1 and run the following:
-
-```
-export GITHUB_USERNAME=myusername
-export EMAIL_ADDRESS=me@somewhere.com
-export GITHUB_TOKEN="The token I just created"
-export GITHUB_REPO=pellcorp-overrides
-/usr/data/pellcorp/k1/config-overrides.sh --repo
-```
-
-If you want to setup the repository locally ignoring any local files in /usr/data/pellcorp-overrides, you can use the `--clean-repo` argument, instead of the `--repo` argument, which will rebase the local changes on top of the repo.
 
 ## Installer Errors
 
@@ -539,7 +482,65 @@ It is very easy, you just need to create a empty file called `emergency_factory_
 
 **Note:** This method does not reset wifi or root access
 
-# Config Overrides
+# Configuration Overrides
+
+The `/usr/data/pellcorp-overrides` stores custom cfg and conf files as well as any customisations you have made to core config files such as printer.cfg, start_end.cfg, sensorless.cfg, etc.
+
+When you factory reset your printer or use the `--update` or `--reinstall` options to the installer.sh, your customisations are overriden, to avoid this being a problem there is a CONFIG_OVERRIDES macro which can be used to save these customisations so that they can be automatically reapplied the next time you have to factory reset or run an `--update` or `--reinstall`.   You can also save this stuff to a pellcorp-overrides repository on github.
+
+This is a recently added feature and it requires you to have factory reset against a recent release (27th June 2024 onwards).
+
+**IMPORTANT:** You should run the CONFIG_OVERRIDES macro every time you make any chanages to either your own custom cfg or conf files, or make changes to any core config files.  There is no process monitoring your config directory for changes, this is Simple AF after all, and automatically doing stuff is not simple af!
+
+**Note:** The first step in both a `/usr/data/pellcorp/k1/installer.sh --update` or `/usr/data/pellcorp/k1/installer.sh  --reinstall` is to backup your config-overrides, so that they can be reapplied, but they will be lost if you do a factory reset.
+
+## Git Backups for Configuration Overrides
+
+If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES or `/usr/data/pellcorp/k1/config-overrides.sh` will generate a new git commit and push it to origin if any files are changed.
+
+### Create repository
+
+Create a new `pellcorp-overrides` repository on your github account:
+
+![image](https://github.com/pellcorp/creality/assets/274990/c3ee311f-df19-4173-89d1-efe26eae8a87)
+
+**Note:** You don't actually have to call it pellcorp-overrides, you can call it whatever you want, but it should be a 
+repository dedicated to just doing backups for this project.   Currently config-overrides.sh --repo only supports a single
+configuration, hopefully soon I will add the ability to specify a branch so you can store multiple configurations in the same repository.
+
+### Create a personal access token
+
+Click [here](https://github.com/settings/tokens?type=beta) to create a fine grained personal access token.  Create a fine grained token and limit its access to just your pellcorp-overrides repository.   Make sure that Contents read and write access.
+
+![image](https://github.com/pellcorp/creality/assets/274990/8c65ba4d-ec62-4fc2-a7a0-86b262d24010)
+
+Make sure you limit it to just the new repository you created:
+
+![image](https://github.com/pellcorp/creality/assets/274990/4cd9d4b8-ea7c-4c8b-8759-e03a9eb865e4)
+
+**Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/helper-script/git-backup/
+
+### Create Local Repo
+
+You will need 3 pieces of information for this process to succeed:
+
+1) Your github username
+2) Your email address
+3) The github token you just created
+
+Ssh into your k1 and run the following:
+
+```
+export GITHUB_USERNAME=myusername
+export EMAIL_ADDRESS=me@somewhere.com
+export GITHUB_TOKEN="The token I just created"
+export GITHUB_REPO=pellcorp-overrides
+/usr/data/pellcorp/k1/config-overrides.sh --repo
+```
+
+If you want to setup the repository locally ignoring any local files in /usr/data/pellcorp-overrides, you can use the `--clean-repo` argument, instead of the `--repo` argument, which will rebase the local changes on top of the repo.
+
+## Examples
 
 An example of what the config overrides might look like:
 
