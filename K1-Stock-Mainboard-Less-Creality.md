@@ -292,6 +292,12 @@ Restart klipper if you had to change the `serial` entry.
 
 **Note:** After you have restarted your printer, fluidd will be available so you can do most of the remaining configuration from your browser.
 
+## Microprobe and Bltouch Z offset
+
+For the microprobe and bltouch a default z-offset is configured, but its is really important to make sure this is accurate especially if you are using a separate mount to the ones assumed by this guide, but also because even the nozzle or how it is screwed in can change the offset.
+
+It is assumed that you will use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for manual z-offset calibration.
+
 ## Cartographer
 
 **IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
@@ -368,10 +374,6 @@ You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `
 https://github.com/SoftFever/OrcaSlicer/wiki/Calibration
 
 Note the default value for pressure advance is set to: `0.04`
-
-## Z Offset calibration
-
-For the microprobe and bltouch a default z-offset is configured, but its a good idea to do a probe calibration, I suggest doing this calibration after heating the nozzle to your normal temp or you can just adjust your z-offset while printing a test print.
 
 # KAMP Configuration
 
