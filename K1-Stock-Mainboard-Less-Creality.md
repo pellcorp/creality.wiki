@@ -214,7 +214,9 @@ Your printer MCU firmware was updated successfully.   If you still see the `MCU 
 
 This project does not support auto z-offset.
 
-For the microprobe and bltouch/3dtouch/cryouch it is **extremely** important to do the calibrate probe step to configure your z-offset, regardless of what model you have used to mount the probe!
+For the microprobe and bltouch/3dtouch/cryouch it is **extremely** important to do the PROBE_CALIBRATE step to configure your z-offset, regardless of what model you have used to mount the probe!
+
+![image](https://github.com/user-attachments/assets/47415841-f915-4767-a971-01811164ee79)
 
 You should use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for this z-offset calibration.
 
