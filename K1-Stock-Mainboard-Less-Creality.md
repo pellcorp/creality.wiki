@@ -11,7 +11,7 @@ The installation script will perform the following steps:
 - Install Entware and Bash
 - Replace Creality cam_app and old mjpg_streamer with entware mjpg_streamer
 - Install Moonraker
-- Install Moonraker Timelapse
+- Install Moonraker Timelapse - no longer enabled by default
 - Install Nginx
 - Install Fluidd and Fluidd Config
 - Install Mainsail
@@ -316,7 +316,18 @@ https://github.com/SoftFever/OrcaSlicer/wiki/Calibration
 
 Note the default value for pressure advance is set to: `0.04`
 
-# KAMP Configuration
+## Moonraker Timelapse
+
+Moonraker timelapse is installed but not enabled by default.  To enable it there are a few steps, you need to add the following include to printer.cfg:
+
+```
+[include timelapse.cfg]
+```
+
+And uncomment the `[include timelapse.conf]` in moonraker.conf, you will need to restart moonraker and klipper after this, you can that via the fluidd ui
+
+
+## KAMP Configuration
 
 This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer!
 
@@ -324,7 +335,7 @@ The installer enables the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, 
 
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
-# Octoeverywhere
+## Octoeverywhere
 
 You can install octoeverywhere using their installer, the basic instructions are:
 
