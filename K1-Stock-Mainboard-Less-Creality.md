@@ -220,7 +220,7 @@ For the microprobe and bltouch/3dtouch/cryouch it is **extremely** important to 
 
 You should use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for this z-offset calibration.
 
-If you ignore this step or do not redo it after replacing a nozzle or printing a different filament at a higher or lower temp, you could damage your bed!
+The default z-offset for bltouch and microprobe is 0, so your prints won't stick without doing this step.
 
 ## Cartographer
 
