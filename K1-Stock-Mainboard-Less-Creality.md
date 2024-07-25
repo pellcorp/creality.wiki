@@ -326,6 +326,13 @@ Moonraker timelapse is installed but not enabled by default.  To enable it there
 
 And uncomment the `[include timelapse.conf]` in moonraker.conf, you will need to restart moonraker and klipper after this, you can that via the fluidd ui
 
+If you see these messages:
+
+```
+ 15:14:24  // Unknown command:"_SET_TIMELAPSE_SETUP"
+15:14:24  // Unknown command:"HYPERLAPSE"
+```
+It means you have not as yet properly restarted moonraker and/or klipper.    If in doubt just power cycle your machine.
 
 ## KAMP Configuration
 
