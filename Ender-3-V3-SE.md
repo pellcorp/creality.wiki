@@ -27,6 +27,12 @@ pause_delay: 3.0
 runout_gcode: PAUSE
 ```
 
+## Power Blocker
+
+Turns out the USB connection between the rpi and the main board without power blocker causes the rpi to heat up, adding a power blocker removed 5c of temp from the rpi
+
+https://www.amazon.com.au/dp/B094FYL9QT
+
 ## Fan Shroud
 
 I like a simplistic fan shroud, so I used this one:
