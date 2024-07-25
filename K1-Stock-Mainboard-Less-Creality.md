@@ -336,9 +336,7 @@ It means you have not as yet properly restarted moonraker and/or klipper.    If 
 
 ## KAMP Configuration
 
-This is pure KAMP, this is not Guilouz KAMP, so its configured just like KAMP on any Klipper printer!
-
-The installer enables the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, but we use the Klipper built in adaptive mesh feature, since the KAMP adaptive mesh and the klipper adaptive mesh are exactly the same feature wise, and even by the same author, this project won't offer KAMP adaptive mesh as a configuration option.
+The installer enables the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, but we use Klipper adaptive mesh, since the KAMP adaptive mesh and the klipper adaptive mesh are exactly the same feature wise, and even by the same author, this project won't offer KAMP adaptive mesh as a configuration option.
 
 **Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
