@@ -2,7 +2,13 @@
 
 # What is this?
 
-Instructions on setting up your K1, K1c or K1 Max with a Microprobe, Blouch, 3dtouch, Crtouch, Cartographer or BTT Eddy **COMING SOON**, Fluidd, Mainsail, KAMP, Guppyscreen and vanilla Klipper and no creality gcode!
+Instructions on setting up your K1, K1c or K1 Max with a probe, Fluidd, Mainsail, KAMP, Guppyscreen and vanilla Klipper and no creality gcode!
+
+Supports the following probes:
+
+- Microprobe
+- BLTouch, 3dTouch, CrTouch
+- BTT Eddy **COMING SOON**
 
 The installation script will perform the following steps:
 
@@ -19,11 +25,12 @@ The installation script will perform the following steps:
 - Install Vanilla Klipper
 - Install Guppyscreen
 
-There is support for OctoEverywhere, please see below.
+Support for the following additional software:
+- OctoEverywhere - please see below.
 
 # Is this for me?
 
-- This guide is for anyone who wants to use a Microprobe, Bltouch, 3dtouch, Crtouch, Cartographer or BTT Eddy **COMING SOON** with their K1, K1C or K1 Max and use vanilla klipper and no Creality Gcode.
+- This guide is for anyone who wants to use a Microprobe, BLTouch, 3dtouch, Crtouch, Cartographer or BTT Eddy **COMING SOON** with their K1, K1C or K1 Max and use vanilla klipper and no Creality Gcode.
 
 - If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
 
@@ -52,7 +59,7 @@ If you need more help with physically mounting the probes, you can take a look a
 This process assumes you are using one of the following probes for levelling:
 
 - Microprobe
-- Bltouch, Crtouch or 3dtouch
+- BLTouch, Crtouch or 3dtouch
 - Cartographer
 - BTT Eddy **COMING SOON**
 
@@ -70,7 +77,7 @@ Have a look at the printer.cfg after the install has finished and have a look at
 
 **Note:** The configuration file assumes a microprobe is mounted on the side of the tool head. You must make additional changes to the microprobe-k1.cfg or microprobe-k1m.cfg files before trying to home your printer.
 
-### Bltouch, 3dtouch or Crtouch
+### BLTouch, 3dtouch or Crtouch
 
 The configuration assumes you are using this mount: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
 
@@ -84,6 +91,12 @@ https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
 Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing)
 
 If you want a cable bracket for stock then grab it from here https://makerworld.com/en/models/248418
+
+### BTT Eddy **COMING SOON**
+
+The configuration assumes you are using the 
+
+https://makerworld.com/en/models/480049
 
 ## Slicer Settings
 
@@ -159,7 +172,7 @@ To run the script, you must specify the probe you want to use.
 /usr/data/pellcorp/k1/installer.sh --install microprobe
 ```
 
-### Bltouch 
+### BLTouch, 3dTouch or CrTouch
 
 ```
 /usr/data/pellcorp/k1/installer.sh --install bltouch
@@ -171,6 +184,12 @@ To run the script, you must specify the probe you want to use.
 
 ```
 /usr/data/pellcorp/k1/installer.sh --install cartographer
+```
+
+### BTT Eddy **COMING SOON**
+
+```
+/usr/data/pellcorp/k1/installer.sh --install eddy
 ```
 
 <details>
@@ -210,17 +229,17 @@ Your printer MCU firmware was updated successfully.   If you still see the `MCU 
 
 **Note:** After you have restarted your printer, fluidd will be available so you can do most of the remaining configuration from your browser.
 
-## Microprobe and Bltouch Z offset
+## Microprobe and BLTouch, 3dTouch and CrTouch Z offset
 
 This project does not support auto z-offset.
 
-For the microprobe and bltouch/3dtouch/cryouch it is **extremely** important to do the PROBE_CALIBRATE step to configure your z-offset, regardless of what model you have used to mount the probe!
+For the microprobe and bltouch/3dtouch/crtouch it is **extremely** important to do the PROBE_CALIBRATE step to configure your z-offset, regardless of what model you have used to mount the probe!
 
 ![image](https://github.com/user-attachments/assets/47415841-f915-4767-a971-01811164ee79)
 
 You should use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for this z-offset calibration.
 
-The default z-offset for bltouch and microprobe is 0, so your prints won't stick without doing this step.
+The default z-offset for Microprobe and BLTouch, 3dTouch and CrTouch is 0, so your prints won't stick without doing this step.
 
 ## Cartographer
 
@@ -259,6 +278,10 @@ https://docs.cartographer3d.com/cartographer-probe/troubleshooting
 
 If you are using the booty gantry and gantry mount, you will need to adjust the bed mesh configuration in the `cartographer-k1.cfg` or `cartographer-k1m.cfg`, which you can find in the files section of Fluidd.
 
+## BTT Eddy
+
+TODO
+
 ### Calibration
 
 1. Move your bed plate 2-3 mm away from the nozzle 
@@ -275,14 +298,6 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 3. If you have verified that your Z endstop is functioning correctly, please home all. If the nozzle crashes please e-stop the printer and re-try from step 1.
 
 4. You may now run **`CARTO_BED_MESH`** to produce your first mesh! Save this one complete, make any tramming adjustments you require to make the bed flat. 
-
-5. Once you have your first bed mesh you will need to change your machine settings in your slicer Start G-Code to the following:
-
-``` gcode
-M104 S0 ; Stops OrcaSlicer from sending temp waits separately
-M140 S0
-START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_temperature_initial_layer_single]
-```
 
 **Source:** https://github.com/K1-Klipper/cartographer-klipper/blob/master/README.md
 
