@@ -96,7 +96,7 @@ If you want a cable bracket for stock then grab it from here https://makerworld.
 
 The configuration assumes you are using the 
 
-https://makerworld.com/en/models/480049
+https://www.printables.com/model/954598-wip-k1-btt-eddy-rear-mount
 
 ## Slicer Settings
 
