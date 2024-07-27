@@ -22,10 +22,10 @@ And then do the clone and soft link scanner.py into klippy extras:
 ```
 cd /usr/data
 git clone "https://YOUR_GITHUB_USERNAME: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@github.com/Cartographer3D/Carto_TAP.git"
-ln -s "/usr/data/Carto_TAP/scanner.py" "/usr/data/klipper/klippy/extras/"
-if ! grep -q "klippy/extras/scanner.py" "/usr/data/klipper/.git/info/exclude"; then
-    echo "klippy/extras/scanner.py" >> "/usr/data/klipper/.git/info/exclude"
-fi
+ln -s /usr/data/Carto_TAP/scanner.py /usr/data/klipper/klippy/extras/
+sed -i "/klippy\/extras\/scanner.py$/d" "/usr/data/klipper/.git/info/exclude"
+echo "klippy/extras/scanner.py" >> "/usr/data/klipper/.git/info/exclude"
+/etc/init.d/S55klipper_service restart
 ```
 
 Replace `YOUR_GITHUB_USERNAME` with your github username and the token you just generated.
