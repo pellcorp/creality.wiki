@@ -278,10 +278,6 @@ https://docs.cartographer3d.com/cartographer-probe/troubleshooting
 
 If you are using the booty gantry and gantry mount, you will need to adjust the bed mesh configuration in the `cartographer-k1.cfg` or `cartographer-k1m.cfg`, which you can find in the files section of Fluidd.
 
-## BTT Eddy
-
-TODO
-
 ### Calibration
 
 1. Move your bed plate 2-3 mm away from the nozzle 
@@ -300,6 +296,10 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 4. You may now run **`CARTO_BED_MESH`** to produce your first mesh! Save this one complete, make any tramming adjustments you require to make the bed flat. 
 
 **Source:** https://github.com/K1-Klipper/cartographer-klipper/blob/master/README.md
+
+## BTT Eddy **COMING SOON**
+
+TODO
 
 ## Tuning
 
