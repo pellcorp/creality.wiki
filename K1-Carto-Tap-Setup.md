@@ -53,7 +53,29 @@ info_tags:
 
 ## Flashing USB Carto
 
-TODO
+WIP - this actually does not work as yet but the basics are:
+
+### Enable Bootloader
+
+```
+CARTO_DEV=$(ls /dev/serial/by-id/usb-Cartographer*)
+cd /usr/data/klipper/scripts
+/usr/share/klippy-env/bin/python -c "import flash_usb as u; u.enter_bootloader('$CARTO_DEV')"
+```
+
+You should see a message like:
+```
+Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F43304253373820-if00
+```
+
+### Flash Firmware
+
+```
+cd /usr/data/Carto_TAP/FW/V2-V3/
+CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
+/usr/share/klippy-env/bin/python /usr/data/klipper/lib/canboot/flash_can.py -f usb.bin -d $CATAPULT_DEV
+```
+But at this point we just get a timeout.
 
 ## Klipper Config
 
