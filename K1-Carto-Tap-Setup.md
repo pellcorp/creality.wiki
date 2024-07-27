@@ -22,6 +22,10 @@ And then do this clone:
 ```
 cd /usr/data
 git clone "https://pellcorp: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@github.com/Cartographer3D/Carto_TAP.git"
+ln -s "/usr/data/Carto_TAP/scanner.py" "/usr/data/klipper/klippy/extras/"
+if ! grep -q "klippy/extras/scanner.py" "/usr/data/klipper/.git/info/exclude"; then
+    echo "klippy/extras/scanner.py" >> "/usr/data/klipper/.git/info/exclude"
+fi
 ```
 
 Do **not** run the install.sh, its not required, numpy is already installed into klippy-env, it is slightly older than the minimum, but it should still work fine.
@@ -30,18 +34,15 @@ Do **not** run the install.sh, its not required, numpy is already installed into
 
 You can go ahead and add the moonraker update manager section as in the original guide:
 
-Add the following lines to your moonraker.cfg file
+Add the following lines to your moonraker.cfg file, note I have removed the call to install.sh, as it won't work on the K1.
 
 ```
 [update_manager CartographerSurveyBeta]
 type: git_repo
-path: ~/Carto_TAP
+path: /usr/data/Carto_TAP
 origin: https://github.com/Cartographer3D/Carto_TAP.git
-env: ~/klippy-env/bin/python
-install_script: install.sh
 is_system_service: False
 managed_services: klipper
-requirements: requirements.txt 
 info_tags:
   desc=Cartographer Survey - BETA
 ```
