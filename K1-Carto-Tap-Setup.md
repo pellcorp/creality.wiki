@@ -1,6 +1,8 @@
 You need to join the beta programme to get access to https://github.com/Cartographer3D/Carto_TAP
 
-You will need to flash the BETA firmware onto your Carto separately, it is NOT possible to flash the firmware from your K1
+Refer to https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#enrol-onto-the-carto_tap-github for more information on this, you will need to do this step first, otherwise `https://github.com/Cartographer3D/Carto_TAP` will return a 404 error.
+
+You will need to flash the BETA firmware onto your Carto separately, it is NOT possible to flash the firmware from your K1, refer to the appendix for a way to do this on a Ubuntu desktop.
 
 Trying to follow the instructions for setting up Carto TAP is going to lead nowhere good on a K1.   There is no point trying to use the GH client, even if you compile it yourself using MIPS, as it still does not work, but really its not required.
 
@@ -78,3 +80,46 @@ You should continue to use your existing print start macro
 
 https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#print-start
 
+# Flashing Beta firmware on Ubuntu
+
+WIP - I have not confirmed these steps as yet
+
+## Clone Carto_TAP and Klipper
+
+```
+mkdir -p $HOME/carto
+git clone "https://YOUR_GITHUB_USERNAME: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@github.com/Cartographer3D/Carto_TAP.git" $HOME/carto/Carto_TAP
+git clone "https://github.com/Klipper3d/klipper" $HOME/carto/Carto_TAP
+```
+
+## Install some deps on ubuntu
+
+```
+sudo apt-get install virtualenv python3-dev python3-pip libffi-dev build-essential
+virtualenv --system-site-packages $HOME/carto/klippy-env
+$HOME/carto/klippy-env/bin/pip3 install -r $HOME/carto/klipper/scripts/klippy-requirements.txt
+```
+
+## Flashing
+
+### Enable Bootloader
+
+```
+CARTO_DEV=$(ls /dev/serial/by-id/usb-Cartographer*)
+cd $HOME/carto/klipper/scripts
+$HOME/carto/klippy-env/bin/python -c "import flash_usb as u; u.enter_bootloader('$CARTO_DEV')"
+```
+
+You should see a message like:
+
+```
+Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F43304253373820-if00
+```
+
+### Flashing
+
+```
+cd $HOME/carto/Carto_TAP/FW/V2-V3/
+CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
+$HOME/carto/klippy-env/bin/python $HOME/carto/klipper/lib/canboot/flash_can.py -f usb.bin -d $CATAPULT_DEV
+```
