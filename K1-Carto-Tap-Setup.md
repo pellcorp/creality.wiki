@@ -36,7 +36,7 @@ Do **not** run the install.sh, it will not work.  The numpy dependency is alread
 
 ## Add Moonraker Entry
 
-You can go ahead and add the moonraker update manager section as in the original guide:
+You can go ahead and add the moonraker update manager section as in the original guide, I have modified it to use the correct K1 paths.  I have also removed reference to the python env and the install.sh because that won't work correctly.
 
 Add the following lines to your moonraker.cfg file, note I have removed the call to install.sh, as it won't work on the K1.
 
