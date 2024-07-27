@@ -60,6 +60,10 @@ Only do the section replacing `[cartographer]` with `[scanner]`, do not change a
 So just this section, excluding the adxl change!
 https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#modifying-old-configuration
 
+## Cleaning up SAVE_CONFIG
+
+You need to remove any saved cartographer models from the bottom of your printer.cfg
+
 ## Calibrate Your Probe
 
 https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#calibrate-your-probe
