@@ -1,5 +1,7 @@
 You need to join the beta programme to get access to https://github.com/Cartographer3D/Carto_TAP
 
+You will need to flash the BETA firmware onto your Carto separately, it is NOT possible to flash the firmware from your K1
+
 Trying to follow the instructions for setting up Carto TAP is going to lead nowhere good on a K1.   There is no point trying to use the GH client, even if you compile it yourself using MIPS, as it still does not work, but really its not required.
 
 ## Generate Classic Token
@@ -50,34 +52,6 @@ info_tags:
 ```
 
 **IMPORTANT:** The classic token will be visible from Fluidd or Mainsail Software updates section, so its not an ideal solution, but its the best one I have come up with so far.
-
-## Flashing USB Carto
-
-WIP - this actually does not work as yet but the basics are:
-
-### Enable Bootloader
-
-```
-CARTO_DEV=$(ls /dev/serial/by-id/usb-Cartographer*)
-cd /usr/data/klipper/scripts
-/usr/share/klippy-env/bin/python -c "import flash_usb as u; u.enter_bootloader('$CARTO_DEV')"
-```
-
-You should see a message like:
-```
-Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F43304253373820-if00
-```
-
-### Flash Firmware
-
-```
-cd /usr/data/Carto_TAP/FW/V2-V3/
-CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-/usr/share/klippy-env/bin/python /usr/data/klipper/lib/canboot/flash_can.py -f usb.bin -d $CATAPULT_DEV
-```
-But at this point we just get a timeout, I resorted to just doing it on ubuntu, so
-clone klipper and Carto-TAP install a few things onto ubuntu, a shame we can't use k1 for this, such a badly
-implemented platform from creality :-(
 
 ## Klipper Config
 
