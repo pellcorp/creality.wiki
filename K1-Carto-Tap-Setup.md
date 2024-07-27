@@ -24,30 +24,32 @@ cd /usr/data
 git clone "https://pellcorp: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@github.com/Cartographer3D/Carto_TAP.git"
 ```
 
-Do **not** run the install.sh, its not required, numpy is already installed into klippy-env, it is slightly older than the minimum, but it should still work fine:
+Do **not** run the install.sh, its not required, numpy is already installed into klippy-env, it is slightly older than the minimum, but it should still work fine.
+
+## Add Moonraker Entry
+
+You can go ahead and add the moonraker update manager section as in the original guide:
+
+Add the following lines to your moonraker.cfg file
 
 ```
-root@K1-2EDB /root [#] /usr/share/klippy-env/bin/pip3 freeze
-aenum==3.1.0
-cffi==1.13.1
-ConfigUpdater==3.2
-cryptography==2.8
-cycler==0.10.0
-greenlet==0.4.15
-Jinja2==2.11.3
-kiwisolver==1.1.0
-lmdb==0.97
-MarkupSafe==1.1.1
-matplotlib==2.2.3
-numpy==1.16.4
-Pillow==7.0.0
-pycparser==2.19
-pycurl==7.44.1
-pyparsing==2.4.2
-pyserial==3.4
-python-dateutil==2.8.1
-six==1.14.0
-streaming-form-data==1.8.1
-virtualenv==15.1.0
-wrapt==1.12.1
+[update_manager CartographerSurveyBeta]
+type: git_repo
+path: ~/Carto_TAP
+origin: https://github.com/Cartographer3D/Carto_TAP.git
+env: ~/klippy-env/bin/python
+install_script: install.sh
+is_system_service: False
+managed_services: klipper
+requirements: requirements.txt 
+info_tags:
+  desc=Cartographer Survey - BETA
 ```
+
+## Flashing USB Carto
+
+TODO
+
+## Klipper Config
+
+https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#klipper-config
