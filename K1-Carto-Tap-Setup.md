@@ -55,6 +55,20 @@ info_tags:
 
 ## Klipper Config
 
-TODO 
+Only do the section replacing `[cartographer]` with `[scanner]`, do not change anything to do with adxl, the K1 uses the adxl in the tool head for input shaping, so we do not change that bit for carto tap.
 
-https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#klipper-config
+So just this section, excluding the adxl change!
+https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#modifying-old-configuration
+
+## Calibrate Your Probe
+
+https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#calibrate-your-probe
+
+## Setting the correct threshold
+
+https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#setting-the-correct-threshold
+
+## Print Start
+
+You should continue to use your existing print start macro
+
