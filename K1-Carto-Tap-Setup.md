@@ -1,6 +1,6 @@
 You need to join the beta programme to get access to https://github.com/Cartographer3D/Carto_TAP
 
-Trying to following the instructions for setting up Carto TAP is going to lead nowhere good on a K1.   There is no point trying to use the GH client, even if you compile it yourself using MIPS, as it still does not work, but really its not required.
+Trying to follow the instructions for setting up Carto TAP is going to lead nowhere good on a K1.   There is no point trying to use the GH client, even if you compile it yourself using MIPS, as it still does not work, but really its not required.
 
 ## Generate Classic Token
 
