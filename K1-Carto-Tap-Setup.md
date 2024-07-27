@@ -75,7 +75,9 @@ cd /usr/data/Carto_TAP/FW/V2-V3/
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
 /usr/share/klippy-env/bin/python /usr/data/klipper/lib/canboot/flash_can.py -f usb.bin -d $CATAPULT_DEV
 ```
-But at this point we just get a timeout.
+But at this point we just get a timeout, I resorted to just doing it on ubuntu, so
+clone klipper and Carto-TAP install a few things onto ubuntu, a shame we can't use k1 for this, such a badly
+implemented platform from creality :-(
 
 ## Klipper Config
 
