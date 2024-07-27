@@ -32,8 +32,8 @@ echo "klippy/extras/scanner.py" >> "/usr/data/klipper/.git/info/exclude"
 /etc/init.d/S55klipper_service restart
 ```
 
-Replace `YOUR_GITHUB_USERNAME` with your github username and the token you just generated.
-Replace `CLASSIC_GITHUB_TOKEN` with the token you created earlier, in the example that would be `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`
+- Replace `YOUR_GITHUB_USERNAME` with your github username and the token you just generated.
+- Replace `CLASSIC_GITHUB_TOKEN` with the token you created earlier, in the example that would be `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`
 
 Do **not** run the install.sh, it will not work.  The numpy dependency is already installed into klippy-env, it is slightly older than the minimum, but it should still work fine.
 
@@ -83,7 +83,7 @@ https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#print-start
 
 # Flashing Beta firmware on Ubuntu
 
-WIP - I have not confirmed these steps as yet
+**WARNING WIP - I have not confirmed these steps as yet!**
 
 ## Clone Carto_TAP and Klipper
 
@@ -93,8 +93,8 @@ git clone "https://YOUR_GITHUB_USERNAME:CLASSIC_GITHUB_TOKEN@github.com/Cartogra
 git clone "https://github.com/Klipper3d/klipper" $HOME/carto/Carto_TAP
 ```
 
-Replace `YOUR_GITHUB_USERNAME` with your github username and the token you just generated.
-Replace `CLASSIC_GITHUB_TOKEN` with the token you created earlier, in the example that would be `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`
+- Replace `YOUR_GITHUB_USERNAME` with your github username and the token you just generated.
+- Replace `CLASSIC_GITHUB_TOKEN` with the token you created earlier, in the example that would be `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`
 
 ## Install some deps on ubuntu
 
