@@ -21,12 +21,14 @@ And then do the clone and soft link scanner.py into klippy extras:
 
 ```
 cd /usr/data
-git clone "https://pellcorp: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@github.com/Cartographer3D/Carto_TAP.git"
+git clone "https://YOUR_GITHUB_USERNAME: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@github.com/Cartographer3D/Carto_TAP.git"
 ln -s "/usr/data/Carto_TAP/scanner.py" "/usr/data/klipper/klippy/extras/"
 if ! grep -q "klippy/extras/scanner.py" "/usr/data/klipper/.git/info/exclude"; then
     echo "klippy/extras/scanner.py" >> "/usr/data/klipper/.git/info/exclude"
 fi
 ```
+
+Replace `YOUR_GITHUB_USERNAME` with your github username and the token you just generated.
 
 Do **not** run the install.sh, it will not work.  The numpy dependency is already installed into klippy-env, it is slightly older than the minimum, but it should still work fine.
 
