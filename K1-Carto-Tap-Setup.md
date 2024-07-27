@@ -49,6 +49,8 @@ info_tags:
   desc=Cartographer Survey - BETA
 ```
 
+**IMPORTANT:** The classic token will be visible from Fluidd or Mainsail Software updates section, so its not an ideal solution, but its the best one I have come up with so far.
+
 ## Flashing USB Carto
 
 TODO
