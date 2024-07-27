@@ -2,7 +2,7 @@ You need to join the beta programme to get access to https://github.com/Cartogra
 
 Refer to https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#enrol-onto-the-carto_tap-github for more information on this, you will need to do this step first, otherwise `https://github.com/Cartographer3D/Carto_TAP` will return a 404 error.
 
-You will need to flash the BETA firmware onto your Carto separately, it is NOT possible to flash the firmware from your K1, refer to the appendix for a way to do this on a Ubuntu desktop.
+You will need to flash the BETA firmware onto your Carto separately, it is NOT possible to flash the firmware from your K1, refer to the [Flashing Beta Firmware on Ubuntu](#flashing-beta-firmware-on-ubuntu) for a way to do this on a Ubuntu desktop.
 
 Trying to follow the instructions for setting up Carto TAP is going to lead nowhere good on a K1.   There is no point trying to use the GH client, even if you compile it yourself using MIPS, as it still does not work, but really its not required.
 
