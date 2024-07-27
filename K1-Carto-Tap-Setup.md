@@ -17,7 +17,7 @@ Generate the token and you get this back, don't click off this page as you can't
 
 ## Clone Repo
 
-And then do this clone:
+And then do the clone and soft link scanner.py into klippy extras:
 
 ```
 cd /usr/data
@@ -28,7 +28,7 @@ if ! grep -q "klippy/extras/scanner.py" "/usr/data/klipper/.git/info/exclude"; t
 fi
 ```
 
-Do **not** run the install.sh, its not required, numpy is already installed into klippy-env, it is slightly older than the minimum, but it should still work fine.
+Do **not** run the install.sh, it will not work.  The numpy dependency is already installed into klippy-env, it is slightly older than the minimum, but it should still work fine.
 
 ## Add Moonraker Entry
 
