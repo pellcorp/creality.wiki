@@ -1,3 +1,7 @@
+**THIS IS A RISKY OPERATION YOU COULD EASILY BRICK YOUR CARTO**
+
+**IMPORTANT:** Do not follow these instructions unless you have a USB V3 Carto!!!!!!
+
 You need to join the beta programme to get access to https://github.com/Cartographer3D/Carto_TAP
 
 Refer to https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#enrol-onto-the-carto_tap-github for more information on this, you will need to do this step first, otherwise `https://github.com/Cartographer3D/Carto_TAP` will return a 404 error.
