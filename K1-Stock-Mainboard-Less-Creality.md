@@ -453,6 +453,9 @@ For `/usr/data/printer_data/config/`:
 - cartographer.cfg
 - cartographer-k1.cfg
 - cartographer-k1m.cfg
+- btteddy.cfg
+- btteddy-k1.cfg
+- btteddy-k1m.cfg
 
 **Note:** Configuration overrides will automatically restore any customisations to all of these files, so generally you don't have to worry about manually reapplying customisations after running update or a reinstall.
 
