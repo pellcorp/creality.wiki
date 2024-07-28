@@ -8,6 +8,7 @@ Supports the following probes:
 
 - Microprobe
 - BLTouch, 3dTouch, CrTouch
+- Cartographer
 - BTT Eddy **COMING SOON**
 
 The installation script will perform the following steps:
