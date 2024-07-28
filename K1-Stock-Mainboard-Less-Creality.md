@@ -189,7 +189,7 @@ To run the script, you must specify the probe you want to use.
 ### BTT Eddy **COMING SOON**
 
 ```
-/usr/data/pellcorp/k1/installer.sh --install eddy
+/usr/data/pellcorp/k1/installer.sh --install btteddy
 ```
 
 <details>
