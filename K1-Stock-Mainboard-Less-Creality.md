@@ -95,9 +95,9 @@ If you want a cable bracket for stock then grab it from here https://makerworld.
 
 ### BTT Eddy **COMING SOON**
 
-The configuration assumes you are using the 
+The configuration assumes you are using this mount: https://www.printables.com/model/954598-wip-k1-btt-eddy-rear-mount
 
-https://www.printables.com/model/954598-wip-k1-btt-eddy-rear-mount
+If you want a cable bracket for stock then grab it from here https://makerworld.com/en/models/248418
 
 ## Slicer Settings
 
