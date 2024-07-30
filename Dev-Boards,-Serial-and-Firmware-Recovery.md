@@ -33,3 +33,9 @@ https://www.reddit.com/r/crealityk1/comments/16me5bl/recovering_a_bricked_k1_or_
 
 The Ubuntu version is available:
 https://github.com/Ingenic-community/Cloner/releases
+
+
+# Pinouts
+
+From https://github.com/Chinstrap777/Chinstrap-Creality-K1-Max-Repository?tab=readme-ov-file:
+https://docs.google.com/presentation/d/1f6kJbMq7uSggC33zmIfcTPdG6r50PbbDut14u9vAcZA/edit#slide=id.g2c17ef9f2a4_0_36
