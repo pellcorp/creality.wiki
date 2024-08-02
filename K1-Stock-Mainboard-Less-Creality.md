@@ -300,7 +300,31 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 
 ## BTT Eddy **COMING SOON**
 
-https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
+Setting up BTT Eddy
+
+Z Position
+
+The following procedure will require you to position the nozzle about ~20mm from the bed. position_min on [stepper z] can prevent this from happening if your bed is way off from 20mm.
+
+When doing z offset, you might also hit out of range errors if the position_min is hit before you’re calibrated. Workaround is to increase the z range by changing position_min under [stepper_z], or move until Z throws out of range error, restart Klipper then move bed closer to nozzle some more.
+
+1. Position the nozzle to the middle of the bed
+2. Force move your printer so that that eddy is about 20mm above the bed
+3. With Eddy ~20mm above bed, run LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy
+4. Move bed closer to nozzle (this makes life easier when calibrating z offset)
+5. Run SAVE_CONFIG
+6. Home X and Y (`G28 X Y`)
+7. Centre nozzle over bed again
+8. Run PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy (Triggers manual z offset calibration - paper test)
+9. Use the z-offset prompt from fluidd/mainsail to do paper test calibration.
+10. Run SAVE_CONFIG
+11. G28 (Home All)
+12. Check that X Y Z all homed successfully (no crashing).
+
+Run a bed mesh:
+BED_MESH_CALIBRATE METHOD=rapid_scan (Test mesh)
+
+**Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
 
 ## Tuning
 
