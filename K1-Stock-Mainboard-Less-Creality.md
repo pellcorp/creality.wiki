@@ -300,9 +300,15 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 
 ## BTT Eddy **COMING SOON**
 
-Setting up BTT Eddy
+### Flashing firmware
 
-Z Position
+![image](https://github.com/user-attachments/assets/d5286d8e-1b07-482a-9304-5e3ed809d89e)
+
+This means the btt eddy needs new firmware, there is currently no way to do this on K1, it needs to be flashed on a desktop PC
+
+https://github.com/bigtreetech/Eddy?tab=readme-ov-file#compiling-firmware
+
+### Setting up BTT Eddy
 
 The following procedure will require you to position the nozzle about ~20mm from the bed. position_min on [stepper z] can prevent this from happening if your bed is way off from 20mm.
 
@@ -324,7 +330,6 @@ When doing z offset, you might also hit out of range errors if the position_min 
 Run a bed mesh:
 BED_MESH_CALIBRATE METHOD=rapid_scan (Test mesh)
 
-**Source:** https://github.com/bigtreetech/Eddy?tab=readme-ov-file#compiling-firmware
 **Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
 
 ## Tuning
