@@ -324,6 +324,7 @@ When doing z offset, you might also hit out of range errors if the position_min 
 Run a bed mesh:
 BED_MESH_CALIBRATE METHOD=rapid_scan (Test mesh)
 
+**Source:** https://github.com/bigtreetech/Eddy?tab=readme-ov-file#compiling-firmware
 **Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
 
 ## Tuning
