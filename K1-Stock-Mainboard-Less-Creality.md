@@ -300,7 +300,7 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 
 ## BTT Eddy **COMING SOON**
 
-TODO
+https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
 
 ## Tuning
 
