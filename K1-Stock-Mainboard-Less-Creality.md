@@ -189,6 +189,24 @@ To run the script, you must specify the probe you want to use.
 
 ### BTT Eddy
 
+#### Flashing firmware
+
+It is really important that you update the firmware on your eddy before doing an installation, otherwise the serial config will be wrong
+
+For the moment this step needs to be done on a PC.  In the future, I hope to make it possible to flash the firmware directly from the K1.
+
+So you need to connect your btt eddy to your computer in BOOTSEL mode, you know its correct if you run an `lsusb` and see:
+
+![image](https://github.com/user-attachments/assets/a7c9a83b-b108-4529-94c0-8c0106f9275f)
+
+```
+git clone https://github.com/pellcorp/klipper.git
+cd klipper
+python3 ./scripts/flash_usb.py -t rp2040 -d 2e8a:0003 fw/K1/btteddy.uf2
+```
+
+**Source:** https://github.com/bigtreetech/Eddy?tab=readme-ov-file#compiling-firmware
+
 ```
 /usr/data/pellcorp/k1/installer.sh --install btteddy
 ```
@@ -300,49 +318,27 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 
 ## BTT Eddy
 
-### Flashing firmware
+**Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
 
-![image](https://github.com/user-attachments/assets/d5286d8e-1b07-482a-9304-5e3ed809d89e)
-
-This means the btt eddy needs new firmware, there is currently no way to do this on K1, it needs to be flashed on a desktop PC.  So you need to connect your btt eddy to your computer in BOOTSEL mode, you know its correct if you run an `lsusb` and see:
-
-![image](https://github.com/user-attachments/assets/a7c9a83b-b108-4529-94c0-8c0106f9275f)
-
-It is important to point out that we are not building any firmware here, just flashing existing firmware.   In the future, I hope to make it possible to flash the firmware directly from the K1.
-
-```
-git clone https://github.com/pellcorp/klipper.git
-cd klipper
-python3 ./scripts/flash_usb.py -t rp2040 -d 2e8a:0003 fw/K1/btteddy.uf2
-```
-
-**Source:** https://github.com/bigtreetech/Eddy?tab=readme-ov-file#compiling-firmware
-
-You should do this before you run the installer for BTT Eddy, as the serial device ID will be different after flashing with the firmware.
-
-### Setting up BTT Eddy
-
-The following procedure will require you to position the nozzle about ~20mm from the bed. position_min on [stepper z] can prevent this from happening if your bed is way off from 20mm.
-
-When doing z offset, you might also hit out of range errors if the position_min is hit before you’re calibrated. Workaround is to increase the z range by changing position_min under [stepper_z], or move until Z throws out of range error, restart Klipper then move bed closer to nozzle some more.
+### Calibration
 
 1. Position the nozzle to the middle of the bed
 2. Force move your printer so that that eddy is about 20mm above the bed
-3. With Eddy ~20mm above bed, run LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy
-4. Move bed closer to nozzle (this makes life easier when calibrating z offset)
-5. Run SAVE_CONFIG
-6. Home X and Y (`G28 X Y`)
-7. Centre nozzle over bed again
-8. Run PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy (Triggers manual z offset calibration - paper test)
-9. Use the z-offset prompt from fluidd/mainsail to do paper test calibration.
-10. Run SAVE_CONFIG
-11. G28 (Home All)
-12. Check that X Y Z all homed successfully (no crashing).
+3. Centre nozzle over bed again
+4. With Eddy ~20mm above bed, run LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy
+5. Move bed closer to nozzle (this makes life easier when calibrating z offset)
+6. Run SAVE_CONFIG
 
-Run a bed mesh:
-BED_MESH_CALIBRATE METHOD=rapid_scan (Test mesh)
+7. Home X and Y (`G28 X Y`)
+8. Centre nozzle over bed again
+9. Run PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy (Triggers manual z offset calibration - paper test)
+10. Use the z-offset prompt from fluidd/mainsail to do paper test calibration.
+11. Run SAVE_CONFIG
 
-**Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
+You can now run your first bed mesh:
+BED_MESH_CALIBRATE
+
+TODO - additional details about z-offset etc
 
 ## Tuning
 
