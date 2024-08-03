@@ -107,10 +107,14 @@ It is really important that you update the firmware on your eddy before doing an
 
 For the moment this step needs to be done on a PC.  In the future, I hope to make it possible to flash the firmware directly from the K1.
 
+##### Connecting in BOOTSEL mode
+
 So you need to connect your btt eddy to your computer in BOOTSEL mode, you do this by disconnecting the eddy usb, and then push and hold boot button on Eddy (Its next to where the cable plugs in) and at the same time, plug in the cable to your computer.
 
 You know its correct if you run an `lsusb` and see:
 ![image](https://github.com/user-attachments/assets/a7c9a83b-b108-4529-94c0-8c0106f9275f)
+
+##### Flashing btteddy.uf2 file
 
 ```
 git clone https://github.com/pellcorp/klipper.git
