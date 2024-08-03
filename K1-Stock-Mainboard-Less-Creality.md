@@ -9,7 +9,7 @@ Supports the following probes:
 - Microprobe
 - BLTouch, 3dTouch, CrTouch
 - Cartographer
-- BTT Eddy **COMING SOON**
+- BTT Eddy
 
 The installation script will perform the following steps:
 
@@ -62,7 +62,7 @@ This process assumes you are using one of the following probes for levelling:
 - Microprobe
 - BLTouch, Crtouch or 3dtouch
 - Cartographer
-- BTT Eddy **COMING SOON**
+- BTT Eddy
 
 It is assumed that you will use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for manual z-offset calibration.
 
@@ -93,7 +93,7 @@ Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenY
 
 If you want a cable bracket for stock then grab it from here https://makerworld.com/en/models/248418
 
-### BTT Eddy **COMING SOON**
+### BTT Eddy
 
 The configuration assumes you are using this mount: https://www.printables.com/model/954598-wip-k1-btt-eddy-rear-mount
 
@@ -187,7 +187,7 @@ To run the script, you must specify the probe you want to use.
 /usr/data/pellcorp/k1/installer.sh --install cartographer
 ```
 
-### BTT Eddy **COMING SOON**
+### BTT Eddy
 
 ```
 /usr/data/pellcorp/k1/installer.sh --install btteddy
@@ -298,15 +298,27 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 
 **Source:** https://github.com/K1-Klipper/cartographer-klipper/blob/master/README.md
 
-## BTT Eddy **COMING SOON**
+## BTT Eddy
 
 ### Flashing firmware
 
 ![image](https://github.com/user-attachments/assets/d5286d8e-1b07-482a-9304-5e3ed809d89e)
 
-This means the btt eddy needs new firmware, there is currently no way to do this on K1, it needs to be flashed on a desktop PC
+This means the btt eddy needs new firmware, there is currently no way to do this on K1, it needs to be flashed on a desktop PC.  So you need to connect your btt eddy to your computer in BOOTSEL mode, you know its correct if you run an `lsusb` and see:
 
-https://github.com/bigtreetech/Eddy?tab=readme-ov-file#compiling-firmware
+![image](https://github.com/user-attachments/assets/a7c9a83b-b108-4529-94c0-8c0106f9275f)
+
+It is important to point out that we are not building any firmware here, just flashing existing firmware.   In the future, I hope to make it possible to flash the firmware directly from the K1.
+
+```
+git clone https://github.com/pellcorp/klipper.git
+cd klipper
+python3 ./scripts/flash_usb.py -t rp2040 -d 2e8a:0003 fw/K1/btteddy.uf2
+```
+
+**Source:** https://github.com/bigtreetech/Eddy?tab=readme-ov-file#compiling-firmware
+
+You should do this before you run the installer for BTT Eddy, as the serial device ID will be different after flashing with the firmware.
 
 ### Setting up BTT Eddy
 
