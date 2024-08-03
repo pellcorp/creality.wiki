@@ -31,7 +31,7 @@ Support for the following additional software:
 
 # Is this for me?
 
-- This guide is for anyone who wants to use a Microprobe, BLTouch, 3dtouch, Crtouch, Cartographer or BTT Eddy **COMING SOON** with their K1, K1C or K1 Max and use vanilla klipper and no Creality Gcode.
+- This guide is for anyone who wants to use a Microprobe, BLTouch, 3dtouch, Crtouch, Cartographer or BTT Eddy with their K1, K1C or K1 Max and use vanilla klipper and no Creality Gcode.
 
 - If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
 
@@ -46,7 +46,7 @@ https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 This guide assumes you have a K1, K1C or K1 Max and you are running stock creality firmware 1.3.3.5 or higher, or alternately you are using  [my prerooted firmware](https://github.com/pellcorp/creality/wiki/Prerooted-K1-Firmware).   Any other pre-rooted firmware is explicitly not supported and the installer.sh will validate this and refuse to proceed if you try to use it on different firmware.
 
-I have made the assumption that you have a physically mounted Microprobe, Bltouch, 3dtouch, CrTouch, Cartographer or BTT Eddy **COMING SOON** and connected to your K1 with the right cable.
+I have made the assumption that you have a physically mounted Microprobe, Bltouch, 3dtouch, CrTouch, Cartographer or BTT Eddy and connected to your K1 with the right cable.
 
 If you need more help with physically mounting the probes, you can take a look at one of these guides:
 
