@@ -101,7 +101,7 @@ The configuration assumes you are using this mount: https://www.printables.com/m
 
 https://www.printables.com/model/964603-wip-k1-btt-eddy-rear-mount-v3
 
-If you want a cable bracket for stock then grab it from here https://makerworld.com/en/models/248418
+If you want a cable bracket for stock then grab ZIMZ excellent cable bracket from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
 
 It is assumed that you have flashed your eddy with the firmware from https://github.com/pellcorp/klipper/fw/K1/btteddy.uf2 **before** starting the installation!!!
 
