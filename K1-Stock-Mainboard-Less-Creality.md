@@ -95,7 +95,11 @@ If you want a cable bracket for stock then grab it from here https://makerworld.
 
 ### BTT Eddy
 
-The configuration assumes you are using this mount: https://www.printables.com/model/954598-wip-k1-btt-eddy-rear-mount
+The configuration assumes you are using this mount: https://www.printables.com/model/954598-wip-k1-btt-eddy-rear-mount-v1
+
+**Note:** I am working on a better mount, hopefully soon this guide will use this updated mount instead, which does not lose so much y printing area.
+
+https://www.printables.com/model/964603-wip-k1-btt-eddy-rear-mount-v3
 
 If you want a cable bracket for stock then grab it from here https://makerworld.com/en/models/248418
 
