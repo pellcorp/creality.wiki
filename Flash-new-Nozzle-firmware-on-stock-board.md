@@ -9,7 +9,7 @@ sync
 
 This assumes you are not currently running updated k1-klipper firmware or anything.  After you have run the above, just reboot your K1 and the firmware should be updated.   You can check what firmware was updated by checking the `/usr/data/mcu.versions` file:
 
-``
+```
 root@K1-0753 /root [#] cat /usr/data/mcu.versions | grep noz
 noz_version=noz0_120_G30-noz0_014_000
 ```
