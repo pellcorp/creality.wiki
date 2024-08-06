@@ -99,8 +99,6 @@ The configuration assumes you are using this mount: https://www.printables.com/m
 
 **Note:** I am working on a better mount, hopefully soon this guide will use this updated mount instead, which does not lose so much y printing area.
 
-https://www.printables.com/model/964603-wip-k1-btt-eddy-rear-mount-v3
-
 If you want a cable bracket for stock then grab ZIMZ excellent cable bracket from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
 
 It is assumed that you have flashed your eddy with the firmware from https://github.com/pellcorp/klipper/fw/K1/btteddy.uf2 **before** starting the installation!!!
