@@ -7,6 +7,20 @@ wget --no-check-certificate https://raw.githubusercontent.com/pellcorp/creality/
 sync
 ```
 
-This assumes you are not currently running updated k1-klipper firmware or anything.  After you have run the above, just reboot your K1 and the firmware should be updated.   You can check what firmware was updated by checking the `/usr/data/mcu.versions` file.
+This assumes you are not currently running updated k1-klipper firmware or anything.  After you have run the above, just reboot your K1 and the firmware should be updated.   You can check what firmware was updated by checking the `/usr/data/mcu.versions` file:
 
+```
+cat /usr/data/mcu.versions | grep noz
+```
+
+The value should match the noz file from:
+
+https://github.com/pellcorp/klipper/tree/master/fw/K1
+
+![image](https://github.com/user-attachments/assets/187a7817-f474-41de-b5fe-f626f6582d2c)
+
+``
+root@K1-0753 /root [#] cat /usr/data/mcu.versions | grep noz
+noz_version=noz0_120_G30-noz0_014_000
+```
 
