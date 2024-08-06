@@ -30,3 +30,7 @@ sync
 ```
 
 Power cycle your printer
+
+You will know it worked when fluidd complains something like this:
+
+![image](https://github.com/user-attachments/assets/e8af3447-36d8-4c45-aa61-ab0b2cc54941)
