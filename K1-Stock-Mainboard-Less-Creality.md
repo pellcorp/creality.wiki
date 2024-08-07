@@ -564,7 +564,30 @@ It is very easy, you just need to create a empty file called `emergency_factory_
 
 # Configuration Overrides
 
-The `/usr/data/pellcorp-overrides` stores custom cfg and conf files as well as any customisations you have made to core config files such as printer.cfg, start_end.cfg, sensorless.cfg, etc.
+The `/usr/data/pellcorp-overrides` stores custom cfg and conf files as well as any customisations you have made to some of the core config files such as printer.cfg.  The following core config files can have overrides saved for them:
+
+- printer.cfg
+- SENSORLESS_PARAMS variable values in sensorless.cfg
+- bltouch-k1.cfg
+- bltouch-k1m.cfg
+- microprobe-k1.cfg
+- microprobe-k1m.cfg
+- cartographer.cfg
+- cartographer-k1.cfg
+- cartographer-k1m.cfg
+- btteddy.cfg
+- btteddy-k1.cfg
+- btteddy-k1m.cfg
+- KAMP_Settings.cfg
+- moonraker.conf
+
+Please note the following files can not have customisations saved:
+
+- start_end.cfg
+- guppyscreen.cfg
+- useful_macros.cfg
+- fan_control.cfg
+- Any config other than SENSORLESS_PARAMS variables in sensorless.cfg
 
 When you factory reset your printer or use the `--update` or `--reinstall` options to the installer.sh, your customisations are overriden, to avoid this being a problem there is a CONFIG_OVERRIDES macro which can be used to save these customisations so that they can be automatically reapplied the next time you have to factory reset or run an `--update` or `--reinstall`.   You can also save this stuff to a pellcorp-overrides repository on github.
 
