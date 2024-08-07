@@ -95,9 +95,7 @@ If you want a cable bracket for stock then grab it from here https://makerworld.
 
 ### BTT Eddy
 
-The configuration assumes you are using this mount: https://www.printables.com/model/954598-wip-k1-btt-eddy-rear-mount-v1
-
-**Note:** I am working on a better mount, hopefully soon this guide will use this updated mount instead, which does not lose so much y printing area.
+The configuration assumes you are using this mount: https://www.printables.com/model/965667-wip-k1-btt-eddy-rear-mount-v4
 
 If you want a cable bracket for stock then grab ZIMZ excellent cable bracket from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
 
@@ -349,6 +347,7 @@ BED_MESH_CALIBRATE
 TODO - additional details about z-offset etc
 
 **Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
+
 **Source:** https://github.com/bigtreetech/Eddy
 
 ## Tuning
