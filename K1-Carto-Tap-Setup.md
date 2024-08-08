@@ -108,7 +108,7 @@ git clone "https://YOUR_GITHUB_USERNAME:CLASSIC_GITHUB_TOKEN@github.com/Cartogra
 git clone "https://github.com/Klipper3d/klipper" $HOME/carto/klipper
 ```
 
-- Replace `YOUR_GITHUB_USERNAME` with your github username and the token you just generated.
+- Replace `YOUR_GITHUB_USERNAME` with your github username.
 - Replace `CLASSIC_GITHUB_TOKEN` with the token you created earlier, in the example that would be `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`
 
 ## Flashing
