@@ -30,7 +30,7 @@ And then do the clone and soft link scanner.py into klippy extras:
 ```
 cd /usr/data
 git clone "https://YOUR_GITHUB_USERNAME:CLASSIC_GITHUB_TOKEN@github.com/Cartographer3D/Carto_TAP.git"
-ln -s /usr/data/Carto_TAP/scanner.py /usr/data/klipper/klippy/extras/
+ln -sf /usr/data/Carto_TAP/scanner.py /usr/data/klipper/klippy/extras/
 sed -i "/klippy\/extras\/scanner.py$/d" "/usr/data/klipper/.git/info/exclude"
 echo "klippy/extras/scanner.py" >> "/usr/data/klipper/.git/info/exclude"
 /etc/init.d/S55klipper_service restart
