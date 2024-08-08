@@ -547,9 +547,6 @@ rm -rf /usr/data/printer_data/database/
 
 # References
 
-I have created a discord topic on this:
-https://discord.com/channels/1154500511777693819/1237952020569260133
-
 # Pellcorp Klipper
 
 The fork of klipper I have is as close to upstream as possible, it has the absolute minimum of changes to support running on a K1.
