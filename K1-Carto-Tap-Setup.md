@@ -36,14 +36,14 @@ echo "klippy/extras/scanner.py" >> "/usr/data/klipper/.git/info/exclude"
 /etc/init.d/S55klipper_service restart
 ```
 
-- Replace `YOUR_GITHUB_USERNAME` with your github username and the token you just generated.
+- Replace `YOUR_GITHUB_USERNAME` with your github username.
 - Replace `CLASSIC_GITHUB_TOKEN` with the token you created earlier, in the example that would be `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`
 
 Do **not** run the install.sh, it will not work.  The numpy dependency is already installed into klippy-env, it is slightly older than the minimum, but it should still work fine.
 
 ## Add Moonraker Entry
 
-You can go ahead and add the moonraker update manager section as in the original guide, I have modified it to use the correct K1 paths.  I have also removed reference to the python env and the install.sh because that won't work correctly.
+You can go ahead and add the moonraker update manager section, I have modified it to use the correct K1 paths.  I have also removed reference to the python env and the install.sh because that won't work correctly.
 
 Add the following lines to your moonraker.cfg file, note I have removed the call to install.sh, as it won't work on the K1.
 
