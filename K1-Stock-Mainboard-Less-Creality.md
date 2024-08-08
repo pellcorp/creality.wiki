@@ -42,6 +42,13 @@ https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 - Lidar is not supported by this project, it uses proprietary code from creality, in addition for microprobe and in future btt eddy users, the lidar mount is used for mounting the probe.
 
+# Where can I get help?
+
+Come on over to pellcorp discord server, here is the invite https://discord.gg/8uKZG9zZ
+
+The #simple-af-support has been setup for anyone wanting support
+
+
 # Assumptions
 
 This guide assumes you have a K1, K1C or K1 Max and you are running stock creality firmware 1.3.3.5 or higher, or alternately you are using  [my prerooted firmware](https://github.com/pellcorp/creality/wiki/Prerooted-K1-Firmware).   Any other pre-rooted firmware is explicitly not supported and the installer.sh will validate this and refuse to proceed if you try to use it on different firmware.
