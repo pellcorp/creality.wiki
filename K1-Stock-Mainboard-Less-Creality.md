@@ -44,7 +44,7 @@ https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 # Where can I get help?
 
-Come on over to pellcorp discord server, here is the invite https://discord.com/invite/bt8ReyvR
+Come on over to pellcorp discord server, here is the invite https://discord.com/invite/2uGDzyJ3WX
 
 The #simple-af-support has been setup for anyone wanting support
 
