@@ -3,7 +3,7 @@ https://github.com/pellcorp/creality/wiki/K1-Stock-Mainboard-Less-Creality#confi
 
 But the major things to bear in mind are:
 
-- you cannot override a core gcode macro
+- you cannot override any core gcode macros
 - you cannot override anything in sensorless.cfg except for variables in SENSORLESS_PARAMS
 - you cannot delete a section from any config file - this may be adjusted to allow deleting sections from printer.cfg, but to date ive not seen a use case for supporting it.
 
