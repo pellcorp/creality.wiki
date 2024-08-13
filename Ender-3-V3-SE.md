@@ -39,6 +39,16 @@ I like a simplistic fan shroud, so I used this one:
 
 https://www.printables.com/model/637754-ender-3-v3-se-lightweight-fan-shroud/comments
 
+## K1 Hotend Upgrade
+
+I am planning to replace the simplistic fan shroud (which has pretty poor cooling at speeds)
+
+I am currently printing this model https://www.printables.com/model/910918-ender3-v3-seke-dual-4010-blower-shroud-for-k1-hote so I can use a spare k1 hotend (I upgraded my k1 to use triangle labs OT hotend), dual 4010 part cooling and a single 4010 hotend fan, I had all these parts as spares.
+
+## 30t Timing Pulley
+
+I just finished swapping the Y stepper out for a spare stepper motor I had + 30t timing pulley, now I am excellent speeds, but the hotend is the bottleneck, thus the reason for the K1 upgrade I am about to do.
+
 ## RPI Mount
 
 I created a mount for my favourite rpi case
@@ -51,33 +61,11 @@ I use a kusba on my Ender 3 V1, so I created a mount for that for my V3 SE as we
 
 https://www.printables.com/model/799562-ender-3-v3-se-kusba-accelerometer-mount
 
-## CYD Klipper 3.5" Touch Screen
-
-I also created a mount for a CYD Klipper touch screen
-
-https://www.printables.com/model/799326-ender-3-v3-se-cyd-35-inch-case
-
-## CYD Klipper 2.8" Screen
-
-I originally was using a 2.8" screen with a stylus and have a case for that too
-
-https://www.printables.com/model/795427-ender-3-v3-se-cyd-case
+I will have to replace this with something like https://www.printables.com/model/914383-btt-adxllis2dw-mount-ender3-v3-seke
 
 ## Buck Converter to power the Rpi and Screen from the printer
 
-I installed a buck converter and connected it to 24v output on the power supply, and power both the rpi and CYD Klipper screen, I have mounted the buck in a plastic case inside the base of the printer and routed the cables out either side of the printer.
-
-## CYD-Klipper Access Point
-
-To make it possible to use the printer and CYD-Klipper in my workshop and the house via ethernet, I added a hostapd based wifi access point for the CYD-Klipper screen to use, this means I don't have to worry about switching wifi networks if I move the printer.
-
-https://www.raspberryconnect.com/projects/65-raspberrypi-hotspot-accesspoints/168-raspberry-pi-hotspot-access-point-dhcpcd-method
-
-## Y Rods fix
-
-I did the Creality Ender 3 V3 KE: Intro and Lightning-Fast Y Rods Fix! as found here, is obselete by the Y Axis rails conversion.
-
-https://www.youtube.com/watch?v=XPIOSdJCF5U
+I installed a buck converter and connected it to 24v output on the power supply, and power both the rpi, I have mounted the buck in a plastic case inside the base of the printer and routed the cable outside of the printer.
 
 ## Y Axis Linear Rails
 
@@ -95,12 +83,6 @@ I did not have the right bolts in a couple of cases, but I think my replacements
 
 - Swapped M3x8mm SHCS bolts for M3x10mm BHCS + 2mm nut
 - Swapped M3x14mm bolts for M3x16mm with some washers
-
-## Stock screen via klipper
-
-I am still considering making use of this project to be able to use the stock screen with klipper, would require creating a custom cable to go from the screen to the rpi gpio, not sure I care enough:
-
-https://github.com/jpcurti/E3V3SE_display_klipper
 
 ## Levelling model
 
