@@ -47,7 +47,7 @@ I am currently printing this model https://www.printables.com/model/910918-ender
 
 ## 30t Timing Pulley
 
-I just finished swapping the Y stepper out for a spare stepper motor I had + 30t timing pulley, now I am excellent speeds, but the hotend is the bottleneck, thus the reason for the K1 upgrade I am about to do.
+I just finished swapping the Y stepper out for a spare stepper motor I had + 30t timing pulley, I actually reduced the stepper_y max position by a few mm as I was getting some weird sounds at the end of y, possibly binding, not sure, anyway I reduced my y by 5mm iirc and now everything is working very well.   I also spent a lot of time making sure the new pulley aligned the belt with the one on the back, and also dialing in the tension of the belt, too tight and the bed would lock up or make horrible sounds while doing a WARMUP macro, better a little loose than a little too tight!    Too loose and it will skip layers, too tight it will skip layers, got to find goldilocks tightness :-)
 
 ## RPI Mount
 
