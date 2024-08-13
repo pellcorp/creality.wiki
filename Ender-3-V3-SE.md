@@ -63,7 +63,11 @@ https://www.printables.com/model/799562-ender-3-v3-se-kusba-accelerometer-mount
 
 I will have to replace this with something like https://www.printables.com/model/914383-btt-adxllis2dw-mount-ender3-v3-seke
 
-## Buck Converter to power the Rpi and Screen from the printer
+## Remove the screen
+
+I originally upgraded the screen to a CYD screen, but I had all sorts of issues with getting WIFI to be reliable, that I decided I don't need a screen, I use the printer right next to my desktop computer anyway so its rather pointless.
+
+## Buck Converter to power the Rpi
 
 I installed a buck converter and connected it to 24v output on the power supply, and power both the rpi, I have mounted the buck in a plastic case inside the base of the printer and routed the cable outside of the printer.
 
