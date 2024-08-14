@@ -68,6 +68,6 @@ sh /usr/data/helper-script/helper.sh install_kamp install_menu_ui_k1
 ## Sample Script
 
 ```
-wget --no-check-certificate "https://raw.githubusercontent.com/pellcorp/creality/jp_mainsail/helper/install.sh" -O install.sh
+wget --no-check-certificate "https://raw.githubusercontent.com/pellcorp/creality/main/helper/install.sh" -O install.sh
 chmod 777 install.sh
 ```
