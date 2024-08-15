@@ -75,9 +75,42 @@ You need to remove any saved cartographer models from the bottom of your printer
 
 https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#calibrate-your-probe
 
+```
+G28 X Y
+G0 X150 Y150 (your bed center)
+CARTOGRAPHER_CALIBRATE METHOD=MANUAL
+SAVE_CONFIG
+```
+
 ## Setting the correct threshold
 
 https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#setting-the-correct-threshold
+
+```
+G28 X Y
+G0 X150 Y150 (your bed center)
+CARTOGRAPHER_THRESHOLD_SCAN MIN=400 MAX=3500
+```
+
+Update threshold `detect_threshold_z` in the `[scanner]` config section.
+SAVE CONFIG AND RESTART
+
+## Optimize Z-Offset
+
+Begin a Print
+Babystep Z down to perfect height
+
+```
+SAVE_TAP_OFFSET
+SAVE_CONFIG
+```
+
+**Note:** If you have defined `[scanner]` in a separate include, this last probably won't work, you either need to move the `[scanner]` section to printer.cfg, or else manually define a small section in printer.cfg
+
+```
+[scanner]
+z_offset = 1.0
+```
 
 ## Print Start
 
