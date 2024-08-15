@@ -71,7 +71,7 @@ This process assumes you are using one of the following probes for levelling:
 - Cartographer
 - BTT Eddy
 
-It is assumed that you will use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for manual z-offset calibration.
+It is assumed that you will use the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for manual z-offset calibration.
 
 Some assumptions have been made in the default configuration, and I have listed the models I assumed you would use to mount the probe.
 
