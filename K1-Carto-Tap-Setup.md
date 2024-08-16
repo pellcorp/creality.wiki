@@ -12,7 +12,7 @@ Trying to follow the instructions for setting up Carto TAP is going to lead nowh
 
 ## Generate Classic Token
 
-**WARNING:** Classic Github tokens provide access to all your repos even private ones, so use with care, and revoke as soon as you do not need them anymore!!!
+**WARNING:** Classic Github tokens provide access to all your repos even private ones, so use with care, and revoke as soon as you do not need them anymore!!!   Here is some sober reading about why classic tokens are a last resort: https://jfrog.com/blog/leaked-pypi-secret-token-revealed-in-binary-preventing-suppy-chain-attack/
 
 Instead you can just generate a classic token, start from here:
 
