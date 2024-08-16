@@ -12,6 +12,8 @@ Trying to follow the instructions for setting up Carto TAP is going to lead nowh
 
 ## Generate Classic Token
 
+**WARNING:** Classic Github tokens provide access to all your repos even private ones, so use with care, and revoke as soon as you do not need them anymore!!!
+
 Instead you can just generate a classic token, start from here:
 
 https://github.com/settings/tokens
