@@ -111,7 +111,7 @@ SAVE_CONFIG
 
 ```
 [scanner]
-z_offset = 1.0
+z_offset = 0.0
 ```
 
 ## Print Start
