@@ -127,6 +127,11 @@ https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#print-start
 ```
 sudo apt-get install virtualenv python3-dev python3-pip libffi-dev build-essential
 ```
+## Clone Klipper
+
+```
+git clone "https://github.com/Klipper3d/klipper" $HOME/carto/klipper
+```
 
 ## Setup Klipper Virtual Env
 
@@ -136,7 +141,7 @@ virtualenv --system-site-packages $HOME/carto/klippy-env
 $HOME/carto/klippy-env/bin/pip3 install -r $HOME/carto/klipper/scripts/klippy-requirements.txt
 ```
 
-## Clone Carto_TAP and Klipper
+## Clone Carto_TAP
 
 ```
 git clone "https://YOUR_GITHUB_USERNAME:CLASSIC_GITHUB_TOKEN@github.com/Cartographer3D/Carto_TAP.git" $HOME/carto/Carto_TAP
@@ -197,7 +202,7 @@ Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F4330425
 ### Flashing
 
 ```
-cd $HOME/carto/cartographer-klipper/firmware/v3/
+cd $HOME/carto/cartographer-klipper/firmware/v2-v3/
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
 $HOME/carto/klippy-env/bin/python $HOME/carto/klipper/lib/canboot/flash_can.py -f Cartographer_USB_4_0_0_8kib_offset.bin -d $CATAPULT_DEV
 ```
