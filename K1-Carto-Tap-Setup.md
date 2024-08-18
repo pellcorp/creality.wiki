@@ -145,7 +145,6 @@ $HOME/carto/klippy-env/bin/pip3 install -r $HOME/carto/klipper/scripts/klippy-re
 
 ```
 git clone "https://YOUR_GITHUB_USERNAME:CLASSIC_GITHUB_TOKEN@github.com/Cartographer3D/Carto_TAP.git" $HOME/carto/Carto_TAP
-git clone "https://github.com/Klipper3d/klipper" $HOME/carto/klipper
 ```
 
 - Replace `YOUR_GITHUB_USERNAME` with your github username.
