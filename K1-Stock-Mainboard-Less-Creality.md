@@ -127,7 +127,7 @@ You know its correct if you run an `lsusb` and see:
 ```
 git clone https://github.com/pellcorp/klipper.git
 cd klipper
-python3 ./scripts/flash_usb.py -t rp2040 -d 2e8a:0003 fw/K1/btteddy.uf2
+sudo python3 ./scripts/flash_usb.py -t rp2040 -d 2e8a:0003 fw/K1/btteddy.uf2
 ```
 **Note:** We are not compiling new firmware, just flashing the firmware I have already prepared.
 
