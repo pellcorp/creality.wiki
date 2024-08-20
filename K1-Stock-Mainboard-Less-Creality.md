@@ -124,8 +124,21 @@ You know its correct if you run an `lsusb` and see:
 
 ##### Flashing btteddy.uf2 file
 
+First of all you need klipper:
+
 ```
 git clone https://github.com/pellcorp/klipper.git
+```
+
+Then we need to build the rp2040_flash flasher:
+```
+cd klipper/lib/rp2040_flash
+make
+cd -
+```
+
+Then we need to do the actual flashing:
+```
 cd klipper
 sudo python3 ./scripts/flash_usb.py -t rp2040 -d 2e8a:0003 fw/K1/btteddy.uf2
 ```
