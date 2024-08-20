@@ -137,6 +137,13 @@ make
 cd -
 ```
 
+**Note:** If make fails you need to install `build-essential` package:
+
+```
+sudo apt-get install build-essential
+```
+Then try the make again
+
 Then we need to do the actual flashing:
 ```
 cd klipper
