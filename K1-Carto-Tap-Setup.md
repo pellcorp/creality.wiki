@@ -2,6 +2,8 @@
 
 **IMPORTANT:** Do not follow these instructions unless you have a USB V3 Carto!!!!!!
 
+**PLEASE NOTE:**  There have been some signicant updates to Carto TAP, so some of the instructions below are wrong, I will try and fix them this week, flashing the Carto should not have changed.
+
 You need to join the beta programme to get access to https://github.com/Cartographer3D/Carto_TAP
 
 Refer to https://github.com/Cartographer3D/Carto_TAP?tab=readme-ov-file#enrol-onto-the-carto_tap-github for more information on this, you will need to do this step first, otherwise `https://github.com/Cartographer3D/Carto_TAP` will return a 404 error.
