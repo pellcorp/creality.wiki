@@ -44,7 +44,7 @@ Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F4330425
 ```
 cd $HOME/carto/cartographer-klipper/firmware/v2-v3/survey/
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-$HOME/carto/klippy-env/bin/python $HOME/carto/klipper/lib/canboot/flash_can.py -f usb.bin -d $CATAPULT_DEV
+$HOME/carto/klippy-env/bin/python $HOME/carto/klipper/lib/canboot/flash_can.py -f Survey_Cartographer_USB_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 ## Restoring V4.0.0 Firmware
