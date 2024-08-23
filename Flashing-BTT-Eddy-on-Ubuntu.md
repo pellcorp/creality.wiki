@@ -1,5 +1,3 @@
-# Flashing BTT Eddy on Ubuntu
-
 It is really important that you update the firmware on your eddy before doing an installation, otherwise the serial config will be wrong
 
 For the moment this step needs to be done on a PC.  In the future, I hope to make it possible to flash the firmware directly from the K1.
