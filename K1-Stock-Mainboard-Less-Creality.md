@@ -381,6 +381,9 @@ Upon completion *`SAVE_CONFIG`*
 
 After the save config we want to do CARTOGRAPHER_THRESHOLD_SCAN
 
+**WARNING:** For this next step, it is really important to be near your printer for this step, because if there
+is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
+
 1. Home All (G28)
 2. Heat Nozzle to 150c (so that any filament can be removed from nozzle)
 3. Execute `CARTOGRAPHER_THRESHOLD_SCAN`
