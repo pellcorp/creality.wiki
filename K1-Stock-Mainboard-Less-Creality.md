@@ -379,6 +379,13 @@ It is a good idea to heat the nozzle to 150c for this step first!
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
+After the save config we want to do CARTOGRAPHER_THRESHOLD_SCAN
+
+1. Home All (G28)
+2. Heat Nozzle to 150c (so that any filament can be removed from nozzle)
+3. Execute `CARTOGRAPHER_THRESHOLD_SCAN`
+Upon completion *`SAVE_CONFIG`*
+
 After the save config we want to do the touch calibration.   
 
 **WARNING:** For this next step, it is really important to be near your printer for this step, because if there
