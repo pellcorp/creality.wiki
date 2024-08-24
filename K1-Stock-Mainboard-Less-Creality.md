@@ -69,6 +69,7 @@ This process assumes you are using one of the following probes for levelling:
 - Microprobe
 - BLTouch, Crtouch or 3dtouch
 - Cartographer
+- Carto Touch
 - BTT Eddy
 
 It is assumed that you will use the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for manual z-offset calibration.
@@ -100,6 +101,19 @@ Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenY
 
 If you want a cable bracket for stock then grab it from here https://makerworld.com/en/models/248418
 
+### Carto Touch
+
+The configuration assumes you are using the D3vil Design mount, models for which can be found here:
+https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
+
+Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing)
+
+If you want a cable bracket for stock then grab it from here https://makerworld.com/en/models/248418
+
+It is assumed that you have flashed your carto with the survey firmware **before** starting the installation!!!
+
+I have put together a basic guide for this [here](https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu)
+
 ### BTT Eddy
 
 The configuration assumes you are using this mount: https://www.printables.com/model/965667-wip-k1-btt-eddy-rear-mount-v4
@@ -109,47 +123,7 @@ If you want a cable bracket for stock then grab ZIMZ excellent cable bracket fro
 It is assumed that you have flashed your eddy with the firmware from https://github.com/pellcorp/klipper/blob/master/fw/K1/btteddy.uf2
 **before** starting the installation!!!
 
-#### Flashing firmware
-
-It is really important that you update the firmware on your eddy before doing an installation, otherwise the serial config will be wrong
-
-For the moment this step needs to be done on a PC.  In the future, I hope to make it possible to flash the firmware directly from the K1.
-
-##### Connecting in BOOTSEL mode
-
-So you need to connect your btt eddy to your computer in BOOTSEL mode, you do this by disconnecting the eddy usb, and then push and hold boot button on Eddy (Its next to where the cable plugs in) and at the same time, plug in the cable to your computer.
-
-You know its correct if you run an `lsusb` and see:
-![image](https://github.com/user-attachments/assets/a7c9a83b-b108-4529-94c0-8c0106f9275f)
-
-##### Flashing btteddy.uf2 file
-
-First of all you need klipper:
-
-```
-git clone https://github.com/pellcorp/klipper.git
-```
-
-Then we need to build the rp2040_flash flasher:
-```
-cd klipper/lib/rp2040_flash
-make
-cd -
-```
-
-**Note:** If make fails you need to install `build-essential` package:
-
-```
-sudo apt-get install build-essential
-```
-Then try the make again
-
-Then we need to do the actual flashing:
-```
-cd klipper
-sudo python3 ./scripts/flash_usb.py -t rp2040 -d 2e8a:0003 fw/K1/btteddy.uf2
-```
-**Note:** We are not compiling new firmware, just flashing the firmware I have already prepared.
+I have put together a guide for flashing the btt eddy [here](https://github.com/pellcorp/creality/wiki/Flashing-BTT-Eddy-on-Ubuntu)
 
 ## Slicer Settings
 
@@ -237,6 +211,12 @@ To run the script, you must specify the probe you want to use.
 
 ```
 /usr/data/pellcorp/k1/installer.sh --install cartographer
+```
+
+### Carto Touch
+
+```
+/usr/data/pellcorp/k1/installer.sh --install cartotouch
 ```
 
 ### BTT Eddy
@@ -346,7 +326,78 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 
 3. If you have verified that your Z endstop is functioning correctly, please home all. If the nozzle crashes please e-stop the printer and re-try from step 1.
 
-4. You may now run **`CARTO_BED_MESH`** to produce your first mesh! Save this one complete, make any tramming adjustments you require to make the bed flat. 
+4. You may now run **`BED_MESH_CALIBRATE`** to produce your first mesh! Save this one complete, make any tramming adjustments you require to make the bed flat. 
+
+**Source:** https://github.com/K1-Klipper/cartographer-klipper/blob/master/README.md
+
+## Carto Touch
+
+**Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
+
+**IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
+
+### Manual Cartographer Serial Device configuration
+
+You may have to update the [scanner] section in the printer.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
+
+Open the `printer.cfg` in fluidd or mainsail and edit it there if needed.
+
+Find the serial device for the cartographer, from the command line:
+```
+ls /dev/serial/by-id/usb-Cartographer*
+```
+
+Then replace the `[scanner]` line from `printer.cfg`:
+
+```
+serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
+```
+
+So it should then look something like:
+
+```
+serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
+```
+
+Restart klipper if you had to change the `serial` entry.
+
+### Troubleshooting
+
+https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troubleshooting
+
+### Booty Gantry Bed Mesh changes
+
+If you are using the booty gantry and gantry mount, you will need to adjust the bed mesh configuration in the `cartographer-k1.cfg` or `cartographer-k1m.cfg`, which you can find in the files section of Fluidd.
+
+### Calibration
+
+It is a good idea to heat the nozzle to 150c for this step first!
+
+1. Home X Y (G28 X Y)
+2. Heat Nozzle to 150c (so that any filament can be removed from nozzle)
+2. Move your bed plate 2-3 mm away from the nozzle 
+3. Run `CARTOGRAPHER_TOUCH METHOD=manual`
+Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
+Upon completion *`SAVE_CONFIG`*
+
+After the save config we want to do the touch calibration
+
+1. Home All (G28)
+2. Heat Nozzle to 150c (so that any filament can be removed from nozzle)
+3. Execute `CARTOGRAPHER_TOUCH CALIBRATE=1`
+Upon completion *`SAVE_CONFIG`*
+
+**Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
+
+### Important Safety Check
+
+Move the bed away from the nozzle using Force Move, don't manually move it because you can actually cause the bed to go out of tram if you do not evenly move the bed down, and you want it at least at least a fist away and type into klipper’s console: **`M119`**.
+
+If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED` re-do step 2 or begin troubleshooting.
+
+3. If you have verified that your Z endstop is functioning correctly, please home all. If the nozzle crashes please e-stop the printer and re-try from step 1.
+
+4. You may now run **`BED_MESH_CALIBRATE`** to produce your first mesh! Save this one complete, make any tramming adjustments you require to make the bed flat. 
 
 **Source:** https://github.com/K1-Klipper/cartographer-klipper/blob/master/README.md
 
