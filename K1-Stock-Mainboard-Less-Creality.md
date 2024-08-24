@@ -380,7 +380,10 @@ It is a good idea to heat the nozzle to 150c for this step first!
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
-After the save config we want to do the touch calibration
+After the save config we want to do the touch calibration.   
+
+**WARNING:** For this next step, it is really important to be near your printer for this step, because if there
+is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
 
 1. Home All (G28)
 2. Heat Nozzle to 150c (so that any filament can be removed from nozzle)
@@ -388,18 +391,6 @@ After the save config we want to do the touch calibration
 Upon completion *`SAVE_CONFIG`*
 
 **Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
-
-### Important Safety Check
-
-Move the bed away from the nozzle using Force Move, don't manually move it because you can actually cause the bed to go out of tram if you do not evenly move the bed down, and you want it at least at least a fist away and type into klipper’s console: **`M119`**.
-
-If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED` re-do step 2 or begin troubleshooting.
-
-3. If you have verified that your Z endstop is functioning correctly, please home all. If the nozzle crashes please e-stop the printer and re-try from step 1.
-
-4. You may now run **`BED_MESH_CALIBRATE`** to produce your first mesh! Save this one complete, make any tramming adjustments you require to make the bed flat. 
-
-**Source:** https://github.com/K1-Klipper/cartographer-klipper/blob/master/README.md
 
 ## BTT Eddy
 
