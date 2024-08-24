@@ -5,6 +5,10 @@ This must be done on a Rpi or Linux Desktop!  This is extremely unlikely to work
 **IMPORTANT:** Do not follow these instructions unless you have a USB V3 Carto!!!!!!
 # Flashing firmware on Ubuntu
 
+I have plans to verify that firmware.sh can work from a Ubuntu Desktop without klipper installed, but I have not had a chance to verify this yet
+
+https://docs.cartographer3d.com/cartographer-probe/firmware/firmware-updating/via-katapult/usb-flash
+
 ## Install some deps on Ubuntu 
 
 ```
