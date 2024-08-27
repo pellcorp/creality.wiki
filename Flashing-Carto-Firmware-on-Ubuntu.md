@@ -49,6 +49,9 @@ You should see a message like:
 Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F43304253373820-if00
 ```
 
+**Note:** If your carto does show up in /dev/serial but won't enter bootloader mode, you will need to fix this with DFU, see
+https://docs.cartographer3d.com/cartographer-probe/firmware/broken-katapult-bootloader
+
 ### Flashing
 
 ```
