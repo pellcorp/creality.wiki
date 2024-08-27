@@ -26,6 +26,8 @@ The installation script will perform the following steps:
 - Install Vanilla Klipper
 - Install Guppyscreen
 
+**Note:** For cartographer and cartotouch, we will use the pellcorp/k1-carto-klipper fork, for all other probes we use the pellcorp/klipper fork.   The pellcorp/k1-carto-klipper fork is based on the k1-carto branch from https://github.com/K1-Klipper/klipper.
+
 Support for the following additional software:
 - OctoEverywhere - please see below.
 
