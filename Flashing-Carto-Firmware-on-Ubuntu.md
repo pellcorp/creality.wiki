@@ -3,6 +3,9 @@ This must be done on a Rpi or Linux Desktop!  This is extremely unlikely to work
 **THIS IS A RISKY OPERATION YOU COULD EASILY BRICK YOUR CARTO**
 
 **IMPORTANT:** Do not follow these instructions unless you have a USB V3 Carto!!!!!!
+
+**IMPORTANT:** K1 Max Users, if you are using the USB to JST connector that came with your Carto, you might need to adjust the pins on the cable to work with a right angle or stock mount!!!!
+
 # Flashing firmware on Ubuntu
 
 I have plans to verify that firmware.sh can work from a Ubuntu Desktop without klipper installed, but I have not had a chance to verify this yet
