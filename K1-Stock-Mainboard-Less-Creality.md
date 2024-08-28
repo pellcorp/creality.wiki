@@ -390,7 +390,7 @@ is any issue with the printer configuration or your carto probe, its possible th
 
 1. Home All (G28)
 2. Heat Nozzle to 150c (so that any filament can be removed from nozzle)
-3. Execute `CARTOGRAPHER_THRESHOLD_SCAN`
+3. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=400 MAX=3500 STEP=100 VERIFY_SAMPLES=50 TARGET=0`
 Upon completion *`SAVE_CONFIG`*
 
 After the save config we want to do the touch calibration.   
