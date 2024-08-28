@@ -388,8 +388,8 @@ After the save config we want to do CARTOGRAPHER_THRESHOLD_SCAN
 **WARNING:** For this next step, it is really important to be near your printer for this step, because if there
 is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
 
-1. Home All (G28)
-2. Heat Nozzle to 150c (so that any filament can be removed from nozzle)
+1. Home All (`G28`)
+2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
 3. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=400 MAX=3500 STEP=100 VERIFY_SAMPLES=50 TARGET=0.08`
 Upon completion *`SAVE_CONFIG`*
 
@@ -398,8 +398,8 @@ After the save config we want to do the touch calibration.
 **WARNING:** For this next step, it is really important to be near your printer for this step, because if there
 is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
 
-1. Home All (G28)
-2. Heat Nozzle to 150c (so that any filament can be removed from nozzle)
+1. Home All (`G28`)
+2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
 3. Execute `CARTOGRAPHER_TOUCH CALIBRATE=1`
 Upon completion *`SAVE_CONFIG`*
 
@@ -414,18 +414,18 @@ Upon completion *`SAVE_CONFIG`*
 1. Position the nozzle to the middle of the bed
 2. Force move your printer so that that eddy is about 20mm above the bed
 3. Centre nozzle over bed again
-4. With Eddy ~20mm above bed, run LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy
+4. With Eddy ~20mm above bed, run `LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy`
 5. Move bed closer to nozzle (this makes life easier when calibrating z offset)
 6. Run SAVE_CONFIG
 
 7. Home X and Y (`G28 X Y`)
 8. Centre nozzle over bed again
-9. Run PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy (Triggers manual z offset calibration - paper test)
+9. Run `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy` (Triggers manual z offset calibration - paper test)
 10. Use the z-offset prompt from fluidd/mainsail to do paper test calibration.
 11. Run SAVE_CONFIG
 
 You can now run your first bed mesh:
-BED_MESH_CALIBRATE
+`BED_MESH_CALIBRATE`
 
 TODO - additional details about z-offset etc
 
