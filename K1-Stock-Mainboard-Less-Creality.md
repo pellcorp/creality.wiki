@@ -499,6 +499,8 @@ The installer enables the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, 
 
 ## Octoeverywhere
 
+**WARNING:** This app starts a service on the K1 which uses almost 100MB of ram out of a total of 200MB on the whole system, this will cause swap thrashing and performance issues elsewhere on the system.
+
 You can install octoeverywhere using their installer, the basic instructions are:
 
 ```
@@ -516,6 +518,8 @@ is relying on entware version of python being first in the PATH to succeed!
 Note when using the camera the CPU usage is still pretty high and you could run into Timer too close issues on the K1.
 
 ## OctoApp
+
+**WARNING:** This app starts a service on the K1 which uses almost 100MB of ram out of a total of 200MB on the whole system, this will cause swap thrashing and performance issues elsewhere on the system.
 
 You can install OctoApp Companion Plugin using their installer, the basic instructions are:
 
