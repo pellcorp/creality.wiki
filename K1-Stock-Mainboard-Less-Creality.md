@@ -515,7 +515,6 @@ is relying on entware version of python being first in the PATH to succeed!
 
 Note when using the camera the CPU usage is still pretty high and you could run into Timer too close issues on the K1.
 
-
 ## OctoApp
 
 You can install OctoApp Companion Plugin using their installer, the basic instructions are:
@@ -527,13 +526,12 @@ cd /usr/data/octoapp/
 ./install.sh
 ```
 
-Select option 3 for the default web interface
-
-![image](https://github.com/user-attachments/assets/ad5cd10b-029a-4f6d-8af0-d35582a4b352)
-
 **Note:** It is important you include the PATH command before running the OctoApp installer, this is because the installer
 is relying on entware version of python being first in the PATH to succeed!
 
+Select option 3 for the default web interface
+
+![image](https://github.com/user-attachments/assets/ad5cd10b-029a-4f6d-8af0-d35582a4b352)
 **Source:** https://github.com/crysxd/OctoApp-Plugin/wiki/Installation-on-Creality#appendix-manual-installation
 
 Note when using the camera the CPU usage is still pretty high and you could run into Timer too close issues on the K1.
