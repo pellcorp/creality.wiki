@@ -341,16 +341,16 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 
 ### Manual Cartographer Serial Device configuration
 
-You may have to update the [scanner] section in the printer.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
+You may have to update the [scanner] section in the cartotouch.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
 
-Open the `printer.cfg` in fluidd or mainsail and edit it there if needed.
+Open the `cartotouch.cfg` in fluidd or mainsail and edit it there if needed.
 
 Find the serial device for the cartographer, from the command line:
 ```
 ls /dev/serial/by-id/usb-Cartographer*
 ```
 
-Then replace the `[scanner]` line from `printer.cfg`:
+Then replace the `[scanner]` line from `cartotouch.cfg`:
 
 ```
 serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
