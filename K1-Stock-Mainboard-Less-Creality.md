@@ -4,11 +4,22 @@
 
 Instructions on setting up your K1, K1c or K1 Max with a probe, Fluidd, Mainsail, KAMP, Guppyscreen and vanilla Klipper and no creality gcode!
 
-Supports the following probes:
+This project is for anyone who wants to use a Microprobe, BLTouch, 3dtouch, Crtouch, Cartographer or BTT Eddy with their K1, K1C or K1 Max and use vanilla klipper and no Creality Gcode.
+
+If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
+
+If you want to use your strain guages but not prtouch, then check this out instead:
+https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
+
+If you wish to use the Guilouz Helper script, this guide is not the guide you are looking for!   The Guilouz Helper and Creality scripts for Mainsail and Fluid are **not** compatible with this project.
+
+**Note:** Lidar is not supported by this project, it uses proprietary code from creality, in addition for microprobe and in future btt eddy users, the lidar mount is used for mounting the probe.
+
+This project supports the following probes:
 
 - Microprobe
 - BLTouch, 3dTouch, CrTouch
-- Cartographer
+- Cartographer - Carto Touch and Carto Scan (old style)
 - BTT Eddy
 
 The installation script will perform the following steps:
@@ -25,25 +36,15 @@ The installation script will perform the following steps:
 - Install KAMP
 - Install Vanilla Klipper
 - Install Guppyscreen
+- Setup bltouch/crtouch/3dtouch, Microprobe, Cartographer/Cartotouch or Btt Eddy
 
-**Note:** For cartographer and cartotouch, we will use the pellcorp/k1-carto-klipper fork, for all other probes we use the pellcorp/klipper fork.   The pellcorp/k1-carto-klipper fork is based on the k1-carto branch from https://github.com/K1-Klipper/klipper.
+**Note:** For cartographer and cartotouch, the installer will use the pellcorp/k1-carto-klipper klipper fork.  For all other probes the installer will use the pellcorp/klipper klipper fork.   The pellcorp/k1-carto-klipper fork is based on the k1-carto branch from https://github.com/K1-Klipper/klipper.
 
 Support for the following additional software:
-- OctoEverywhere - please see below.
-- OctoApp - please see below.
+- OctoEverywhere
+- OctoApp
 
-# Is this for me?
-
-- This guide is for anyone who wants to use a Microprobe, BLTouch, 3dtouch, Crtouch, Cartographer or BTT Eddy with their K1, K1C or K1 Max and use vanilla klipper and no Creality Gcode.
-
-- If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
-
-- If you want to use your strain guages but not prtouch, then check this out instead:
-https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
-
-- If you wish to use the Guilouz Helper script, this guide is not the guide you are looking for!   The Guilouz Helper and Creality scripts for Mainsail and Fluid are **not** compatible with this project.
-
-- Lidar is not supported by this project, it uses proprietary code from creality, in addition for microprobe and in future btt eddy users, the lidar mount is used for mounting the probe.
+Installing OctoEverywhere and OctoApp Companion App are not recommended, as they both use around 100MB of the 200MB total Ram on a K1, K1C or K1 Max.
 
 # Where can I get help?
 
