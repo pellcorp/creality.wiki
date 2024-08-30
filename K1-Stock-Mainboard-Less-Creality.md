@@ -193,15 +193,17 @@ will be the Installing Klipper stage!)
 You can also prefix the installer command with `AF_GIT_CLONE=ssh` to force git to clone via ssh, this will take a **lot** longer, but it will never time out, so its good in a pinch if you are getting repeated klipper repo clone failures.
 </details>
 
+# Post Installation
+
 ## MCU Firmware updates are pending
 
-At the end of the installer process if you get a message like this:
+At the end of the installer process if you get this message:
 
 ```
 MCU Firmware updates are pending you need to power cycle your printer!
 ```
 
-It means that new MCU firmware updates need to be applied and this can only be done by power cycling the printer.  After your printer is power cycled you can verify firmware was updated with the `CHECK_FIRMWARE` macro from Fluidd or Mainsail or you can run the `/usr/data/pellcorp/k1/check-firmware.sh`, in either case if you see this message:
+It means that new MCU firmware updates need to be applied and this can only be done by power cycling the printer.  After your printer is power cycled you can verify firmware was updated with the `CHECK_FIRMWARE` macro from Fluidd or Mainsail, if you see this message:
 
 ```
 Your MCU Firmware is up to date!
@@ -209,9 +211,9 @@ Your MCU Firmware is up to date!
 
 Your printer MCU firmware was updated successfully.   If you still see the `MCU Firmware updates are pending you need to power cycle your printer!` message after a power cycle, check the `/tmp/mcu_update.log`, you may be asked to provide this file on Discord if you need additional assistance, sometimes an additional power cycle can solve the problem, there is a very short window of time (15 seconds) in which the MCU firmware can be updated, so  there is a chance it will work after an additional power cycle.
 
-# Post Installation
+## Booty Gantry Bed Mesh changes
 
-**Note:** After you have restarted your printer, fluidd will be available so you can do most of the remaining configuration from your browser.
+If you are using the booty gantry and gantry mount, you will need to adjust the printer.cfg stepper configuration, and the bed mesh configuration in the `cartographer-k1.cfg` or `cartographer-k1m.cfg`, which you can find in the files section of Fluidd.
 
 ## Microprobe
 
@@ -243,6 +245,10 @@ The default z-offset for BLTouch, 3dTouch and CrTouch is 0, so your prints won't
 
 **IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
 
+### Troubleshooting
+
+https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troubleshooting
+
 <details>
 <summary>Manual Cartographer Serial Device configuration</summary>
 You may have to update the [scanner] section in the cartotouch.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
@@ -268,14 +274,6 @@ serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
 
 Restart klipper if you had to change the `serial` entry.
 </details>
-
-### Troubleshooting
-
-https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troubleshooting
-
-### Booty Gantry Bed Mesh changes
-
-If you are using the booty gantry and gantry mount, you will need to adjust the bed mesh configuration in the `cartographer-k1.cfg` or `cartographer-k1m.cfg`, which you can find in the files section of Fluidd.
 
 ### Calibration
 
@@ -322,6 +320,10 @@ For this first print you can go and do the tuning first (PID Tuning, etc) or you
 
 **IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
 
+## Troubleshooting
+
+https://docs.cartographer3d.com/cartographer-probe/troubleshooting
+
 <details>
 <summary>Manual Cartographer Serial Device configuration</summary>
 You may have to update the cartographer.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
@@ -348,14 +350,6 @@ serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
 Restart klipper if you had to change the `serial` entry.
 </details>
 
-### Troubleshooting
-
-https://docs.cartographer3d.com/cartographer-probe/troubleshooting
-
-### Booty Gantry Bed Mesh changes
-
-If you are using the booty gantry and gantry mount, you will need to adjust the bed mesh configuration in the `cartographer-k1.cfg` or `cartographer-k1m.cfg`, which you can find in the files section of Fluidd.
-
 ### Calibration
 
 1. Move your bed plate 2-3 mm away from the nozzle 
@@ -363,7 +357,7 @@ If you are using the booty gantry and gantry mount, you will need to adjust the 
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
-### Important Safety Check
+#### Important Safety Check
 
 While your motors are disabled, manually move the bed away from the nozzle (at least a fist away) and type into klipper’s console: **`M119`**.
 
@@ -378,8 +372,6 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 ## BTT Eddy
 
 **Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
-
-### Calibration
 
 1. Position the nozzle to the middle of the bed
 2. Force move your printer so that that eddy is about 20mm above the bed
@@ -427,7 +419,7 @@ There is no default configuration for input shaping so it is essentially disable
 
 You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `SAVE CONFIG` at the end, to choose the automatically selected shaper config, be aware though that the shaper chosen might be suboptimal due to a slight different in vibrations between two options, so you should probably review the output and potentially choose an alternative if it gives you higher recommended max acceleration for minimal increase in vibration
 
-### Other Calibrations
+## Other Calibrations
 
 Refer to https://github.com/SoftFever/OrcaSlicer/wiki/Calibration for more calibrations
 
@@ -536,94 +528,25 @@ cd /usr/data/pellcorp && git pull && cd
 ```
 </details>
 
-## Install Mode
+## Updating
 
-The default 'install' mode will run the install for each step that has not previously been successfully completed.  The installer keeps track of what steps have been completed by writing to the `/usr/data/pellcorp.done` file.
+To update your installation with the latest fixes you should run:
 
-This mode is also handy if for some reason a section failed, say due to a git timeout, you can just rerun the installer and it will start from the step it failed.
-
-## Reinstall or Update Mode
-
-These mode deletes the `/usr/data/pellcorp.done` file and initiates a re-installation, and restarts of services that need it.  The only difference between a `--reinstall` and a `--update` is the klipper and moonraker repositories are not deleted and recloned for an update, otherwise the process is exactly the same.
-
-A reinstall essentially is almost 100% the same as a factory reset, except you do not need to git clone the pellcorp repo.  An update is almost the same as a reinstall, except it will not reclone klipper or moonraker and it will not reinstall entware.   So if you have installed something like octoeverywhere, a reinstall will require a reinstall of octoeverywhere, whereas an update should not.
-
-**Note:** A update or reinstall will automatically determine what probe you are using and perform the update or reinstall as though you had specified a probe argument.   You can force a update or reinstall with a different probe (for instance from a microprobe to a cartographer), by passing the probe as an argument.
-
-### Configuration updated
-
-The `KAMP_Settings.cfg` is updated to enable LINE_PURGE and SMART_PARK.
-
-The printer.cfg will be modified if new features have been added that require changes to the printer.cfg file, this would normally be existing sections being removed, because they are redefined and expanded somewhere else.  For example the `virtual_sdcard` section will be removed 
-from the printer.cfg because its already defined in the fluidd client.cfg file, but there are many other examples of this.
-
-The printer.cfg file is backed up to printer.cfg.bkp whenever the installer.sh script is run, but it will happily override
-a previous backup of the printer.cfg.bkp file, so be aware of that.
-
-### Configuration overridden
-
-For `/usr/data/printer_data/`:
-- moonraker.asvc
-
-For `/usr/data/printer_data/config/`:
-- moonraker.conf
-- fan_control.cfg
-- custom_gcode.cfg
-- guppyscreen.cfg
-- sensorless.cfg
-- KAMP_Settings.cfg
-- webcam.conf
-- bltouch-k1.cfg
-- bltouch-k1m.cfg
-- microprobe-k1.cfg
-- microprobe-k1m.cfg
-- cartographer.cfg
-- cartographer-k1.cfg
-- cartographer-k1m.cfg
-- btteddy.cfg
-- btteddy-k1.cfg
-- btteddy-k1m.cfg
-
-**Note:** Configuration overrides will automatically restore any customisations to **some** of these files, so generally you don't have to worry about manually reapplying customisations after running update or a reinstall.
-
-For `/etc/init.d`:
-- S13mcu_update
-- S50dropbear
-- S50nginx_service
-- S55klipper_service
-- S56moonraker_service
-- S58factoryreset
-
-These directories (and sub-directories) are entirely replaced:
-- /usr/data/nginx/
-- /usr/data/klipper/
-- /usr/data/fluidd/
-- /usr/data/mainsail/
-- /usr/data/moonraker/
-- /usr/data/moonraker-env/
-- /usr/data/guppyscreen/
-- /usr/data/cartographer-klipper/
-- /usr/data/moonraker-timelapse/
-- /usr/data/KAMP/
-
-### Moonraker Database
-
-For a reinstall the moonraker database is automatically backed up and restored.  There is currently no way to avoid this, so if you want to have a new moonraker database, just delete it before you run the reinstall.   A update will not touch the moonraker database.
-
-For example:
 ```
-rm -rf /usr/data/printer_data/database/
-/usr/data/pellcorp/k1/installer.sh --reinstall
+/usr/data/pellcorp/k1/installer.sh --update-repo
+/usr/data/pellcorp/k1/installer.sh --update
 ```
 
-# References
+This backs up your customisations, updates all git repos, downloads new versions of any files and copies applies all changes to your
+`/usr/data/printer_data/config` directory and then reapplies your customisations over the top.
 
-# Pellcorp Klipper
+Refer to [Update or Reinstall - What gets overriden](Update-or-Reinstall)
 
-The fork of klipper I have is as close to upstream as possible, it has the absolute minimum of changes to support running on a K1.
+## Reinstalling
 
-I have provided a guide for how I build my version fork of klipper:
-https://github.com/pellcorp/klipper/wiki/Building-Klipper
+A reinstall is only needed if you are switching probes or one or more github repos have got into an inconsistent state.
+
+Refer to [Update or Reinstall - What gets overriden](Update-or-Reinstall)
 
 # Emergency Factory Reset
 
@@ -637,172 +560,6 @@ It is very easy, you just need to create a empty file called `emergency_factory_
 
 **Note:** This method does not reset wifi or root access
 
-# Configuration Overrides
-
-The `/usr/data/pellcorp-overrides` stores custom cfg and conf files as well as customisations you have made to some of the core config files such as printer.cfg.  The following core config files can have overrides saved for them:
-
-- printer.cfg
-- SENSORLESS_PARAMS variables in sensorless.cfg
-- bltouch-k1.cfg
-- bltouch-k1m.cfg
-- microprobe-k1.cfg
-- microprobe-k1m.cfg
-- cartographer.cfg
-- cartographer-k1.cfg
-- cartographer-k1m.cfg
-- btteddy.cfg
-- btteddy-k1.cfg
-- btteddy-k1m.cfg
-- KAMP_Settings.cfg
-- moonraker.conf
-
-Please note the following files can not have customisations saved:
-
-- start_end.cfg
-- guppyscreen.cfg
-- useful_macros.cfg
-- fan_control.cfg
-- Any config other than SENSORLESS_PARAMS variables in sensorless.cfg
-
-You cannot override any core gcode macros or the macros in sensorless.cfg.   In addition Config Overrides will ignore the deletion of any section that is not an include.
-
-When you factory reset your printer or use the `--update` or `--reinstall` options to the installer.sh, your customisations are overriden, to avoid this being a problem there is a CONFIG_OVERRIDES macro which can be used to save these customisations so that they can be automatically reapplied the next time you have to factory reset or run an `--update` or `--reinstall`.   You can also save this stuff to a pellcorp-overrides repository on github.
-
-This is a recently added feature and it requires you to have factory reset against a recent release (27th June 2024 onwards).
-
-**IMPORTANT:** You should run the CONFIG_OVERRIDES macro every time you make any chanages to either your own custom cfg or conf files, or make changes to any core config files.  There is no process monitoring your config directory for changes, this is Simple AF after all, and automatically doing stuff is not simple af!
-
-**Note:** The first step in both a `/usr/data/pellcorp/k1/installer.sh --update` or `/usr/data/pellcorp/k1/installer.sh  --reinstall` is to backup your config-overrides, so that they can be reapplied, but they will be lost if you do a factory reset.
-
-## Git Backups for Configuration Overrides
-
-If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES or `/usr/data/pellcorp/k1/config-overrides.sh` will generate a new git commit and push it to origin if any files are changed.
-
-### Create repository
-
-Create a new `pellcorp-overrides` repository on your github account:
-
-![image](https://github.com/pellcorp/creality/assets/274990/c3ee311f-df19-4173-89d1-efe26eae8a87)
-
-**Note:** You don't actually have to call it pellcorp-overrides, you can call it whatever you want, but it should be a 
-repository dedicated to just doing backups for this project.   Currently config-overrides.sh --repo only supports a single
-configuration, hopefully soon I will add the ability to specify a branch so you can store multiple configurations in the same repository.
-
-### Create a personal access token
-
-Click [here](https://github.com/settings/tokens?type=beta) to create a fine grained personal access token.  Create a fine grained token and limit its access to just your pellcorp-overrides repository.   Make sure that Contents read and write access.
-
-![image](https://github.com/pellcorp/creality/assets/274990/8c65ba4d-ec62-4fc2-a7a0-86b262d24010)
-
-Make sure you limit it to just the new repository you created:
-
-![image](https://github.com/pellcorp/creality/assets/274990/4cd9d4b8-ea7c-4c8b-8759-e03a9eb865e4)
-
-**Source:** https://guilouz.github.io/Creality-Helper-Script-Wiki/helper-script/git-backup/
-
-### Create Local Repo
-
-You will need 3 pieces of information for this process to succeed:
-
-1) Your github username
-2) Your email address
-3) The github token you just created
-
-Ssh into your k1 and run the following:
-
-```
-export GITHUB_USERNAME=myusername
-export EMAIL_ADDRESS=me@somewhere.com
-export GITHUB_TOKEN="The token I just created"
-export GITHUB_REPO=pellcorp-overrides
-/usr/data/pellcorp/k1/config-overrides.sh --repo
-```
-
-If you want to setup the repository locally ignoring any local files in /usr/data/pellcorp-overrides, you can use the `--clean-repo` argument, instead of the `--repo` argument, which will rebase the local changes on top of the repo.
-
-## Examples
-
-An example of what the config overrides might look like:
-
-<details>
-<summary>/usr/data/pellcorp-overrides/printer.cfg</summary>
-<pre>
-[stepper_x]
-rotation_distance: 40
-position_endstop: 304
-position_min: 0.5
-position_max: 304
-
-[tmc2209 stepper_x]
-interpolate: False
-run_current:1.4
-
-[stepper_y]
-rotation_distance: 40
-position_max: 284
-
-[tmc2209 stepper_y]
-interpolate: False
-run_current: 1.4
-
-[extruder]
-rotation_distance: 4.637
-
-[tmc2209 extruder]
-run_current: 0.7
-
-[heater_bed]
-sensor_type: Generic 3950
-</details>
-
-<details>
-<summary>/usr/data/pellcorp-overrides/fan_control.cfg</summary>
-<pre>
-[output_pin Bento_Air_Scrubbers]
-pin: PA0
-pwm: True
-cycle_time: 0.0100
-hardware_pwm: false
-value: 0.00
-scale: 255
-shutdown_value: 0.0
-
-[output_pin bed_fans]
-pin: PB2
-pwm: True
-cycle_time: 0.0100
-hardware_pwm: false
-value: 0.00
-scale: 255
-shutdown_value: 0.0
-
-[controller_fan mcu]
-__action__: DELETED
-</pre>
-</details>
-
-### Delete a Section
-
-To delete a section to specify the special `__action__: DELETED` entry under the section name such as:
-
-```
-[section name]
-__action__: DELETED
-```
-
-### Delete a Section Value 
-
-If you want to delete a value in a section you specify the special `__DELETED__` value, so for example to delete `homing_retract_dist` from the `[stepper_z]` section:
-
-```
-[stepper_z]
-homing_retract_dist: __DELETED__
-```
-
-### Add or Replace Section Value
-
-To add or replace an existing value in a section, just specify the new value, the installer will correctly add or replace it.
-
 # Returning to Helper Script
 
 If you want to return to helper script, you should run a factory reset first with:
@@ -814,4 +571,3 @@ If you want to return to helper script, you should run a factory reset first wit
 If you factory reset your printer after using this project, the creality stock screen will most likely show a 3002 error.  This is perfectly normal, it just means that the firmware flashed to the Nozzle, Bed and MCU is too new.  If you wish to return to stock and/or Guilouz helper, just physically restart the printer a second time and the error will go away.  If you are going to reinstall this project, you do not need to do anything, we will be replacing the stock screen with guppyscreen soon enough.
 
 ![error3002.png](image/error3002.png)
-
