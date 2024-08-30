@@ -2,8 +2,6 @@
 
 # What is this?
 
-Instructions on setting up your K1, K1c or K1 Max with a probe, Fluidd, Mainsail, KAMP, Guppyscreen and vanilla Klipper and no creality gcode!
-
 This project is for anyone who wants to use a Microprobe, BLTouch, 3dtouch, Crtouch, Cartographer or BTT Eddy with their K1, K1C or K1 Max and use vanilla klipper and no Creality Gcode.
 
 If you wish to keep using the nozzle for levelling and z-offset, this is not the guide you are looking for!
