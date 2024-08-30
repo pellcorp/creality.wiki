@@ -120,12 +120,10 @@ END_PRINT
 
 # Installation
 
-## Root the printer
+The installation can only be performed on a printer which has been rooted and ssh granted
 
 You need root access, if you are not already root, then follow this guide
 https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
-
-## Factory Reset 
 
 You **must** do a factory reset before running the installer.sh.   Follow these steps to do a factory reset, which retains root access and skips the startup calibration checks:
 
@@ -146,7 +144,7 @@ If you factory reset your printer after using this project, the creality stock s
 ![error3002.png](image/error3002.png)
 </details>
 
-## Installer
+## Clone the Repo
 
 ```
 git config --global http.sslVerify false
@@ -170,7 +168,9 @@ cd /usr/data/pellcorp && git remote set-url origin https://github.com/pellcorp/c
 
 <details>
 <summary>Config Overrides</summary>
-If you have pellcorp-overrides in github but not stored locally, [you need to recreate the /usr/data/pellcorp-overrides directory](#create-local-repo)
+If you have pellcorp-overrides in github but not stored locally, [you need to recreate the /usr/data/pellcorp-overrides directory](#create-local-repo) before running the installer.sh!
+
+## Run the installer
 
 To run the script, you must specify the probe you want to use.
 </details>
