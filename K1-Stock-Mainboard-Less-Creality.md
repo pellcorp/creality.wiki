@@ -497,38 +497,7 @@ Note when using the camera the CPU usage is still pretty high and you could run 
 The /etc/init.d/S58factoryreset has recently been updated not to delete the /etc/localtime, so you can configure it once and it should survive any number of factory resets, following the excellent guide here:
 https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/change-date-and-time/
 
-# Updating and Reinstalling
-
-There is support for updating an existing installation without needing a factory reset.   This cannot be used
-to update a printer which runs the helper-script or creality fluidd/mainsail scripts!!!
-
-## Updating my repo
-
-First of all you need to upgrade the [pellcorp/creality](https://github.com/pellcorp/creality/) repo, you can do this like so:
-
-```
-/usr/data/pellcorp/k1/installer.sh --update-repo
-```
-
-**Note:** You can do this step from moonraker now as well in the Update Software section of Fluidd or Mainsail.
-
-<details>
-<summary>Old Repo Update</summary>
-If instead of new changes from git you get a message which looks like this:
-
-```
-/usr/data/nginx/sbin/nginx is already running
-
-Please power cycle your printer to activate updated klipper and perform any nozzle firmware update!
-```
-You have a very old version of the pellcorp/creality repo and need to update it manually first, like so:
-
-```
-cd /usr/data/pellcorp && git pull && cd
-```
-</details>
-
-## Updating
+# Updating
 
 To update your installation with the latest fixes you should run:
 
@@ -542,7 +511,9 @@ This backs up your customisations, updates all git repos, downloads new versions
 
 Refer to [Update or Reinstall - What gets overriden](Update-or-Reinstall)
 
-## Reinstalling
+In future, it will be possible to run an update from Fluidd or Mainsail as a result of clicking the Update button in the software section, but that is not currently supported.
+
+# Reinstalling
 
 A reinstall is only needed if you are switching probes or one or more github repos have got into an inconsistent state.
 
