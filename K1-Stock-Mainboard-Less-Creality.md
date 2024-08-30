@@ -11,7 +11,7 @@ https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
 
 If you wish to use the Guilouz Helper script, this guide is not the guide you are looking for!   The Guilouz Helper and Creality scripts for Mainsail and Fluid are **not** compatible with this project.
 
-**Note:** Lidar is not supported by this project, it uses proprietary code from creality, in addition for microprobe and in future btt eddy users, the lidar mount is used for mounting the probe.
+**Note:** Lidar is not supported by this project, it uses proprietary code from creality.
 
 This project supports the following probes:
 
@@ -46,9 +46,9 @@ Installing OctoEverywhere and OctoApp Companion App are not recommended, as they
 
 # Where can I get help?
 
-Come on over to pellcorp discord server, here is the invite https://discord.com/invite/2uGDzyJ3WX
+Come on over to the pellcorp discord server, here is the invite https://discord.com/invite/2uGDzyJ3WX
 
-The #simple-af-support has been setup for anyone wanting support
+The `#simple-af-support` channel has been setup for anyone wanting support.
 
 # Assumptions
 
@@ -56,7 +56,7 @@ This guide assumes you have a K1, K1C or K1 Max and you are running stock creali
 
 I have made the assumption that you have a physically mounted Microprobe, Bltouch, 3dtouch, CrTouch, Cartographer or BTT Eddy and connected to your K1 with the right cable.
 
-If you need more help with physically mounting the probes, you can take a look at one of these guides:
+If you need more help with physically mounting the probes, for bltouch and microprobe, you can take a look at one of these guides:
 
 - https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2#cable--connectors
 - https://github.com/pellcorp/creality/wiki/K1-Bltouch#what-hardware-do-i-need
@@ -64,18 +64,6 @@ If you need more help with physically mounting the probes, you can take a look a
 **IMPORTANT:** Any information other than physically mounting the probe in these guide should be ignored as its specific to helper script installations and is not compatible.
 
 ## Probes
-
-This process assumes you are using one of the following probes for levelling:
-
-- Microprobe
-- BLTouch, Crtouch or 3dtouch
-- Cartographer
-- Carto Touch
-- BTT Eddy
-
-It is assumed that you will use the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for manual z-offset calibration.
-
-Some assumptions have been made in the default configuration, and I have listed the models I assumed you would use to mount the probe.
 
 ### Microprobe
 
