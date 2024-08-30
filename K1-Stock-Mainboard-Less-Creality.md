@@ -157,14 +157,13 @@ cd /usr/data/pellcorp && git remote set-url origin https://github.com/pellcorp/c
 </pre>
 </details>
 
-<details>
-<summary>Config Overrides</summary>
+## Config Overrides
+
 If you have pellcorp-overrides in github but not stored locally, [you need to recreate the /usr/data/pellcorp-overrides directory](#create-local-repo) before running the installer.sh!
 
 ## Run the installer
 
 To run the script, you must specify the probe you want to use.
-</details>
 
 | Probe    | Installation Command |
 | -------- | ------- |
