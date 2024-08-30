@@ -186,6 +186,9 @@ To run the script, you must specify the probe you want to use.
 | Carto Touch | `/usr/data/pellcorp/k1/installer.sh --install cartotouch` |
 | BTT Eddy | `/usr/data/pellcorp/k1/installer.sh --install btteddy` |
 
+
+**WARNING:** If you wish to upgrade from cartographer to cartotouch, you must perform a `--clean-reinstall cartotouch` and redo all of your customisations, trying to perform a `--install cartotouch` will do nothing good!
+
 <details>
 <summary>RPC failed; curl 18 transfer closed</summary>
 You might get this error:
