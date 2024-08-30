@@ -67,13 +67,7 @@ If you need more help with physically mounting the probes, for bltouch and micro
 
 ### Microprobe
 
-The configuration assumes you are using this mount: https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
-
-**IMPORTANT:** The default microprobe.cfg assumes a V2 microprobe so a post install change to `[probe]` section of `printer.cfg` will be required for a V1.
-
-Have a look at the printer.cfg after the install has finished and have a look at the commented V1 pin config.
-
-**Note:** The configuration file assumes a microprobe is mounted on the side of the tool head. You must make additional changes to the microprobe-k1.cfg or microprobe-k1m.cfg files before trying to home your printer.
+The configuration assumes you are using a V2 probe with this mount https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
 
 ### BLTouch, 3dtouch or Crtouch
 
@@ -184,37 +178,13 @@ If you have pellcorp-overrides in github but not stored locally, [you need to re
 To run the script, you must specify the probe you want to use.
 </details>
 
-### Microprobe
-
-```
-/usr/data/pellcorp/k1/installer.sh --install microprobe
-```
-
-### BLTouch, 3dTouch or CrTouch
-
-```
-/usr/data/pellcorp/k1/installer.sh --install bltouch
-```
-
-**Note:** For a Crtouch and 3dtouch you use the bltouch argument, you may need to adjust configuration after installation depending on what model you are using to mount the probe.
-
-### Cartographer
-
-```
-/usr/data/pellcorp/k1/installer.sh --install cartographer
-```
-
-### Carto Touch
-
-```
-/usr/data/pellcorp/k1/installer.sh --install cartotouch
-```
-
-### BTT Eddy
-
-```
-/usr/data/pellcorp/k1/installer.sh --install btteddy
-```
+| Probe    | Installation Command |
+| -------- | ------- |
+| Microprobe  | `/usr/data/pellcorp/k1/installer.sh --install microprobe` |
+| Bltouch, Crtouch, 3dtouch | `/usr/data/pellcorp/k1/installer.sh --install bltouch` |
+| Cartographer | `/usr/data/pellcorp/k1/installer.sh --install cartographer` |
+| Carto Touch | `/usr/data/pellcorp/k1/installer.sh --install cartotouch` |
+| BTT Eddy | `/usr/data/pellcorp/k1/installer.sh --install btteddy` |
 
 <details>
 <summary>RPC failed; curl 18 transfer closed</summary>
@@ -253,17 +223,29 @@ Your printer MCU firmware was updated successfully.   If you still see the `MCU 
 
 **Note:** After you have restarted your printer, fluidd will be available so you can do most of the remaining configuration from your browser.
 
-## Microprobe and BLTouch, 3dTouch and CrTouch Z offset
+## Microprobe
 
-This project does not support auto z-offset.
+The default microprobe.cfg assumes a V2 microprobe a post install change to `[probe]` section of `printer.cfg` will be required for a V1.  Have a look at the printer.cfg after the install has finished and have a look at the commented V1 pin config.
 
-For the microprobe and bltouch/3dtouch/crtouch it is **extremely** important to do the PROBE_CALIBRATE step to configure your z-offset, regardless of what model you have used to mount the probe!
+The configuration file assumes a microprobe is mounted on the side of the tool head. You must make additional changes to the microprobe-k1.cfg or microprobe-k1m.cfg files before trying to home your printer.
+
+For the microprobe it is **extremely** important to do the PROBE_CALIBRATE step to configure your z-offset, regardless of what model you have used to mount the probe!
 
 ![image](https://github.com/user-attachments/assets/47415841-f915-4767-a971-01811164ee79)
 
 You should use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for this z-offset calibration.
 
-The default z-offset for Microprobe and BLTouch, 3dTouch and CrTouch is 0, so your prints won't stick without doing this step.
+The default z-offset for Microprobe is 0, so your prints won't stick without doing this step.
+
+## BLTouch, 3dTouch and CrTouch Z offset
+
+For the bltouch/3dtouch/crtouch it is **extremely** important to do the PROBE_CALIBRATE step to configure your z-offset, regardless of what model you have used to mount the probe!
+
+![image](https://github.com/user-attachments/assets/47415841-f915-4767-a971-01811164ee79)
+
+You should use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for this z-offset calibration.
+
+The default z-offset for BLTouch, 3dTouch and CrTouch is 0, so your prints won't stick without doing this step.
 
 ## Carto Touch
 
