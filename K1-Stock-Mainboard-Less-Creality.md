@@ -278,6 +278,87 @@ You should use something like the [Paper Test Method](https://www.klipper3d.org/
 
 The default z-offset for Microprobe and BLTouch, 3dTouch and CrTouch is 0, so your prints won't stick without doing this step.
 
+## Carto Touch
+
+**Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
+
+**IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
+
+<details>
+<summary>Manual Cartographer Serial Device configuration</summary>
+You may have to update the [scanner] section in the cartotouch.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
+
+Open the `cartotouch.cfg` in fluidd or mainsail and edit it there if needed.
+
+Find the serial device for the cartographer, from the command line:
+```
+ls /dev/serial/by-id/usb-Cartographer*
+```
+
+Then replace the `[scanner]` line from `cartotouch.cfg`:
+
+```
+serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
+```
+
+So it should then look something like:
+
+```
+serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
+```
+
+Restart klipper if you had to change the `serial` entry.
+</details>
+
+### Troubleshooting
+
+https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troubleshooting
+
+### Booty Gantry Bed Mesh changes
+
+If you are using the booty gantry and gantry mount, you will need to adjust the bed mesh configuration in the `cartographer-k1.cfg` or `cartographer-k1m.cfg`, which you can find in the files section of Fluidd.
+
+### Calibration
+
+It is a good idea to heat the nozzle to 150c for this step first!
+
+1. Home X Y (G28 X Y)
+2. Heat Nozzle to 150c (so that any filament can be removed from nozzle)
+3. Centre nozzle over bed
+4. Using Force Move, move your bed plate 2-3 mm away from the nozzle 
+5. Run `CARTOGRAPHER_TOUCH METHOD=manual`
+Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
+Upon completion *`SAVE_CONFIG`*
+
+After the save config you have todo the CARTOGRAPHER_THRESHOLD_SCAN
+
+**WARNING:** For this next step, it is really important to be near your printer for this step, because if there
+is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
+
+1. Home All (`G28`)
+2. Centre nozzle over bed
+3. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
+4. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=400 MAX=3500 STEP=100 VERIFY_SAMPLES=50 TARGET=0.08`
+Upon completion *`SAVE_CONFIG`*
+
+After the save config you have to do the touch calibration.   
+
+**WARNING:** For this next step, it is really important to be near your printer for this step, because if there
+is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
+
+1. Home All (`G28`)
+2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
+3. Execute `CARTOGRAPHER_TOUCH CALIBRATE=1`
+Upon completion *`SAVE_CONFIG`*
+
+**Note:** For the other calibrations, you were prompted to SAVE_CONFIG, for this particular calibration for whatever reason (maybe an oversight), the SAVE_CONFIG text is not output in the console after running the step, however the Save Config and Restart button at the top of Fluidd or the equivalent in Mainsail should have become active even so.
+
+**Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
+
+### First Print
+
+For this first print you can go and do the tuning first (PID Tuning, etc) or you can go ahead and optimise your scanner_touch_z_offset using baby stepping, as documented here: https://docs.cartographer3d.com/cartographer-probe/survey-touch#first-print
+
 ## Cartographer
 
 **IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
@@ -335,86 +416,6 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 
 **Source:** https://github.com/K1-Klipper/cartographer-klipper/blob/master/README.md
 
-## Carto Touch
-
-**Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
-
-**IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
-
-<details>
-<summary>Manual Cartographer Serial Device configuration</summary>
-You may have to update the [scanner] section in the cartotouch.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
-
-Open the `cartotouch.cfg` in fluidd or mainsail and edit it there if needed.
-
-Find the serial device for the cartographer, from the command line:
-```
-ls /dev/serial/by-id/usb-Cartographer*
-```
-
-Then replace the `[scanner]` line from `cartotouch.cfg`:
-
-```
-serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
-```
-
-So it should then look something like:
-
-```
-serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
-```
-
-Restart klipper if you had to change the `serial` entry.
-</details>
-
-### Troubleshooting
-
-https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troubleshooting
-
-### Booty Gantry Bed Mesh changes
-
-If you are using the booty gantry and gantry mount, you will need to adjust the bed mesh configuration in the `cartographer-k1.cfg` or `cartographer-k1m.cfg`, which you can find in the files section of Fluidd.
-
-### Calibration
-
-It is a good idea to heat the nozzle to 150c for this step first!
-
-1. Home X Y (G28 X Y)
-2. Heat Nozzle to 150c (so that any filament can be removed from nozzle)
-3. Move your nozzle to a place where it is convenient to do the paper test, somewhere around the middle using the UI buttons
-4. Using Force Move, move your bed plate 2-3 mm away from the nozzle 
-5. Run `CARTOGRAPHER_TOUCH METHOD=manual`
-Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
-Upon completion *`SAVE_CONFIG`*
-
-After the save config you have todo the CARTOGRAPHER_THRESHOLD_SCAN
-
-**WARNING:** For this next step, it is really important to be near your printer for this step, because if there
-is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
-
-1. Home All (`G28`)
-2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
-3. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=400 MAX=3500 STEP=100 VERIFY_SAMPLES=50 TARGET=0.08`
-Upon completion *`SAVE_CONFIG`*
-
-After the save config you have to do the touch calibration.   
-
-**WARNING:** For this next step, it is really important to be near your printer for this step, because if there
-is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
-
-1. Home All (`G28`)
-2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
-3. Execute `CARTOGRAPHER_TOUCH CALIBRATE=1`
-Upon completion *`SAVE_CONFIG`*
-
-**Note:** For the other calibrations, you were prompted to SAVE_CONFIG, for this particular calibration for whatever reason (maybe an oversight), the SAVE_CONFIG text is not output in the console after running the step, however the Save Config and Restart button at the top of Fluidd or the equivalent in Mainsail should have become active even so.
-
-**Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
-
-### First Print
-
-For this first print you can go and do the tuning first (PID Tuning, etc) or you can go ahead and optimise your scanner_touch_z_offset using baby stepping, as documented here: https://docs.cartographer3d.com/cartographer-probe/survey-touch#first-print
-
 ## BTT Eddy
 
 **Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
@@ -469,7 +470,7 @@ You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `
 
 ### Other Calibrations
 
-https://github.com/SoftFever/OrcaSlicer/wiki/Calibration
+Refer to https://github.com/SoftFever/OrcaSlicer/wiki/Calibration for more calibrations
 
 Note the default value for pressure advance is set to: `0.04`
 
@@ -481,7 +482,7 @@ Moonraker timelapse is installed but not enabled by default.  To enable it there
 [include timelapse.cfg]
 ```
 
-And uncomment the `[include timelapse.conf]` in moonraker.conf, you will need to restart moonraker and klipper after this, you can that via the fluidd ui
+And uncomment the `[include timelapse.conf]` in moonraker.conf, you will need to restart moonraker **and** klipper after this, you can that via the fluidd or mainsail services section.
 
 If you see these messages:
 
@@ -547,8 +548,8 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/change-date-and-
 
 # Updating and Reinstalling
 
-There is now support for updating an existing installation without needing a factory reset.   This cannot be used
-to update a printer which runs the helper-script or creality fluidd or mainsail scripts!!!
+There is support for updating an existing installation without needing a factory reset.   This cannot be used
+to update a printer which runs the helper-script or creality fluidd/mainsail scripts!!!
 
 ## Updating my repo
 
