@@ -50,41 +50,31 @@ Come on over to the pellcorp discord server, here is the invite https://discord.
 
 The `#simple-af-support` channel has been setup for anyone wanting support.
 
-# Assumptions
+# Firmware requirements
 
 This guide assumes you have a K1, K1C or K1 Max and you are running stock creality firmware 1.3.3.5 or higher, or alternately you are using  [my prerooted firmware](https://github.com/pellcorp/creality/wiki/Prerooted-K1-Firmware).   Any other pre-rooted firmware is explicitly not supported and the installer.sh will validate this and refuse to proceed if you try to use it on different firmware.
 
-I have made the assumption that you have a physically mounted Microprobe, Bltouch, 3dtouch, CrTouch, Cartographer or BTT Eddy and connected to your K1 with the right cable.
+# Supported Probes
 
-If you need more help with physically mounting the probes, for bltouch and microprobe, you can take a look at one of these guides:
-
-- https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2#cable--connectors
-- https://github.com/pellcorp/creality/wiki/K1-Bltouch#what-hardware-do-i-need
-
-**IMPORTANT:** Any information other than physically mounting the probe in these guide should be ignored as its specific to helper script installations and is not compatible.
-
-## Probes
-
-### Microprobe
+## Microprobe
 
 The configuration assumes you are using a V2 probe with this mount https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
 
-### BLTouch, 3dtouch or Crtouch
+If you need more help with physically mounting microprobe, you can take a look at: https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2#cable--connectors
+
+**IMPORTANT:** Any information other than physically mounting the probe in these guide should be ignored as its specific to helper script installations and is not compatible.
+
+## BLTouch, 3dtouch or Crtouch
 
 The configuration assumes you are using this mount: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
 
-**Note:** The configuration file assumes a bltouch is mounted on the back of the tool head.   If you have a Crtouch or are mounting your bltouch or 3dtouch using a different model, you must make additional changes to the bltouch-k1.cfg or bltouch-k1m.cfg files before trying to home your printer.
+If you need more help with physically mounting microprobe, you can take a look at: https://github.com/pellcorp/creality/wiki/K1-Bltouch#what-hardware-do-i-need
 
-### Cartographer
+**IMPORTANT:** Any information other than physically mounting the probe in these guide should be ignored as its specific to helper script installations and is not compatible.
 
-The configuration assumes you are using the D3vil Design mount, models for which can be found here:
-https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
+**IMPORTANT:** The configuration file assumes a bltouch is mounted on the back of the tool head.   If you have a Crtouch or are mounting your bltouch or 3dtouch using a different model, you must make additional changes to the bltouch-k1.cfg or bltouch-k1m.cfg files before trying to home your printer.
 
-Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing)
-
-If you want a cable bracket for stock then grab it from here https://makerworld.com/en/models/248418
-
-### Carto Touch
+## Cartographer and Carto Touch
 
 The configuration assumes you are using the D3vil Design mount, models for which can be found here:
 https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
@@ -93,11 +83,13 @@ Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenY
 
 If you want a cable bracket for stock then grab it from here https://makerworld.com/en/models/248418
 
-It is assumed that you have flashed your carto with the survey firmware **before** starting the installation!!!
+### Cartotouch Firmware
+
+If you want to use cartotouch, you must have flashed your carto with the survey firmware **before** starting the installation!!!
 
 I have put together a basic guide for this [here](https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu)
 
-### BTT Eddy
+## BTT Eddy
 
 The configuration assumes you are using this mount: https://www.printables.com/model/965667-wip-k1-btt-eddy-rear-mount-v4
 
@@ -108,7 +100,7 @@ It is assumed that you have flashed your eddy with the firmware from https://git
 
 I have put together a guide for flashing the btt eddy [here](https://github.com/pellcorp/creality/wiki/Flashing-BTT-Eddy-on-Ubuntu)
 
-## Slicer Settings
+# Slicer Settings
 
 There is an assumption that you are using a slicer like OrcaSlicer and Machine G-code like:
 
