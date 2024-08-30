@@ -35,8 +35,6 @@ This is a recently added feature and it requires you to have factory reset again
 
 **Note:** The first step in both a `/usr/data/pellcorp/k1/installer.sh --update` or `/usr/data/pellcorp/k1/installer.sh  --reinstall` is to backup your config-overrides, so that they can be reapplied, but they will be lost if you do a factory reset.
 
-Refer to [Git Backups for Configuration Overrides](Git-Backups-for-Configuration-Overrides)
-
 # Git Backups for Configuration Overrides
 
 If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES or `/usr/data/pellcorp/k1/config-overrides.sh` will generate a new git commit and push it to origin if any files are changed.
