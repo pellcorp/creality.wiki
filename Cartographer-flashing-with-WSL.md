@@ -1,10 +1,8 @@
 # Cartographer flashing with WSL
 
-FIXME - cleanup formatting from google docs conversion
-
 It is recommended to have WSL 2 and use Ubuntu 24.04
 
-**If any problems contact Toggi/toggi05 on discord**
+If any problems contact **Toggi/toggi05** on discord
 
 Before starting download ubuntu 24.04 and usbip for windows: [https://github.com/dorssel/usbipd-win/releases](https://github.com/dorssel/usbipd-win/releases)
 
