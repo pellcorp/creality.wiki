@@ -1,8 +1,14 @@
-# Cartographer flashing with WSL
+## Assumptions
 
-It is recommended to have WSL 2 and use Ubuntu 24.04
+It is assumed you are using WSL 2 and Ubuntu 24.04
 
-If any problems contact **Toggi/toggi05** on discord
+## Where can I get help?
+
+Come on over to the pellcorp discord server, here is the invite https://discord.com/invite/2uGDzyJ3WX
+
+The **#simple-af-carto-wsl** channel is where you can ask your questions.
+
+You can also contact **Toggi/toggi05** on discord
 
 Before starting download ubuntu 24.04 and usbip for windows: [https://github.com/dorssel/usbipd-win/releases](https://github.com/dorssel/usbipd-win/releases)
 
