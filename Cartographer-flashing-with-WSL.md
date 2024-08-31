@@ -1,8 +1,10 @@
-## Assumptions
+# Requirements
 
 It is assumed you are using WSL 2 and Ubuntu 24.04
 
-## Where can I get help?
+Download ubuntu 24.04 and usbip for windows: [https://github.com/dorssel/usbipd-win/releases](https://github.com/dorssel/usbipd-win/releases)
+
+# Where can I get help?
 
 Come on over to the pellcorp discord server, here is the invite https://discord.com/invite/2uGDzyJ3WX
 
@@ -10,7 +12,7 @@ The **#simple-af-carto-wsl** channel is where you can ask your questions.
 
 You can also contact **Toggi/toggi05** on discord
 
-Before starting download ubuntu 24.04 and usbip for windows: [https://github.com/dorssel/usbipd-win/releases](https://github.com/dorssel/usbipd-win/releases)
+# Flashing
 
 - Plug Carto with USB to PC
 - Find out if your computer reads the usb:
