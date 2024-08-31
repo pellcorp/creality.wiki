@@ -42,7 +42,7 @@ Now you need to go back to Powershell as administrator and do what you did befor
 
 Go back to WSL to check if it worked with the command: `ls /dev/serial/by-id/`
 
-The device should now appear as usb-katapult_stm32(and numbers) indicating it had entered the** Katapult bootloader mode.**
+The device should now appear as usb-katapult_stm32(and numbers) indicating it had entered the **Katapult bootloader mode.**
 
 ## Flashing the firmware:
 
