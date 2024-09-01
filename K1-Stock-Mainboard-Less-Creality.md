@@ -62,7 +62,7 @@ The configuration assumes you are using a V2 probe with this mount https://www.p
 
 If you need more help with physically mounting microprobe, you can take a look at: https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2#cable--connectors
 
-**IMPORTANT:** Any information other than physically mounting the probe in these guide should be ignored as its specific to helper script installations and is not compatible.
+**IMPORTANT:** Any information other than physically mounting the probe in the BIQU-MicroProbe-V2 guide should be ignored as its specific to helper script installations and is not compatible with this guide.
 
 ## BLTouch, 3dtouch or Crtouch
 
@@ -70,7 +70,7 @@ The configuration assumes you are using this mount: https://www.printables.com/m
 
 If you need more help with physically mounting microprobe, you can take a look at: https://github.com/pellcorp/creality/wiki/K1-Bltouch#what-hardware-do-i-need
 
-**IMPORTANT:** Any information other than physically mounting the probe in these guide should be ignored as its specific to helper script installations and is not compatible.
+**IMPORTANT:** Any information other than physically mounting the probe in the K1-bltoucu guide should be ignored as its specific to helper script installations and is not compatible with this guide! 
 
 **IMPORTANT:** The configuration file assumes a bltouch is mounted on the back of the tool head.   If you have a Crtouch or are mounting your bltouch or 3dtouch using a different model, you must make additional changes to the bltouch-k1.cfg or bltouch-k1m.cfg files before trying to home your printer.
 
