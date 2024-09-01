@@ -281,7 +281,7 @@ It is a good idea to heat the nozzle to 150c for this step first!
 
 1. Home X Y (G28 X Y)
 2. Heat Nozzle to 150c (so that any filament can be removed from nozzle)
-3. Centre nozzle over bed
+3. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
 4. Using Force Move, move your bed plate 2-3 mm away from the nozzle 
 5. Run `CARTOGRAPHER_TOUCH METHOD=manual`
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
@@ -293,7 +293,7 @@ After the save config you have todo the CARTOGRAPHER_THRESHOLD_SCAN
 is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
 
 1. Home All (`G28`)
-2. Centre nozzle over bed
+2. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
 3. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
 4. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=400 MAX=3500 STEP=100 VERIFY_SAMPLES=50 TARGET=0.08`
 Upon completion *`SAVE_CONFIG`*
@@ -373,15 +373,15 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 
 **Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
 
-1. Position the nozzle to the middle of the bed
-2. Force move your printer so that that eddy is about 20mm above the bed
-3. Centre nozzle over bed again
+1. Home XY (G28 X Y)
+2. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
+3. Force move your printer so that that eddy is about 20mm above the bed
 4. With Eddy ~20mm above bed, run `LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy`
 5. Move bed closer to nozzle (this makes life easier when calibrating z offset)
 6. Run SAVE_CONFIG
 
 7. Home X and Y (`G28 X Y`)
-8. Centre nozzle over bed again
+8. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
 9. Run `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy` (Triggers manual z offset calibration - paper test)
 10. Use the z-offset prompt from fluidd/mainsail to do paper test calibration.
 11. Run SAVE_CONFIG
