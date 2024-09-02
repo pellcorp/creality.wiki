@@ -1,3 +1,5 @@
+**I AM NOT RESPONSIBLE FOR DAMAGE TO YOUR CARTOGRAPHER - INSTALLING FIRMWARE IS A RISK**
+
 # Requirements
 
 It is assumed you are using WSL 2 and Ubuntu 24.04
