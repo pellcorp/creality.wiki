@@ -1,4 +1,4 @@
-This must be done on a Rpi or Linux Desktop!  This is extremely unlikely to work if you try to do it from WSL!!!
+**This must be done on a Rpi or Linux Desktop!  This is very unlikely to work if you try to do it from WSL**
 
 **THIS IS A RISKY OPERATION YOU COULD EASILY BRICK YOUR CARTO**
 
