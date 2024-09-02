@@ -1,4 +1,4 @@
-**I AM NOT RESPONSIBLE FOR DAMAGE TO YOUR CARTOGRAPHER - INSTALLING FIRMWARE IS A RISK**
+**Installing firmware onto your cartographer is not supported by cartographer3d.com, and I don't use windows, so I cannot even test these instructions.  They were provided by Toggi and not verified by me.  I cannot be held responsible for any issues you may encounter, I provided these instructions without any guarantee they will work or won't brick your bootloader.  Using a linux computer to flash your cartographer is strongly encouraged.**
 
 # Requirements
 
