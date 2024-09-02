@@ -20,7 +20,7 @@ sudo apt-get install virtualenv python3-dev python3-pip libffi-dev build-essenti
 ## Clone Klipper and Cartographer Repos
 
 ```
-mkdir $HOME/carto
+mkdir -p $HOME/carto
 git clone "https://github.com/Klipper3d/klipper" $HOME/carto/klipper
 git clone "https://github.com/Cartographer3D/cartographer-klipper.git" $HOME/carto/cartographer-klipper
 ```
