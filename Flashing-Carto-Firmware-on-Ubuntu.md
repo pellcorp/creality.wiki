@@ -1,4 +1,4 @@
-**This must be done on a Rpi or Linux Desktop!  This also works perfectly fine via Live USB Session!
+This also works perfectly fine via a Live USB Session!
 
 **THIS IS A RISKY OPERATION YOU COULD EASILY BRICK YOUR CARTO**
 
