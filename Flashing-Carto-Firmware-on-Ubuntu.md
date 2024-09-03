@@ -1,10 +1,14 @@
-This also works perfectly fine via a Live USB Session!
-
 **THIS IS A RISKY OPERATION YOU COULD EASILY BRICK YOUR CARTO**
 
 **IMPORTANT:** Do not follow these instructions unless you have a USB V3 Carto!!!!!!
 
 **IMPORTANT:** K1 Max Users, if you are using the USB to JST connector that came with your Carto, you might need to adjust the pins on the cable to work with a right angle or stock mount!!!!
+
+# Creating a Live USB Key
+
+If you do not have a Raspberry PI or an Linux Desktop or Server machine, you can create a live USB and boot into that, the following instructions work fine on a Usb Key, just make sure the USB is at least 8GB in size to allow for installing the packages we need and cloning klipper and cartographer-klipper.
+
+https://ubuntu.com/tutorials/try-ubuntu-before-you-install#1-getting-started
 
 # Flashing firmware on Ubuntu
 
