@@ -8,13 +8,13 @@ If you do not have a Raspberry PI or an Linux Desktop or Server machine, you can
 
 https://ubuntu.com/tutorials/try-ubuntu-before-you-install#1-getting-started
 
-# Flashing firmware on Ubuntu
-
-## Install some deps on Ubuntu 
+# Install some deps on Ubuntu 
 
 ```
 sudo apt-get install build-essential git libusb-1.0.0-dev pkg-config
 ```
+
+# Flashing
 
 ## Connecting in BOOTSEL mode
 
