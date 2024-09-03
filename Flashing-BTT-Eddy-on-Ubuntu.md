@@ -13,7 +13,7 @@ https://ubuntu.com/tutorials/try-ubuntu-before-you-install#1-getting-started
 ## Install some deps on Ubuntu 
 
 ```
-sudo apt-get install build-essential git
+sudo apt-get install build-essential git libusb-1.0.0-dev pkg-config
 ```
 
 ## Connecting in BOOTSEL mode
