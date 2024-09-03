@@ -30,7 +30,7 @@ virtualenv --system-site-packages $HOME/klippy-env
 $HOME/klippy-env/bin/pip3 install -r $HOME/klipper/scripts/klippy-requirements.txt
 ```
 
-# Flashing Survey
+# Flashing Carto Touch V5.0.0 Firmware
 
 ## Enable Bootloader
 
@@ -60,7 +60,7 @@ sudo $HOME/klippy-env/bin/python $HOME/carto/klipper/lib/canboot/flash_can.py -f
 
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
 
-# Restoring V4.0.0 Firmware
+# Flashing Carto Scan V4.0.0 Firmware
 
 ## Enable Bootloader
 
