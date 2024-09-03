@@ -385,8 +385,8 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 7. Home X and Y (`G28 X Y`)
 8. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
 9. Run `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy` (Triggers manual z offset calibration - paper test)
-10. Use the z-offset prompt from fluidd/mainsail to do paper test calibration.
-11. Run SAVE_CONFIG
+Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
+Upon completion *`SAVE_CONFIG`*
 
 You can now run your first bed mesh:
 `BED_MESH_CALIBRATE`
