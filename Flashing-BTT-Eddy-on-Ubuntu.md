@@ -2,7 +2,7 @@
 
 It is really important that you update the firmware on your eddy before doing an installation, otherwise the serial config will be wrong.
 
-Creating a Live USB Key
+# Creating a Live USB Key
 
 If you do not have a Raspberry PI or an Linux Desktop or Server machine, you can create a live USB and boot into that, the following instructions work fine on a Usb Key, just make sure the USB is at least 8GB in size to allow for installing the packages we need and cloning klipper.
 
