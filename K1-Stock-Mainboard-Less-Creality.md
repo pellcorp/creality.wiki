@@ -56,6 +56,8 @@ This guide assumes you have a K1, K1C or K1 Max and you are running stock creali
 
 There is an assumption that you are using a slicer like OrcaSlicer and Machine G-code like:
 
+![image](https://github.com/user-attachments/assets/94a54935-6a30-411c-8b8c-3b54b4e9d3bc)
+
 **Machine start G-code**
 ```
 M104 S0 ; Stops OrcaSlicer from sending temp waits separately
