@@ -12,10 +12,6 @@ https://ubuntu.com/tutorials/try-ubuntu-before-you-install#1-getting-started
 
 # Flashing firmware on Ubuntu
 
-I have plans to verify that firmware.sh can work from a Ubuntu Desktop without klipper installed, but I have not had a chance to verify this yet
-
-https://docs.cartographer3d.com/cartographer-probe/firmware/firmware-updating/via-katapult/usb-flash
-
 ## Install some deps on Ubuntu 
 
 ```
