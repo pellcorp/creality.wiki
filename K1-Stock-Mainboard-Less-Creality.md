@@ -375,9 +375,9 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 
 1. Home XY (G28 X Y)
 2. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
-3. Force move your printer so that that eddy is about 20mm above the bed
-4. With Eddy ~20mm above bed, run `LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy`
-5. Move bed closer to nozzle (this makes life easier when calibrating z offset)
+3. Use FORCE MOVE to move your printer so that that eddy is about 20mm above the bed
+4. Run `LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy`
+5. Use FORCE MOVE to move bed closer to nozzle, approx 3mm as this makes life easier when calibrating z offset
 6. Run SAVE_CONFIG
 
 7. Home X and Y (`G28 X Y`)
