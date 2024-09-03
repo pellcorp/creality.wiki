@@ -125,6 +125,8 @@ The installation can only be performed on a printer which has been rooted and ss
 You need root access, if you are not already root, then follow this guide
 https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
 
+## Factory Reset 
+
 You **must** do a factory reset before running the installer.sh.   Follow these steps to do a factory reset, which retains root access and skips the startup calibration checks:
 
 ```
