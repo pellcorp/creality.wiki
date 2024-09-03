@@ -10,37 +10,34 @@ If you do not have a Raspberry PI or an Linux Desktop or Server machine, you can
 
 https://ubuntu.com/tutorials/try-ubuntu-before-you-install#1-getting-started
 
-# Flashing firmware on Ubuntu
-
-## Install some deps on Ubuntu 
+# Install some deps on Ubuntu 
 
 ```
 sudo apt-get install virtualenv python3-dev python3-pip libffi-dev build-essential git
 ```
-## Clone Klipper and Cartographer Repos
+
+# Clone Klipper and Cartographer Repos
 
 ```
-mkdir -p $HOME/carto
-git clone "https://github.com/Klipper3d/klipper" $HOME/carto/klipper
-git clone "https://github.com/Cartographer3D/cartographer-klipper.git" $HOME/carto/cartographer-klipper
+git clone "https://github.com/Klipper3d/klipper" $HOME/klipper
+git clone "https://github.com/Cartographer3D/cartographer-klipper.git" $HOME/cartographer-klipper
 ```
 
-## Setup Klipper Virtual Env
+# Setup Klipper Virtual Env
 
 ```
-mkdir -p $HOME/carto
-virtualenv --system-site-packages $HOME/carto/klippy-env
-$HOME/carto/klippy-env/bin/pip3 install -r $HOME/carto/klipper/scripts/klippy-requirements.txt
+virtualenv --system-site-packages $HOME/klippy-env
+$HOME/klippy-env/bin/pip3 install -r $HOME/klipper/scripts/klippy-requirements.txt
 ```
 
-## Flashing Survey
+# Flashing Survey
 
-### Enable Bootloader
+## Enable Bootloader
 
 ```
 CARTO_DEV=$(ls /dev/serial/by-id/usb-Cartographer*)
-cd $HOME/carto/klipper/scripts
-sudo $HOME/carto/klippy-env/bin/python -c "import flash_usb as u; u.enter_bootloader('$CARTO_DEV')"
+cd $HOME/klipper/scripts
+sudo $HOME/klippy-env/bin/python -c "import flash_usb as u; u.enter_bootloader('$CARTO_DEV')"
 ```
 
 You should see a message like:
@@ -53,26 +50,24 @@ Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F4330425
 **Note:** If your carto does show up in /dev/serial but won't enter bootloader mode, you will need to fix this with DFU, see
 https://docs.cartographer3d.com/cartographer-probe/firmware/broken-katapult-bootloader
 
-### Flashing
+## Flashing
 
 ```
-cd $HOME/carto/cartographer-klipper/firmware/v2-v3/survey/
+cd $HOME/cartographer-klipper/firmware/v2-v3/survey/
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/carto/klippy-env/bin/python $HOME/carto/klipper/lib/canboot/flash_can.py -f Survey_Cartographer_USB_8kib_offset.bin -d $CATAPULT_DEV
+sudo $HOME/klippy-env/bin/python $HOME/carto/klipper/lib/canboot/flash_can.py -f Survey_Cartographer_USB_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
 
-## Restoring V4.0.0 Firmware
+# Restoring V4.0.0 Firmware
 
-## Flashing
-
-### Enable Bootloader
+## Enable Bootloader
 
 ```
 CARTO_DEV=$(ls /dev/serial/by-id/usb-Cartographer*)
-cd $HOME/carto/klipper/scripts
-sudo $HOME/carto/klippy-env/bin/python -c "import flash_usb as u; u.enter_bootloader('$CARTO_DEV')"
+cd $HOME/klipper/scripts
+sudo $HOME/klippy-env/bin/python -c "import flash_usb as u; u.enter_bootloader('$CARTO_DEV')"
 ```
 
 You should see a message like:
@@ -83,12 +78,12 @@ Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F4330425
 
 **Note:** If the carto does not enter bootloader mode, it is possible you forgot to use sudo!
 
-### Flashing
+## Flashing
 
 ```
-cd $HOME/carto/cartographer-klipper/firmware/v2-v3/
+cd $HOME/cartographer-klipper/firmware/v2-v3/
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/carto/klippy-env/bin/python $HOME/carto/klipper/lib/canboot/flash_can.py -f Cartographer_USB_4_0_0_8kib_offset.bin -d $CATAPULT_DEV
+sudo $HOME/klippy-env/bin/python $HOME/carto/klipper/lib/canboot/flash_can.py -f Cartographer_USB_4_0_0_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
