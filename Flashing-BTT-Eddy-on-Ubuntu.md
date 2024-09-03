@@ -1,10 +1,24 @@
-It is really important that you update the firmware on your eddy before doing an installation, otherwise the serial config will be wrong
+**THIS IS A RISKY OPERATION YOU COULD EASILY BRICK YOUR BTT EDDY**
 
-For the moment this step needs to be done on a PC.  In the future, I hope to make it possible to flash the firmware directly from the K1.
+It is really important that you update the firmware on your eddy before doing an installation, otherwise the serial config will be wrong.
+
+Creating a Live USB Key
+
+If you do not have a Raspberry PI or an Linux Desktop or Server machine, you can create a live USB and boot into that, the following instructions work fine on a Usb Key, just make sure the USB is at least 8GB in size to allow for installing the packages we need and cloning klipper.
+
+https://ubuntu.com/tutorials/try-ubuntu-before-you-install#1-getting-started
+
+# Flashing firmware on Ubuntu
+
+## Install some deps on Ubuntu 
+
+```
+sudo apt-get install build-essential git
+```
 
 ## Connecting in BOOTSEL mode
 
-So you need to connect your btt eddy to your computer in BOOTSEL mode, you do this by disconnecting the eddy usb, and then push and hold boot button on Eddy (Its next to where the cable plugs in) and at the same time, plug in the cable to your computer.
+You need to connect your btt eddy to your computer in BOOTSEL mode, you do this by disconnecting the eddy usb, and then push and hold boot button on Eddy (It's next to where the cable plugs in) and at the same time, plug in the cable to your computer.
 
 You know its correct if you run an `lsusb` and see:
 ![image](https://github.com/user-attachments/assets/a7c9a83b-b108-4529-94c0-8c0106f9275f)
@@ -24,16 +38,19 @@ make
 cd -
 ```
 
-**Note:** If make fails you need to install `build-essential` package:
+**Note:** If make fails you forgot to install `build-essential` package:
 
 ```
 sudo apt-get install build-essential
 ```
+
 Then try the make again
 
 Then we need to do the actual flashing:
+
 ```
 cd klipper
 sudo python3 ./scripts/flash_usb.py -t rp2040 -d 2e8a:0003 fw/K1/btteddy.uf2
 ```
+
 **Note:** We are not compiling new firmware, just flashing the firmware I have already prepared.
