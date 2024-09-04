@@ -406,6 +406,13 @@ https://github.com/bigtreetech/Eddy?tab=readme-ov-file#sometimes-i-get-error-dur
 
 At least PID tuning (bed and extruder) and input shaping is required for acceptable printing.  If you try and print after running the installer.sh and a power cycle but before any calibration you will most likely have horrendous quality, the worst you have ever seen on the k1.   After PID tuning and input shaping you should see the same kind of quality as you get with stock k1 + input shaper fix.
 
+## Axis Twist Compensation
+
+Any probe mounted with a y offset can often benefit from doing axis twist compensation.  So bltouch, carto and btt eddy probes using the
+recommended mounts can benefit.
+
+https://www.klipper3d.org/Axis_Twist_Compensation.html
+
 ### Pid Tuning
 
 https://www.klipper3d.org/Config_checks.html?h=pid#calibrate-pid-settings
