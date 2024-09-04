@@ -397,6 +397,11 @@ TODO - additional details about z-offset etc
 
 **Source:** https://github.com/bigtreetech/Eddy
 
+### Error during homing z: Eddy current sensor error
+
+You might need to adjust your `reg_drive_current`, for more details:
+https://github.com/bigtreetech/Eddy?tab=readme-ov-file#sometimes-i-get-error-during-homing-probe-eddy-current-sensor-error
+
 ## Tuning
 
 At least PID tuning (bed and extruder) and input shaping is required for acceptable printing.  If you try and print after running the installer.sh and a power cycle but before any calibration you will most likely have horrendous quality, the worst you have ever seen on the k1.   After PID tuning and input shaping you should see the same kind of quality as you get with stock k1 + input shaper fix.
