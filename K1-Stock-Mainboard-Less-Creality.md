@@ -161,7 +161,7 @@ cd /usr/data/pellcorp && git remote set-url origin https://github.com/pellcorp/c
 
 ## Config Overrides
 
-If you have pellcorp-overrides in github but not stored locally, [you need to recreate the /usr/data/pellcorp-overrides directory](#create-local-repo) before running the installer.sh!
+If you have pellcorp-overrides in github but not stored locally, [you need to recreate the /usr/data/pellcorp-overrides directory](Configuration-Overrides#create-local-repo) before running the installer.sh!
 
 ## Run the installer
 
