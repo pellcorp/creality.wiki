@@ -435,9 +435,13 @@ You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `
 
 ## Other Calibrations
 
+**Note:** The default value for pressure advance is set to: `0.04`
+
 Refer to https://github.com/SoftFever/OrcaSlicer/wiki/Calibration for more calibrations
 
-Note the default value for pressure advance is set to: `0.04`
+
+This is an excellent resource for all things 3d print tuning:
+https://ellis3dp.com/Print-Tuning-Guide/
 
 ## Moonraker Timelapse
 
