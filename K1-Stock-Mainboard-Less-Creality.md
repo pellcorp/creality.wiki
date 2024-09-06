@@ -231,15 +231,30 @@ You should use something like the [Paper Test Method](https://www.klipper3d.org/
 
 The default z-offset for Microprobe is 0, so your prints won't stick without doing this step.
 
-## BLTouch, 3dTouch and CrTouch Z offset
+## BLTouch, 3dTouch and CrTouch
+
+### Z-Offset
+
+Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
+Upon completion *`SAVE_CONFIG`*
 
 For the bltouch/3dtouch/crtouch it is **extremely** important to do the PROBE_CALIBRATE step to configure your z-offset, regardless of what model you have used to mount the probe!
 
 ![image](https://github.com/user-attachments/assets/47415841-f915-4767-a971-01811164ee79)
 
-You should use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for this z-offset calibration.
-
 The default z-offset for BLTouch, 3dTouch and CrTouch is 0, so your prints won't stick without doing this step.
+
+### Axis Twist Compensation
+
+Next it is highly recommended to perform axis twist compensation calibration before doing anything else, this will affect the quality of
+your bed mesh, so best to do it before.
+
+1. Home All (`G28`)
+2. Run `AXIS_TWIST_COMPENSATION_CALIBRATE`
+The calibration wizard will prompt you to measure the probe Z offset at a few points along the bed
+Upon completion *`SAVE_CONFIG`*
+
+**Source:** https://www.klipper3d.org/Axis_Twist_Compensation.html
 
 ## Carto Touch
 
@@ -314,6 +329,18 @@ Upon completion *`SAVE_CONFIG`*
 
 **Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
 
+### Axis Twist Compensation
+
+Next it is highly recommended to perform axis twist compensation calibration before doing anything else, this will affect the quality of
+your bed mesh, so best to do it before.
+
+1. Home All (`G28`)
+2. Run `AXIS_TWIST_COMPENSATION_CALIBRATE`
+The calibration wizard will prompt you to measure the probe Z offset at a few points along the bed
+Upon completion *`SAVE_CONFIG`*
+
+**Source:** https://www.klipper3d.org/Axis_Twist_Compensation.html
+
 ### First Print
 
 For this first print you can go and do the tuning first (PID Tuning, etc) or you can go ahead and optimise your scanner_touch_z_offset using baby stepping, as documented here: https://docs.cartographer3d.com/cartographer-probe/survey-touch#first-print
@@ -367,6 +394,20 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 
 3. If you have verified that your Z endstop is functioning correctly, please home all. If the nozzle crashes please e-stop the printer and re-try from step 1.
 
+### Axis Twist Compensation
+
+Next it is highly recommended to perform axis twist compensation calibration before doing anything else, this will affect the quality of
+your bed mesh, so best to do it before.
+
+1. Home All (`G28`)
+2. Run `AXIS_TWIST_COMPENSATION_CALIBRATE`
+The calibration wizard will prompt you to measure the probe Z offset at a few points along the bed
+Upon completion *`SAVE_CONFIG`*
+
+**Source:** https://www.klipper3d.org/Axis_Twist_Compensation.html
+
+### Bed Mesh Calibration
+
 4. You may now run **`BED_MESH_CALIBRATE`** to produce your first mesh! Save this one complete, make any tramming adjustments you require to make the bed flat. 
 
 **Source:** https://github.com/K1-Klipper/cartographer-klipper/blob/master/README.md
@@ -388,7 +429,17 @@ If your Z endstop is `OPEN` you are safe to continue however if it is `TRIGGERED
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
-You can now run your first bed mesh:
+Next it is highly recommended to perform axis twist compensation calibration before doing anything else, this will affect the quality of
+your bed mesh, so best to do it before.
+
+1. Home All (`G28`)
+2. Run `AXIS_TWIST_COMPENSATION_CALIBRATE`
+The calibration wizard will prompt you to measure the probe Z offset at a few points along the bed
+Upon completion *`SAVE_CONFIG`*
+
+**Source:** https://www.klipper3d.org/Axis_Twist_Compensation.html
+
+Now you can now run your first bed mesh:
 `BED_MESH_CALIBRATE`
 
 TODO - additional details about z-offset etc
@@ -405,13 +456,6 @@ https://github.com/bigtreetech/Eddy?tab=readme-ov-file#sometimes-i-get-error-dur
 ## Tuning
 
 At least PID tuning (bed and extruder) and input shaping is required for acceptable printing.  If you try and print after running the installer.sh and a power cycle but before any calibration you will most likely have horrendous quality, the worst you have ever seen on the k1.   After PID tuning and input shaping you should see the same kind of quality as you get with stock k1 + input shaper fix.
-
-## Axis Twist Compensation
-
-Any probe mounted with a y offset can often benefit from doing axis twist compensation.  So bltouch, carto and btt eddy probes using the
-recommended mounts can benefit.
-
-https://www.klipper3d.org/Axis_Twist_Compensation.html
 
 ### Pid Tuning
 
