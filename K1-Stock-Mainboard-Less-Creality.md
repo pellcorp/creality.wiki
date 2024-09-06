@@ -414,7 +414,7 @@ Upon completion *`SAVE_CONFIG`*
 
 ## BTT Eddy
 
-**Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
+### Calibration
 
 1. Home XY (G28 X Y)
 2. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
@@ -429,6 +429,10 @@ Upon completion *`SAVE_CONFIG`*
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
+**Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
+
+### Axis Twist Compensation
+
 Next it is highly recommended to perform axis twist compensation calibration before doing anything else, this will affect the quality of
 your bed mesh, so best to do it before.
 
@@ -439,13 +443,12 @@ Upon completion *`SAVE_CONFIG`*
 
 **Source:** https://www.klipper3d.org/Axis_Twist_Compensation.html
 
+### Bed Mesh
+
 Now you can now run your first bed mesh:
 `BED_MESH_CALIBRATE`
 
-TODO - additional details about z-offset etc
-
 **Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
-
 **Source:** https://github.com/bigtreetech/Eddy
 
 ### Error during homing z: Eddy current sensor error
