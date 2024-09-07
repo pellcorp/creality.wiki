@@ -89,6 +89,8 @@ sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/
 
 # Flashing K1 Carto Touch V5.0.0 Firmware
 
+This firmware is experimental and provided by Richard from Cartographer3d.com for testing specifically on the K1, K1M and K1C.
+
 ## Enable Bootloader
 
 ```
