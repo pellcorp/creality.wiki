@@ -29,6 +29,38 @@ virtualenv --system-site-packages $HOME/klippy-env
 $HOME/klippy-env/bin/pip3 install -r $HOME/klipper/scripts/klippy-requirements.txt
 ```
 
+# Flashing K1 Carto Touch V5.0.0 Firmware
+
+This firmware is provided by Richard from Cartographer3d.com for testing specifically on the K1, K1M and K1C, it is recommended to use this firmware over the official Survey Firmware on K1, K1M and K1C to avoid stuttering for bed meshes.
+
+## Enable Bootloader
+
+```
+CARTO_DEV=$(ls /dev/serial/by-id/usb-Cartographer*)
+cd $HOME/klipper/scripts
+sudo $HOME/klippy-env/bin/python -c "import flash_usb as u; u.enter_bootloader('$CARTO_DEV')"
+```
+
+You should see a message like:
+
+```
+Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F43304253373820-if00
+```
+**Note:** If the carto does not enter bootloader mode, it is possible you forgot to use sudo!
+
+**Note:** If your carto does show up in /dev/serial but won't enter bootloader mode, you will need to fix this with DFU, see
+https://docs.cartographer3d.com/cartographer-probe/firmware/broken-katapult-bootloader
+
+## Flashing
+
+```
+wget https://github.com/pellcorp/creality/raw/main/k1/firmware/K1_Carto_Touch_USB_8kib_offset.bin -O /tmp/K1_Carto_Touch_USB_8kib_offset.bin
+CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
+sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/K1_Carto_Touch_USB_8kib_offset.bin -d $CATAPULT_DEV
+```
+
+**Note:** If the carto does not flash, it is possible you forgot to use sudo!
+
 # Flashing Carto Touch V5.0.0 Firmware
 
 ## Enable Bootloader
@@ -83,38 +115,6 @@ Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F4330425
 wget https://github.com/Cartographer3D/cartographer-klipper/raw/master/firmware/v2-v3/Cartographer_USB_4_0_0_8kib_offset.bin -O /tmp/Cartographer_USB_4_0_0_8kib_offset.bin
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
 sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/Cartographer_USB_4_0_0_8kib_offset.bin -d $CATAPULT_DEV
-```
-
-**Note:** If the carto does not flash, it is possible you forgot to use sudo!
-
-# Flashing K1 Carto Touch V5.0.0 Firmware
-
-This firmware is experimental and provided by Richard from Cartographer3d.com for testing specifically on the K1, K1M and K1C.
-
-## Enable Bootloader
-
-```
-CARTO_DEV=$(ls /dev/serial/by-id/usb-Cartographer*)
-cd $HOME/klipper/scripts
-sudo $HOME/klippy-env/bin/python -c "import flash_usb as u; u.enter_bootloader('$CARTO_DEV')"
-```
-
-You should see a message like:
-
-```
-Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F43304253373820-if00
-```
-**Note:** If the carto does not enter bootloader mode, it is possible you forgot to use sudo!
-
-**Note:** If your carto does show up in /dev/serial but won't enter bootloader mode, you will need to fix this with DFU, see
-https://docs.cartographer3d.com/cartographer-probe/firmware/broken-katapult-bootloader
-
-## Flashing
-
-```
-wget https://github.com/pellcorp/creality/raw/main/k1/firmware/K1_Carto_Touch_USB_8kib_offset.bin -O /tmp/K1_Carto_Touch_USB_8kib_offset.bin
-CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/K1_Carto_Touch_USB_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
