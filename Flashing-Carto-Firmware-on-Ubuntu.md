@@ -31,7 +31,7 @@ $HOME/klippy-env/bin/pip3 install -r $HOME/klipper/scripts/klippy-requirements.t
 
 # Flashing K1 Carto Touch V5.0.0 Firmware
 
-This firmware is provided by Richard from Cartographer3d.com for testing specifically on the K1, K1M and K1C, it is recommended to use this firmware over the official Survey Firmware on K1, K1M and K1C to avoid stuttering for bed meshes.
+This firmware is provided by Richard from Cartographer3d.com for testing specifically on the K1, K1M and K1C, it is recommended to use this firmware over the official Survey Firmware on K1, K1M and K1C to avoid stuttering for bed meshes.  I am hosting this new firmware locally for now, but hopefully it will become available from cartographer-klipper soon.
 
 ## Enable Bootloader
 
@@ -62,6 +62,8 @@ sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
 
 # Flashing Carto Touch V5.0.0 Firmware
+
+**WARNING:** This firmware causes serious stuttering when doing bed meshes on K1, K1M and K1C, it is recommended to use the above K1 specific Carto Touch firmware instead.
 
 ## Enable Bootloader
 
