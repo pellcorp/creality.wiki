@@ -107,6 +107,9 @@ If you want to use cartotouch, you must have flashed your carto with the survey 
 
 I have put together a basic guide for this [here](https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu)
 
+It is really important you flash the K1 Specific Carto Touch firmware for best experience:
+https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu#flashing-k1-carto-touch-v500-firmware
+
 ## BTT Eddy
 
 The configuration assumes you are using this mount: https://www.printables.com/model/965667-wip-k1-btt-eddy-rear-mount-v4
