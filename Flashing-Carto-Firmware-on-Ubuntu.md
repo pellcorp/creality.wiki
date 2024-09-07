@@ -16,11 +16,10 @@ https://ubuntu.com/tutorials/try-ubuntu-before-you-install#1-getting-started
 sudo apt-get install virtualenv python3-dev python3-pip libffi-dev build-essential git
 ```
 
-# Clone Klipper and Cartographer Repos
+# Clone Klipper
 
 ```
 git clone "https://github.com/Klipper3d/klipper" $HOME/klipper
-git clone "https://github.com/Cartographer3D/cartographer-klipper.git" $HOME/cartographer-klipper
 ```
 
 # Setup Klipper Virtual Env
@@ -53,9 +52,9 @@ https://docs.cartographer3d.com/cartographer-probe/firmware/broken-katapult-boot
 ## Flashing
 
 ```
-cd $HOME/cartographer-klipper/firmware/v2-v3/survey/
+wget https://github.com/Cartographer3D/cartographer-klipper/raw/master/firmware/v2-v3/survey/Survey_Cartographer_USB_8kib_offset.bin -O /tmp/Survey_Cartographer_USB_8kib_offset.bin
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f Survey_Cartographer_USB_8kib_offset.bin -d $CATAPULT_DEV
+sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/Survey_Cartographer_USB_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
@@ -81,9 +80,39 @@ Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F4330425
 ## Flashing
 
 ```
-cd $HOME/cartographer-klipper/firmware/v2-v3/
+wget https://github.com/Cartographer3D/cartographer-klipper/raw/master/firmware/v2-v3/Cartographer_USB_4_0_0_8kib_offset.bin -O /tmp/Cartographer_USB_4_0_0_8kib_offset.bin
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f Cartographer_USB_4_0_0_8kib_offset.bin -d $CATAPULT_DEV
+sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/Cartographer_USB_4_0_0_8kib_offset.bin -d $CATAPULT_DEV
+```
+
+**Note:** If the carto does not flash, it is possible you forgot to use sudo!
+
+# Flashing K1 Carto Touch V5.0.0 Firmware
+
+## Enable Bootloader
+
+```
+CARTO_DEV=$(ls /dev/serial/by-id/usb-Cartographer*)
+cd $HOME/klipper/scripts
+sudo $HOME/klippy-env/bin/python -c "import flash_usb as u; u.enter_bootloader('$CARTO_DEV')"
+```
+
+You should see a message like:
+
+```
+Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F43304253373820-if00
+```
+**Note:** If the carto does not enter bootloader mode, it is possible you forgot to use sudo!
+
+**Note:** If your carto does show up in /dev/serial but won't enter bootloader mode, you will need to fix this with DFU, see
+https://docs.cartographer3d.com/cartographer-probe/firmware/broken-katapult-bootloader
+
+## Flashing
+
+```
+wget https://github.com/pellcorp/creality/raw/main/k1/firmware/K1_Carto_Touch_USB_8kib_offset.bin -O /tmp/K1_Carto_Touch_USB_8kib_offset.bin
+CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
+sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/K1_Carto_Touch_USB_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
