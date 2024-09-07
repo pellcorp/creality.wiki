@@ -258,6 +258,8 @@ Upon completion *`SAVE_CONFIG`*
 
 ## Carto Touch
 
+**Note:** I am unsure why but using the stock k1 board with carto touch is very unreliable, especially if you enable axis twist compensation and try to do bed meshes, I don't know the reason for this.
+
 **Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
 
 **IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
