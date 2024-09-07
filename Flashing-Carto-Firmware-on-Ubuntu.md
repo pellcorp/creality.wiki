@@ -61,6 +61,28 @@ CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
 sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/K1_Carto_Touch_USB_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
+You should see output this this:
+
+```
+Attempting to connect to bootloader
+CanBoot Connected
+Protocol Version: 1.0.0
+Block Size: 64 bytes
+Application Start: 0x8002000
+MCU type: stm32f042x6
+Flashing '/tmp/K1_Carto_Touch_USB_8kib_offset.bin'...
+
+[##################################################]
+
+Write complete: 22 pages
+Verifying (block count = 338)...
+
+[##################################################]
+
+Verification Complete: SHA = BB45B9575AC57FFF03CA5FE09186DB479E09BF53
+CAN Flash Success
+```
+
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
 
 # Flashing Carto Scan V4.0.0 Firmware
