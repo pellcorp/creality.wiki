@@ -55,7 +55,7 @@ https://docs.cartographer3d.com/cartographer-probe/firmware/broken-katapult-boot
 ```
 cd $HOME/cartographer-klipper/firmware/v2-v3/survey/
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/klippy-env/bin/python $HOME/carto/klipper/lib/canboot/flash_can.py -f Survey_Cartographer_USB_8kib_offset.bin -d $CATAPULT_DEV
+sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f Survey_Cartographer_USB_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
@@ -83,7 +83,7 @@ Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F4330425
 ```
 cd $HOME/cartographer-klipper/firmware/v2-v3/
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/klippy-env/bin/python $HOME/carto/klipper/lib/canboot/flash_can.py -f Cartographer_USB_4_0_0_8kib_offset.bin -d $CATAPULT_DEV
+sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f Cartographer_USB_4_0_0_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
