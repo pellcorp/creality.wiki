@@ -43,11 +43,15 @@ If the /usr/data/pellcorp-overrides is a git repo, calling the CONFIG_OVERRIDES 
 
 Create a new `pellcorp-overrides` repository on your github account:
 
-![image](https://github.com/pellcorp/creality/assets/274990/c3ee311f-df19-4173-89d1-efe26eae8a87)
+![image](https://github.com/user-attachments/assets/da29d1a0-33d3-4e5f-b6fb-b955ab01b9f5)
 
 **Note:** You don't actually have to call it pellcorp-overrides, you can call it whatever you want, but it should be a 
 repository dedicated to just doing backups for this project.   Currently config-overrides.sh --repo only supports a single
 configuration, hopefully soon I will add the ability to specify a branch so you can store multiple configurations in the same repository.
+
+**Important:** Set your new repository to be private unless you want to share settings with everyone else, or potentially sensitive
+information in the moonraker.conf, notifier.conf, etc.  Be really careful with using github keys in moonraker.conf update manager too, as these will be version controlled.   If possible put all your secrets in moonraker.secrets which is not saved to version control.
+
 
 ## Create a personal access token
 
