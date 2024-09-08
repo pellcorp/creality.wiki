@@ -80,3 +80,5 @@ export GITHUB_REPO=pellcorp-overrides
 ```
 
 If you want to setup the repository locally ignoring any local files in /usr/data/pellcorp-overrides, you can use the `--clean-repo` argument, instead of the `--repo` argument, which will rebase the local changes on top of the repo.
+
+**Note:** The `moonraker.secrets` file is not versioned controlled.
