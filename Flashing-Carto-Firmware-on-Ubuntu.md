@@ -85,6 +85,11 @@ CAN Flash Success
 
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
 
+When you reconnect your carto to your printer it should show a version `CARTOGRAPHER 5.0.0 K1`:
+
+![image](https://github.com/user-attachments/assets/a10c7dde-8af1-42c2-b740-679ca68e76cb)
+
+
 # Flashing Carto Scan V4.0.0 Firmware
 
 ## Enable Bootloader
