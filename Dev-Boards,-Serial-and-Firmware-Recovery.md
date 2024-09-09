@@ -38,3 +38,6 @@ https://github.com/Ingenic-community/Cloner/releases
 
 From https://github.com/Chinstrap777/Chinstrap-Creality-K1-Max-Repository?tab=readme-ov-file:
 - https://docs.google.com/presentation/d/1f6kJbMq7uSggC33zmIfcTPdG6r50PbbDut14u9vAcZA/edit#slide=id.g2c17ef9f2a4_0_36
+
+Also from Guilouz:
+https://guilouz.github.io/Creality-Helper-Script-Wiki/others/boards-layout-k1/
