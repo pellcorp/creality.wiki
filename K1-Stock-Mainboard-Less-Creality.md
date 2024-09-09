@@ -54,7 +54,7 @@ This guide assumes you have a K1, K1C or K1 Max and you are running stock creali
 
 # Slicer Settings
 
-**WARNING:** If you have used a cartographer with k1-klipper, please note that the `PRINT_START` macro specified in their docs **is not supported** by this project.   You **must** change your Slicer Start Print Machine G-Code as above!!!
+**WARNING:** If you have used a cartographer with k1-klipper, please note that the `PRINT_START` macro specified in their docs **is not supported** by this project.   You **must** change your Slicer Start Print Machine G-Code (see next)
 
 There is an assumption that you are using a slicer like OrcaSlicer and Machine G-code like:
 
