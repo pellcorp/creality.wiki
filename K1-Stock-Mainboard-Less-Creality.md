@@ -300,7 +300,7 @@ Restart klipper if you had to change the `serial` entry.
 It is a good idea to heat the nozzle to 150c for this step first!
 
 1. Home X Y (G28 X Y)
-2. Heat Nozzle to 150c (so that any filament can be removed from nozzle)
+2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
 3. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
 4. Using Force Move, move your bed plate 2-3 mm away from the nozzle 
 5. Run `CARTOGRAPHER_TOUCH METHOD=manual`
