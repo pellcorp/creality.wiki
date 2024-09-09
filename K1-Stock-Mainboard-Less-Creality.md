@@ -101,6 +101,8 @@ Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenY
 
 If you want a cable bracket for stock then grab it from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
 
+Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
+
 ### Cartotouch Firmware
 
 If you want to use cartotouch, you must have flashed your carto with the survey firmware **before** starting the installation!!!
@@ -115,6 +117,8 @@ https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu#flas
 The configuration assumes you are using this mount: https://www.printables.com/model/965667-wip-k1-btt-eddy-rear-mount-v4
 
 If you want a cable bracket for stock then grab ZIMZ excellent cable bracket from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
+
+Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
 
 It is assumed that you have flashed your eddy with the firmware from https://github.com/pellcorp/klipper/blob/master/fw/K1/btteddy.uf2
 **before** starting the installation!!!
@@ -218,7 +222,7 @@ Your printer MCU firmware was updated successfully.   If you still see the `MCU 
 
 ## Booty Gantry Bed Mesh changes
 
-If you are using the booty gantry and gantry mount, you will need to adjust the printer.cfg stepper configuration, and the bed mesh configuration in the `cartographer-k1.cfg` or `cartographer-k1m.cfg`, which you can find in the files section of Fluidd.
+If you are using the booty gantry and gantry mount, you will need to adjust the printer.cfg stepper configuration, and the bed mesh configuration in the `cartographer-k1.cfg` or `cartographer-k1m.cfg`.
 
 ## Microprobe
 
@@ -232,7 +236,7 @@ For the microprobe it is **extremely** important to do the PROBE_CALIBRATE step 
 
 You should use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for this z-offset calibration.
 
-The default z-offset for Microprobe is 0, so your prints won't stick without doing this step.
+**Note:** The default z-offset for Microprobe is 0, so your prints won't stick without doing this step.
 
 ## BLTouch, 3dTouch and CrTouch
 
@@ -245,7 +249,7 @@ For the bltouch/3dtouch/crtouch it is **extremely** important to do the PROBE_CA
 
 ![image](https://github.com/user-attachments/assets/47415841-f915-4767-a971-01811164ee79)
 
-The default z-offset for BLTouch, 3dTouch and CrTouch is 0, so your prints won't stick without doing this step.
+**Note:** The default z-offset for BLTouch, 3dTouch and CrTouch is 0, so your prints won't stick without doing this step.
 
 ### Axis Twist Compensation
 
