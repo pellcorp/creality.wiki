@@ -1,9 +1,11 @@
 # Configuration Overrides
 
-The `/usr/data/pellcorp-overrides` stores custom cfg and conf files as well as customisations you have made to some of the core config files such as printer.cfg.  The following core config files can have overrides saved for them:
+The `/usr/data/pellcorp-overrides` stores custom cfg and conf files as well as customisations you have made to some of the core config files such as printer.cfg.  
+
+The following core config files can have overrides saved for them, please note that except for printer.cfg and moonraker.conf no config files support adding and deleting sections, no support is provided to edit gcode_macro `gcode` values.   Except for printer.cfg and moonraker.conf  you also cannot add or delete values from existing sections, only change existing values.
 
 - printer.cfg
-- SENSORLESS_PARAMS variables in sensorless.cfg
+- sensorless.cfg
 - bltouch-k1.cfg
 - bltouch-k1m.cfg
 - microprobe-k1.cfg
@@ -16,16 +18,9 @@ The `/usr/data/pellcorp-overrides` stores custom cfg and conf files as well as c
 - btteddy-k1m.cfg
 - KAMP_Settings.cfg
 - moonraker.conf
-
-Please note the following files can not have customisations saved:
-
 - start_end.cfg
-- guppyscreen.cfg
 - useful_macros.cfg
 - fan_control.cfg
-- Any config other than SENSORLESS_PARAMS variables in sensorless.cfg
-
-You cannot override any core gcode macros or the macros in sensorless.cfg.   In addition Config Overrides will ignore the deletion of any section that is not an include.
 
 When you factory reset your printer or use the `--update` or `--reinstall` options to the installer.sh, your customisations are overriden, to avoid this being a problem there is a CONFIG_OVERRIDES macro which can be used to save these customisations so that they can be automatically reapplied the next time you have to factory reset or run an `--update` or `--reinstall`.   You can also save this stuff to a pellcorp-overrides repository on github.
 
