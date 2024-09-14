@@ -34,8 +34,6 @@ The installation script will perform the following steps:
 - Install Guppyscreen
 - Setup bltouch/crtouch/3dtouch, Microprobe, Cartographer/Cartotouch or Btt Eddy
 
-**Note:** For cartographer and cartotouch, the installer will use the pellcorp/k1-carto-klipper klipper fork.  For all other probes the installer will use the pellcorp/klipper klipper fork.   The pellcorp/k1-carto-klipper fork is based on the k1-carto branch from https://github.com/K1-Klipper/klipper.
-
 Support for the following additional software:
 - OctoEverywhere
 - OctoApp
