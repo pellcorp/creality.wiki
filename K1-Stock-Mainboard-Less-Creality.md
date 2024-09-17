@@ -15,7 +15,7 @@ This project supports the following probes:
 
 - Microprobe
 - BLTouch, 3dTouch, CrTouch
-- Cartographer - Carto Touch and Carto Scan (old style)
+- Cartographer - Carto Touch (aka Survey Touch) and Carto Scan (old style)
 - BTT Eddy
 
 The installation script will perform the following steps:
@@ -90,7 +90,7 @@ If you need more help with physically mounting microprobe, you can take a look a
 
 **IMPORTANT:** The configuration file assumes a bltouch is mounted on the back of the tool head.   If you have a Crtouch or are mounting your bltouch or 3dtouch using a different model, you must make additional changes to the bltouch-k1.cfg or bltouch-k1m.cfg files before trying to home your printer.
 
-## Cartographer and Carto Touch
+## Cartographer and Carto Touch (aka Survey Touch)
 
 The configuration assumes you are using the D3vil Design mount, models for which can be found here:
 https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
