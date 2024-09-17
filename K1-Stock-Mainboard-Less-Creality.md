@@ -105,6 +105,9 @@ Alternatively you could try this: https://www.printables.com/model/893452-cartog
 
 If you want to use cartotouch, you must have flashed your carto with the survey firmware **before** starting the installation!!!
 
+You must have the `5.0.0 K1` scanner firmware:
+![image](https://github.com/user-attachments/assets/0967087c-c874-4e74-94b6-8b8b77dc622c)
+
 I have put together a basic guide for this [here](https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu)
 
 It is really important you flash the K1 Specific Carto Touch firmware for best experience:
