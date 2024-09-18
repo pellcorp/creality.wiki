@@ -492,6 +492,8 @@ There is no default configuration for input shaping so it is essentially disable
 
 You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `SAVE CONFIG` at the end, to choose the automatically selected shaper config, be aware though that the shaper chosen might be sub-optimal due to a slight difference in vibrations between two options.  So you should probably review the output and potentially choose an alternative if it gives you higher recommended max acceleration for minimal increase in vibration.
 
+https://www.klipper3d.org/Measuring_Resonances.html#input-shaper-auto-calibration
+
 ## Other Calibrations
 
 **Note:** The default value for pressure advance is set to: `0.04`
