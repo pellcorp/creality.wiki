@@ -307,7 +307,7 @@ It is a good idea to heat the nozzle to 150c for this step first!
 1. Home X Y (G28 X Y)
 2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
 3. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
-4. Using Force Move, move your bed plate 2-3 mm away from the nozzle 
+4. Enable Force Move (via the button in the UI) and move your bed plate 2-3 mm away from the nozzle 
 5. Run `CARTOGRAPHER_TOUCH METHOD=manual`
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
@@ -430,9 +430,9 @@ Upon completion *`SAVE_CONFIG`*
 
 1. Home XY (G28 X Y)
 2. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
-3. Use FORCE MOVE to move your printer so that that eddy is about 20mm above the bed
+3. Enable Force Move (via the button in the UI) to move your printer so that that eddy is about 20mm above the bed
 4. Run `LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy`
-5. Use FORCE MOVE to move bed closer to nozzle, less than 2-3mm as this makes life easier when calibrating z offset
+5. Enable Force Move (via the button in the UI) to move bed closer to nozzle, less than 2-3mm as this makes life easier when calibrating z offset
 6. Run SAVE_CONFIG
 
 7. Home X and Y (`G28 X Y`)
