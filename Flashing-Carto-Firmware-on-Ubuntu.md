@@ -15,6 +15,7 @@ https://ubuntu.com/tutorials/try-ubuntu-before-you-install#1-getting-started
 # Install some deps on Ubuntu 
 
 ```
+sudo apt-get update
 sudo apt-get install virtualenv python3-dev python3-pip libffi-dev build-essential git
 ```
 
