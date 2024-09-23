@@ -27,10 +27,13 @@ https://biqu.equipment/products/microprobe-v1-0-for-b1-printers-h2-extruders-end
 
 It is not important which MicroProbe package you purchase. The provided mounting kits cannot be used on the K1 series of printers. Please note that the package usually does not include the 150mm cable listed as part of the delivery, with the correct connectors needed for the K1 installation.
 
-## Brackets, firmware, manual
+## Brackets
 
-- Mr. Ferro's [side mount](https://www.printables.com/model/860045-microprobe-v2-adapter-for-k1-series) that fits in the LIDAR mount points - recommended.
-- Chinstrap's [mount](https://raw.githubusercontent.com/pellcorp/creality/main/guide/model/Chinstrap_BTT_Microprobe_Adapter_for_Bootycalljones_Linear_Rail_Gantry_v1.1.step) for Bootycalljones Linear Rail Gantry v1.1
+- Pellcorp [side mount](https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix) that fits in the LIDAR mount points - recommended.
+- Booty Linear Rail Gantry Mount - https://github.com/tlace17/K1-Linear-Rail-Gantry/blob/main/STLs/Probe%20Mounts/Rail%20Carriage%20Microprobe%20Mount.stl
+
+## Manuals
+
 - BIGTREETECH [MicroProbe GitHub repos](https://github.com/bigtreetech/MicroProbe) with the manuals and firmware
 - [BIQU Micro Probe review](https://www.youtube.com/watch?v=UZB3LEJat6k) video by Stacking Layers 
 - [How to configure the BIQU Microprobe for Klipper](https://www.youtube.com/watch?v=q6ffmH99hRA) video by Stacking Layers
