@@ -126,11 +126,11 @@ https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu#flas
 
 The configuration assumes you are using this mount: https://www.printables.com/model/965667-wip-k1-btt-eddy-rear-mount-v4
 
-Zero has provided an alternative mount which mounts where the lidar normally goes: https://www.printables.com/model/1012524-btteddy-creality-k1-k1c-k1-max-mount you can skip axis twist compensation if you use his mount, you will need to enable the alternative config in `btteddy.cfg` after installation.
-
 If you want a cable bracket for stock then grab ZIMZ excellent cable bracket from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
 
 Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
+
+Zero has provided an alternative mount which mounts where the lidar normally goes: https://www.printables.com/model/1012524-btteddy-creality-k1-k1c-k1-max-mount you can skip axis twist compensation if you use his mount, you will need to enable the alternative config in `btteddy.cfg` and btteddy-k1.cfg or btteddy-k1m.cfg after installation.
 
 It is assumed that you have flashed your eddy with the firmware from https://github.com/pellcorp/klipper/blob/master/fw/K1/btteddy.uf2
 **before** starting the installation!!!
