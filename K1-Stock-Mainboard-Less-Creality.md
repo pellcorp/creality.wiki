@@ -322,7 +322,7 @@ is any issue with the printer configuration or your carto probe, its possible th
 1. Home All (`G28`)
 2. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
 3. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
-4. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=400 MAX=3500 STEP=100 VERIFY_SAMPLES=50 TARGET=0.08`
+4. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=400 MAX=4500 STEP=100 VERIFY_SAMPLES=50 TARGET=0.08`
 Upon completion *`SAVE_CONFIG`*
 
 After the save config you have to do the touch calibration.   
