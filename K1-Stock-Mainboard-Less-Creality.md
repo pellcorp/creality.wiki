@@ -70,6 +70,15 @@ START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_tempe
 END_PRINT
 ```
 
+## Cartographer Model
+
+If you want to select a particular cartographer model other than the default you can pass in an additional `START_PRINT` parameter:
+
+![image](https://github.com/user-attachments/assets/7bb0072f-17ef-4ef3-8463-238e7fbdf7d9)
+
+You can either hard code it to a particular model, like `CARTOGRAPHER_MODEL=mymodel` or you can specify a model based on a orca slicer variables, such as `CARTOGRAPHER_MODEL="[curr_bed_type] - [filament_type]", but you have to make sure you have all the possible models
+defined for each of the bed type and filament type combinations.
+
 # Supported Probes
 
 ## Microprobe
