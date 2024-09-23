@@ -113,7 +113,7 @@ value: 0
 #pin: ^nozzle_mcu: PA9  # MicroProbe V1 users should use this line to trigger on high
 pin: ^!nozzle_mcu: PA9  # MicroProbe V2 users should use this line to trigger on low
 deactivate_on_each_sample: False
-x_offset: -36.0   # microprobe is 36mm to the left from the nozzle in the original bracket design by Mr. Ferro
+x_offset: -33.0   # microprobe is 33mm to the left from the nozzle in the original bracket remixed by Pellcorp
 y_offset: 0.0
 z_offset: 0.0
 speed: 1        # Speed (in mm/s) of the Z axis when probing. The default is 5mm/s.
