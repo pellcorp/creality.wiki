@@ -72,7 +72,7 @@ END_PRINT
 
 ## Cartographer Model
 
-If you want to select a particular cartographer model other than the default you can pass in an additional `START_PRINT` parameter:
+If you want to select a particular [cartographer model](https://docs.cartographer3d.com/cartographer-probe/fine-tuning/cartographer-models) other than the default you can pass in an additional `START_PRINT` parameter:
 
 ![image](https://github.com/user-attachments/assets/7bb0072f-17ef-4ef3-8463-238e7fbdf7d9)
 
@@ -246,7 +246,7 @@ For the microprobe it is **extremely** important to do the PROBE_CALIBRATE step 
 
 ![image](https://github.com/user-attachments/assets/47415841-f915-4767-a971-01811164ee79)
 
-You should use something like the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for this z-offset calibration.
+You should use the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test) for this z-offset calibration.
 
 **Note:** The default z-offset for Microprobe is 0, so your prints won't stick without doing this step.
 
@@ -370,7 +370,7 @@ In fluidd the save button after you finish or cancel your print can be a bit har
 
 ## Cartographer
 
-**IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
+**IMPORTANT:** Please make sure that the `stepper_z` section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
 
 ## Troubleshooting
 
