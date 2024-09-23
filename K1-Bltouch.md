@@ -105,9 +105,7 @@ There are a bunch of changes required for klipper, both config but also adding a
 
 ### Extra python files
 
-You need the bltouch.py and probe.py at least, the screws_tilt_adjust.py is needed to use the very helpful screw tilt adjust diagnostic tool to check your bed is trammed, but it's not compulsory.   The axis_twist_compensation.py is required to fix any issues on the x axis due to the offset of the probe, I myself have not had a chance to run it, I don't know what is involved.
-
-https://www.klipper3d.org/Axis_Twist_Compensation.html
+You need the bltouch.py and probe.py at least, the screws_tilt_adjust.py is needed to use the very helpful screw tilt adjust diagnostic tool to check your bed is trammed, but it's not compulsory.   Because the Bltouch is mounted with a y offset, it is important to take advantage of the klipper axis twist compensation to help fix any issues with axis twist and bed meshes.
 
 ```
 cd /usr/share/klipper/klippy/extras/
