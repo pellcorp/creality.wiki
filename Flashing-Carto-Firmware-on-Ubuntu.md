@@ -2,9 +2,11 @@
 
 **IMPORTANT:** Do not follow these instructions unless you have a USB V3 Carto!!!!!!
 
-**IMPORTANT:** K1 Max Users, if you are using the USB to JST connector that came with your Carto, you might need to adjust the pins on the cable to work with a right angle or stock mount!!!!
+You must make sure that the cable you are using is pinned correctly.  For both flat pack and right angle carto's the default cable that comes with your carto might not be pinned correctly.
 
-**IMPORTANT:** You **cannot** use the firmware.cartographer3d.com, it will not swap the proper version of 5.0.0 firmware for the K1.
+![image](https://github.com/user-attachments/assets/724d42ed-1776-4db5-897e-330c5585c39d)
+
+**IMPORTANT:** You **cannot** use the firmware.cartographer3d.com, it will not flash the proper version of `5.0.0 K1` firmware for the K1.
 
 # Creating a Live USB Key
 
