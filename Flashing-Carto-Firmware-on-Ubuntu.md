@@ -36,7 +36,7 @@ $HOME/klippy-env/bin/pip3 install -r $HOME/klipper/scripts/klippy-requirements.t
 
 # Flashing K1 Carto Touch V5.0.0 Firmware
 
-This firmware is provided by Richard from Cartographer3d.com for testing specifically on the K1, K1M and K1C, it is recommended to use this firmware over the official Survey Firmware on K1, K1M and K1C to avoid stuttering for bed meshes.
+This firmware is provided by Richard from Cartographer3d.com specifically for the K1, K1M and K1C.   It is critical that you flash your carto with this version of the Survey firmware over the official Survey Firmware on K1, K1M and K1C to avoid Timer Too Close errors for bed meshes.
 
 ## Enable Bootloader
 
@@ -94,6 +94,8 @@ When you reconnect your carto to your printer it should show a version `CARTOGRA
 
 
 # Flashing Carto Scan V4.0.0 Firmware
+
+This firmware is required if you want to use Simple AF with the old style `[cartographer]` configuration.   This is no longer recommended, and if you want to use Scan only calibration you can still do that with the 5.0.0 K1 firmware.
 
 ## Enable Bootloader
 
