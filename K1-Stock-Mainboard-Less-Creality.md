@@ -291,6 +291,15 @@ Upon completion *`SAVE_CONFIG`*
 
 For cartotouch you cannot use more than `microsteps: 32`, the MCU cannot handle both more microsteps and cartographer, it puts too much pressure on the system and it will throw timer too close during bed meshes.
 
+If you really want to use more than 32 microsteps, you will need to switch to my older klipper repo with the following command:
+
+```
+/usr/data/pellcorp/k1/installer.sh --update-repo
+/usr/data/pellcorp/k1/installer.sh --klipper-repo k1-carto-klipper
+```
+
+This change will persist for updates, but not for a reinstall
+
 ### Troubleshooting
 
 https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troubleshooting
