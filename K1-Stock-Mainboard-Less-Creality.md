@@ -263,6 +263,12 @@ For the bltouch/3dtouch/crtouch it is **extremely** important to do the PROBE_CA
 
 **Note:** The default z-offset for BLTouch, 3dTouch and CrTouch is 0, so your prints won't stick without doing this step.
 
+as in it will try to dig a hole into the bed.
+
+### Timer too close and microsteps
+
+For microprobe, bltouch, etc you cannot use more than `microsteps: 64.
+
 ### Axis Twist Compensation
 
 Next it is highly recommended to perform axis twist compensation calibration before doing anything else, this will affect the quality of
@@ -280,6 +286,10 @@ Upon completion *`SAVE_CONFIG`*
 **Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
 
 **IMPORTANT:** Please make sure that the stepper_z section has the `endstop_pin` value set to `probe:z_virtual_endstop`!  If you have inadvertently made a change to the `printer.cfg` after running the installer and somehow changed this value to something else, your probe will not trigger and your bed will experience the nozzle up close and personal, as in it will try to dig a hole into the bed.
+
+### Timer too close and microsteps
+
+For cartotouch you cannot use more than `microsteps: 32`, the MCU cannot handle both more microsteps and cartographer, it puts too much pressure on the system and it will throw timer too close during bed meshes.
 
 ### Troubleshooting
 
