@@ -59,9 +59,9 @@ https://docs.cartographer3d.com/cartographer-probe/firmware/broken-katapult-boot
 ## Flashing
 
 ```
-wget https://github.com/pellcorp/creality/raw/main/k1/firmware/K1_Carto_Touch_USB_8kib_offset.bin -O /tmp/K1_Carto_Touch_USB_8kib_offset.bin
+wget https://github.com/Cartographer3D/cartographer-klipper/blob/master/firmware/v2-v3/survey/Survey_Cartographer_K1_USB_8kib_offset.bin -O /tmp/Survey_Cartographer_K1_USB_8kib_offset.bin
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/K1_Carto_Touch_USB_8kib_offset.bin -d $CATAPULT_DEV
+sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/Survey_Cartographer_K1_USB_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 You should see output this this:
