@@ -73,7 +73,7 @@ Protocol Version: 1.0.0
 Block Size: 64 bytes
 Application Start: 0x8002000
 MCU type: stm32f042x6
-Flashing '/tmp/K1_Carto_Touch_USB_8kib_offset.bin'...
+Flashing '/home/ubuntu/cartographer-klipper/firmware/v2-v3/survey/Survey_Cartographer_K1_USB_8kib_offset.bin'...
 
 [##################################################]
 
