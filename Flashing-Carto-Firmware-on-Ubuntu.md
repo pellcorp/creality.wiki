@@ -21,10 +21,11 @@ sudo apt-get update
 sudo apt-get install virtualenv python3-dev python3-pip libffi-dev build-essential git
 ```
 
-# Clone Klipper
+# Clone Klipper and Cartographer-Klipper
 
 ```
 git clone "https://github.com/Klipper3d/klipper" $HOME/klipper
+git clone "https://github.com/Cartographer3D/cartographer-klipper.git" $HOME/cartographer-klipper
 ```
 
 # Setup Klipper Virtual Env
@@ -59,9 +60,8 @@ https://docs.cartographer3d.com/cartographer-probe/firmware/broken-katapult-boot
 ## Flashing
 
 ```
-wget https://github.com/Cartographer3D/cartographer-klipper/blob/master/firmware/v2-v3/survey/Survey_Cartographer_K1_USB_8kib_offset.bin -O /tmp/Survey_Cartographer_K1_USB_8kib_offset.bin
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/Survey_Cartographer_K1_USB_8kib_offset.bin -d $CATAPULT_DEV
+sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f $HOME/cartographer-klipper/firmware/v2-v3/survey/Survey_Cartographer_K1_USB_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 You should see output this this:
@@ -116,9 +116,8 @@ Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F4330425
 ## Flashing
 
 ```
-wget https://github.com/Cartographer3D/cartographer-klipper/raw/master/firmware/v2-v3/Cartographer_USB_4_0_0_8kib_offset.bin -O /tmp/Cartographer_USB_4_0_0_8kib_offset.bin
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f /tmp/Cartographer_USB_4_0_0_8kib_offset.bin -d $CATAPULT_DEV
+sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f $HOME/cartographer-klipper/firmware/v2-v3/Cartographer_USB_4_0_0_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
