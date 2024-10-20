@@ -281,6 +281,14 @@ Upon completion *`SAVE_CONFIG`*
 
 **Source:** https://www.klipper3d.org/Axis_Twist_Compensation.html
 
+### First Print
+
+For this first print you can go and do the tuning first (PID Tuning, etc) or you can go ahead and optimise your probe z offset using baby stepping.
+
+In fluidd the save button after you finish or cancel your print can be a bit hard to find, look for
+
+![image](https://github.com/user-attachments/assets/2af8d5cb-091e-40df-a38c-25d43b2e6647)
+
 ## Carto Touch
 
 **Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
@@ -471,6 +479,8 @@ Upon completion *`SAVE_CONFIG`*
 10. Run `BTT_EDDY_CURRENT_CALIBRATE` (Triggers manual z offset calibration - paper test)
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
+
+**Note:** You cannot have a negative z_offset for btt eddy.  I have found if you use paper rather than a feeler gauge and calibrate until the paper can barely move, rather than normally where you calibrate it so it barely touches, you will have more luck when it comes to baby stepping.
 
 **Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
 
