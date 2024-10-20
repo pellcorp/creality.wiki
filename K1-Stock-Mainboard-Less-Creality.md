@@ -336,7 +336,7 @@ It is a good idea to heat the nozzle to 150c for this step first!
 
 1. Home X Y (G28 X Y)
 2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
-3. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
+3. Make sure nozzle is centred on bed
 4. Enable Force Move (via the button in the UI) and move your bed plate 2-3 mm away from the nozzle 
 5. Run `CARTOGRAPHER_TOUCH METHOD=manual`
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
@@ -348,7 +348,7 @@ After the save config you have todo the CARTOGRAPHER_THRESHOLD_SCAN
 is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
 
 1. Home All (`G28`)
-2. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
+2. Make sure nozzle is centred on bed
 3. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
 4. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=500 MAX=5000 STEP=100 VERIFY_SAMPLES=50 TARGET=0.08`
 Upon completion *`SAVE_CONFIG`*
@@ -459,14 +459,14 @@ Upon completion *`SAVE_CONFIG`*
 ### Calibration
 
 1. Home XY (G28 X Y)
-2. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
+2. Make sure nozzle is centred on bed
 3. Enable Force Move (via the button in the UI) to move your printer so that that eddy is about **20mm** above the bed
 4. Run `BTT_EDDY_CALIBRATE_DRIVE_CURRENT`
 5. Enable Force Move (via the button in the UI) to move bed closer to nozzle, less than 2-3mm as this makes life easier when calibrating z offset
 6. Run SAVE_CONFIG
 
 7. Home X and Y (`G28 X Y`)
-8. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
+8. Make sure nozzle is centred on bed
 9. Enable Force Move (via the button in the UI) to move your printer so that that eddy is about **2mm** above the bed
 10. Run `BTT_EDDY_CURRENT_CALIBRATE` (Triggers manual z offset calibration - paper test)
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
