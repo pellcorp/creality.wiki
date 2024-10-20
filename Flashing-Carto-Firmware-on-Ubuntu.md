@@ -92,32 +92,4 @@ When you reconnect your carto to your printer it should show a version `CARTOGRA
 
 ![image](https://github.com/user-attachments/assets/a10c7dde-8af1-42c2-b740-679ca68e76cb)
 
-
-# Flashing Carto Scan V4.0.0 Firmware
-
-This firmware is required if you want to use Simple AF with the old style `[cartographer]` configuration.   This is no longer recommended, and if you want to use Scan only calibration you can still do that with the 5.0.0 K1 firmware.
-
-## Enable Bootloader
-
-```
-CARTO_DEV=$(ls /dev/serial/by-id/usb-Cartographer*)
-cd $HOME/klipper/scripts
-sudo $HOME/klippy-env/bin/python -c "import flash_usb as u; u.enter_bootloader('$CARTO_DEV')"
-```
-
-You should see a message like:
-
-```
-Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F43304253373820-if00
-```
-
-**Note:** If the carto does not enter bootloader mode, it is possible you forgot to use sudo!
-
-## Flashing
-
-```
-CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f $HOME/cartographer-klipper/firmware/v2-v3/Cartographer_USB_4_0_0_8kib_offset.bin -d $CATAPULT_DEV
-```
-
-**Note:** If the carto does not flash, it is possible you forgot to use sudo!
+\\\
