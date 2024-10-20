@@ -485,6 +485,14 @@ Upon completion *`SAVE_CONFIG`*
 
 **Source:** https://www.klipper3d.org/Axis_Twist_Compensation.html
 
+### First Print
+
+For this first print you can go and do the tuning first (PID Tuning, etc) or you can go ahead and optimise your `probe_eddy_current btt_eddy` `z_offset` using baby stepping.
+
+In fluidd the save button after you finish or cancel your print can be a bit hard to find, look for
+
+![image](https://github.com/user-attachments/assets/2af8d5cb-091e-40df-a38c-25d43b2e6647)
+
 ### Bed Mesh
 
 Now you can now run your first bed mesh:
