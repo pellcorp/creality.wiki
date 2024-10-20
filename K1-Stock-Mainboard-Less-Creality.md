@@ -460,14 +460,15 @@ Upon completion *`SAVE_CONFIG`*
 
 1. Home XY (G28 X Y)
 2. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
-3. Enable Force Move (via the button in the UI) to move your printer so that that eddy is about 20mm above the bed
-4. Run `LDC_CALIBRATE_DRIVE_CURRENT CHIP=btt_eddy`
+3. Enable Force Move (via the button in the UI) to move your printer so that that eddy is about **20mm** above the bed
+4. Run `BTT_EDDY_CALIBRATE_DRIVE_CURRENT`
 5. Enable Force Move (via the button in the UI) to move bed closer to nozzle, less than 2-3mm as this makes life easier when calibrating z offset
 6. Run SAVE_CONFIG
 
 7. Home X and Y (`G28 X Y`)
 8. Make sure nozzle is centred on bed (recent changes to sensorless.cfg do this by default)
-9. Run `PROBE_EDDY_CURRENT_CALIBRATE CHIP=btt_eddy` (Triggers manual z offset calibration - paper test)
+9. Enable Force Move (via the button in the UI) to move your printer so that that eddy is about **2mm** above the bed
+10. Run `BTT_EDDY_CURRENT_CALIBRATE` (Triggers manual z offset calibration - paper test)
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
