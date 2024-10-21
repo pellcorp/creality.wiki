@@ -480,10 +480,6 @@ Upon completion *`SAVE_CONFIG`*
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
-**Note:** You cannot have a negative z_offset for btt eddy.  I have found if you use paper rather than a feeler gauge and calibrate until the paper can barely move, rather than normally where you calibrate it so it barely touches, you will have more luck when it comes to baby stepping.
-
-**Source:** https://ballaswag.github.io/blog/creality-k1-btt-eddy-guide/
-
 ### Axis Twist Compensation
 
 Next it is highly recommended to perform axis twist compensation calibration before doing anything else, this will affect the quality of
