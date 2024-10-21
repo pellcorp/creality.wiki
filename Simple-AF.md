@@ -34,12 +34,6 @@ The installation script will perform the following steps:
 - Install Guppyscreen
 - Setup bltouch/crtouch/3dtouch, Microprobe, Cartographer/Cartotouch or Btt Eddy
 
-Support for the following additional software:
-- OctoEverywhere
-- OctoApp
-
-Installing OctoEverywhere and OctoApp Companion App are not recommended, as they both use around 100MB of the 200MB total Ram on a K1, K1C or K1 Max.
-
 # Where can I get help?
 
 Come on over to the pellcorp discord server, here is the invite https://discord.com/invite/2uGDzyJ3WX
