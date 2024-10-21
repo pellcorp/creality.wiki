@@ -34,6 +34,8 @@ Alternatively you could try this: https://www.printables.com/model/893452-cartog
 
 Zero has provided an alternative mount which mounts where the lidar normally goes: https://www.printables.com/model/1012524-btteddy-creality-k1-k1c-k1-max-mount you can skip axis twist compensation if you use his mount, you will need to enable the alternative config in `btteddy.cfg` and btteddy-k1.cfg or btteddy-k1m.cfg after installation.
 
+# BTT Eddy Firmware
+
 It is assumed that you have flashed your eddy with the firmware from https://github.com/pellcorp/klipper/blob/master/fw/K1/btteddy.uf2
 **before** starting the installation!!!
 
