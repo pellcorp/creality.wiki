@@ -44,7 +44,7 @@ If you want a cable bracket for stock then grab it from here https://www.printab
 
 Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
 
-## Cartographer Firmware
+# Cartographer Firmware
 
 If you want to use cartographer, you must have flashed your carto with the survey firmware **before** starting the installation!!!
 
