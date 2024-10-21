@@ -33,7 +33,7 @@ If you want to select a particular [cartographer model](https://docs.cartographe
 You can either hard code it to a particular model, like `CARTOGRAPHER_MODEL=mymodel` or you can specify a model based on orca slicer variables, such as `CARTOGRAPHER_MODEL="[curr_bed_type] - [filament_type]"`, but you have to make sure you have all the possible models
 defined for each of the bed type and filament type combinations.
 
-# Recommended Mount
+# Assumptions
 
 The configuration assumes you are using the D3vil Design mount, models for which can be found here:
 https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
@@ -43,8 +43,6 @@ Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenY
 If you want a cable bracket for stock then grab it from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
 
 Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
-
-### Cartographer Firmware
 
 If you want to use legacy cartographer, you must have flashed your carto with the legacy 4.0.0 firmware **before** starting the installation!!!
 
