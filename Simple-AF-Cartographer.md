@@ -282,4 +282,4 @@ https://ellis3dp.com/Print-Tuning-Guide/
 
 ## Scan Calibration Method
 
-Some cartographer users choose to use scan only instead of touch and that is easy enough to do once you have finished setting it up, just change the cartotouch.cfg `calibration_method` to be `scan`.
+Some cartographer users choose to use scan only instead of touch and that is easy enough to do once you have finished setting it up, just change the cartotouch.cfg `calibration_method` to be `scan`.   You can then use the CARTOGRAPHER_MODEL parameter to start print from your slicer to select different filament profiles, this is required because temp calibration is not supported on the K1.
