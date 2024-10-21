@@ -15,7 +15,7 @@ This project supports the following probes:
 
 - Microprobe
 - BLTouch, 3dTouch, CrTouch
-- Cartographer - Carto Touch (aka Survey Touch) and Carto Scan (old style)
+- Cartographer
 - BTT Eddy
 
 The installation script will perform the following steps:
@@ -44,26 +44,27 @@ The `#simple-af-support` channel has been setup for anyone wanting support.
 
 ## Microprobe
 
-Find the [Microprobe guide](Simple-AF-Microprobe)
+Follow the [Microprobe guide](Simple-AF-Microprobe)
 
 ## BLTouch, 3dtouch or Crtouch
 
-Find the [Bltouch guide](Simple-AF-Bltouch)
+Follow the [Bltouch guide](Simple-AF-Bltouch)
 
 ## Cartographer
 
 This is the new version of the carotographer which supports touch and scan and allows using a carto without turning the camera on and off.
 
-Find the [Cartographer Touch and Scan guide](Simple-AF-Cartographer-(5.0.0-K1))
+Follow the [Cartographer Touch and Scan guide](Simple-AF-Cartographer-(5.0.0-K1))
+
 ## BTT Eddy
 
-Find the [BTT Eddy guide](Simple-AF-BTT-Eddy)
+Follow the [BTT Eddy guide](Simple-AF-BTT-Eddy)
 
 ## Legacy Cartographer
 
 This is for the old 4.0.0 cartographer firmware which turns the camera on and off for carto activities and is deprecated soon to be removed.
 
-Find the [Legacy Cartographer guide](Simple-AF-Legacy-Cartographer)
+Follow the [Legacy Cartographer guide](Simple-AF-Legacy-Cartographer)
 
 # Returning to Helper Script
 
