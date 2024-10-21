@@ -64,7 +64,9 @@ If you have pellcorp-overrides in github but not stored locally, [you need to re
 
 To run the script, you must specify the probe you want to use.
 
-`/usr/data/pellcorp/k1/installer.sh --install btteddy`
+```
+/usr/data/pellcorp/k1/installer.sh --install btteddy
+```
 
 <details>
 <summary>RPC failed; curl 18 transfer closed</summary>
@@ -105,7 +107,7 @@ Your printer MCU firmware was updated successfully.   If you still see the `MCU 
 
 If you are using the booty gantry and gantry mount, you will need to adjust the printer.cfg stepper configuration, and the bed mesh configuration in the `btteddy-k1.cfg` or `btteddy-k1m.cfg`.
 
-### Calibration
+## Calibration
 
 1. Home XY (G28 X Y)
 2. Make sure nozzle is centred on bed
@@ -123,7 +125,7 @@ Upon completion *`SAVE_CONFIG`*
 
 **WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
 
-### Axis Twist Compensation
+## Axis Twist Compensation
 
 Next it is highly recommended to perform axis twist compensation calibration before doing anything else, this will affect the quality of
 your bed mesh, so best to do it before.
@@ -137,7 +139,7 @@ Upon completion *`SAVE_CONFIG`*
 
 **Source:** https://www.klipper3d.org/Axis_Twist_Compensation.html
 
-### First Print
+## First Print
 
 For this first print you can go and do the tuning first (PID Tuning, etc) or you can go ahead and optimise your `probe_eddy_current btt_eddy` `z_offset` using baby stepping.
 
@@ -145,7 +147,7 @@ In fluidd the save button after you finish or cancel your print can be a bit har
 
 ![image](https://github.com/user-attachments/assets/2af8d5cb-091e-40df-a38c-25d43b2e6647)
 
-### Bed Mesh
+## Bed Mesh
 
 Now you can now run your first bed mesh:
 `BED_MESH_CALIBRATE`
@@ -157,3 +159,38 @@ Now you can now run your first bed mesh:
 
 You might need to adjust your `reg_drive_current`, for more details:
 https://github.com/bigtreetech/Eddy?tab=readme-ov-file#sometimes-i-get-error-during-homing-probe-eddy-current-sensor-error
+
+## Tuning
+
+At least PID tuning (bed and extruder) and input shaping is required for acceptable printing.  If you try and print after running the installer.sh and a power cycle but before any calibration you will most likely have horrendous quality, the worst you have ever seen on the k1.   After PID tuning and input shaping you should see the same kind of quality as you get with stock k1 + input shaper fix.
+
+### Pid Tuning
+
+https://www.klipper3d.org/Config_checks.html?h=pid#calibrate-pid-settings
+
+For example you might run these:
+
+```
+PID_CALIBRATE_BED BED_TEMP=65
+PID_CALIBRATE_HOTEND HOTEND_TEMP=230
+```
+
+**Note:** The `PID_CALIBRATE_BED` and `PID_CALIBRATE_HOTEND` macros are located in the `useful_macros.cfg` file and they have defaults
+values for BED_TEMP and HOTEND_TEMP so you can just run them by clicking on them if you want that same temperature.
+
+### Input Shaping
+
+There is no default configuration for input shaping so it is essentially disabled out of the box.
+
+You can use the `SHAPER_CALIBRATE` macro to run input shaping, just be sure to `SAVE CONFIG` at the end, to choose the automatically selected shaper config, be aware though that the shaper chosen might be sub-optimal due to a slight difference in vibrations between two options.  So you should probably review the output and potentially choose an alternative if it gives you higher recommended max acceleration for minimal increase in vibration.
+
+https://www.klipper3d.org/Measuring_Resonances.html#input-shaper-auto-calibration
+
+## Other Calibrations
+
+**Note:** The default value for pressure advance is set to: `0.04`
+
+Refer to https://github.com/SoftFever/OrcaSlicer/wiki/Calibration for more calibrations
+
+This is an excellent resource for all things 3d print tuning:
+https://ellis3dp.com/Print-Tuning-Guide/
