@@ -46,6 +46,10 @@ The installation can only be performed on a printer which has been rooted and ss
 You need root access, if you are not already root, then follow this guide
 https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-update-rooted-firmware-k1/#enable-root-access
 
+ZeroDotCmd (aka Zero on discord) has provided an BTT Eddy installation video that might be of useful, you can find it https://www.youtube.com/watch?v=B17sS1klRxA
+
+**WARNING:** Using the save-zoffset.cfg from Zero SimpleAddon is not supported by Simple AF and its use is **strongly discouraged**  The standard z_offset support provided by BTT Eddy should be sufficient and behaves like all other probe z_offsets.
+
 ## Factory Reset 
 
 You **must** do a factory reset before running the installer.sh.   Follow these steps to do a factory reset, which retains root access and skips the startup calibration checks:
