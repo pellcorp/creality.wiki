@@ -239,3 +239,66 @@ Refer to https://github.com/SoftFever/OrcaSlicer/wiki/Calibration for more calib
 
 This is an excellent resource for all things 3d print tuning:
 https://ellis3dp.com/Print-Tuning-Guide/
+
+# Moonraker Timelapse
+
+Moonraker timelapse is installed but not enabled by default.  To enable it there are a few steps, you need to add the following include to printer.cfg:
+
+```
+[include timelapse.cfg]
+```
+
+And uncomment the `[include timelapse.conf]` in moonraker.conf, you will need to restart moonraker **and** klipper after this, you can that via the fluidd or mainsail services section.
+
+If you see these messages:
+
+```
+ 15:14:24  // Unknown command:"_SET_TIMELAPSE_SETUP"
+15:14:24  // Unknown command:"HYPERLAPSE"
+```
+It means you have not as yet properly restarted moonraker and/or klipper.    If in doubt just power cycle your machine.
+
+# KAMP Configuration
+
+The installer enables the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, but we use Klipper adaptive mesh, since the KAMP adaptive mesh and the klipper adaptive mesh are exactly the same feature wise, and even by the same author, this project won't offer KAMP adaptive mesh as a configuration option.
+
+**Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
+
+# Configuring Timezone
+
+The /etc/init.d/S58factoryreset has recently been updated not to delete the /etc/localtime, so you can configure it once and it should survive any number of factory resets, following the excellent guide here:
+https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/change-date-and-time/
+
+# Updating
+
+To update your installation with the latest fixes you should run:
+
+```
+/usr/data/pellcorp/k1/installer.sh --update-repo
+/usr/data/pellcorp/k1/installer.sh --update
+```
+
+This backs up your customisations, updates all git repos, downloads new versions of any files and copies applies all changes to your
+`/usr/data/printer_data/config` directory and then reapplies your customisations over the top.
+
+Refer to [Update or Reinstall - What gets overriden](Update-or-Reinstall)
+
+In future, it will be possible to run an update from Fluidd or Mainsail as a result of clicking the Update button in the software section, but that is not currently supported.
+
+# Reinstalling
+
+A reinstall is only needed if you are switching probes or one or more github repos have got into an inconsistent state.
+
+Refer to [Update or Reinstall - What gets overriden](Update-or-Reinstall)
+
+# Emergency Factory Reset
+
+If the worst happens and you somehow get locked out (for instance for whatever reason the dropbear ssh session does not start or wifi config gets all screwy, it is possible to trigger a emergency factory reset.
+
+It is very easy, you just need to create a empty file called `emergency_factory_reset` on a USB key and make sure the USB key is plugged in, then power cycle the printer, this will initiate a factory reset.
+
+**IMPORTANT:** This factory reset method will rename the `emergency_factory_reset` to `emergency_factory_reset.old` to avoid a boot loop, so if you need to use this method again you will need to rename the file.
+
+**IMPORTANT:** This factory reset method will **not** remove the special service file `/etc/init.d/S58factoryreset` from the k1, so if you need it you can redo a factory reset even before reinstalling.
+
+**Note:** This method does not reset wifi or root access
