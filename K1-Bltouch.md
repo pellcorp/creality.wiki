@@ -1,4 +1,4 @@
-# Although the following instructions will allow you to use a BlTouch, 3DTouch or CrTouch with a K1 and Helper Script, its not an ideal situation trying to use a non creality probe with creality version of klipper and firmware.  I encourage you to consider freeing your printer from the shackles of Creality and trying [Simple AF](https://github.com/pellcorp/creality/wiki/Simple-AF#bltouch)
+# Although the following instructions will allow you to use a BlTouch, 3DTouch or CrTouch with a K1 and Helper Script, its not an ideal situation trying to use a non creality probe with creality version of klipper and firmware.  I encourage you to consider freeing your printer from the shackles of Creality and trying [Simple AF](https://github.com/pellcorp/creality/wiki/Simple-AF#bltouch-3dtouch-or-crtouch)
 
 # What is this about?
 
