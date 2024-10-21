@@ -60,11 +60,11 @@ Follow the [Cartographer Touch and Scan guide](Simple-AF-Cartographer-(5.0.0-K1)
 
 Follow the [BTT Eddy guide](Simple-AF-BTT-Eddy)
 
-## Legacy Cartographer
+## Cartographer (Legacy)
 
 This is for the old 4.0.0 cartographer firmware which turns the camera on and off for carto activities and is deprecated soon to be removed.
 
-Follow the [Legacy Cartographer guide](Simple-AF-Legacy-Cartographer)
+Follow the [Legacy Cartographer guide](Simple-AF-Cartographer-(Legacy))
 
 # Returning to Helper Script
 
