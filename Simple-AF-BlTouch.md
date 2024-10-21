@@ -22,13 +22,34 @@ START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_tempe
 END_PRINT
 ```
 
-# Mounts
+# Mount and Phyiscal Installation
 
 The configuration assumes you are using this mount: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
 
-If you need more help with physically mounting microprobe, you can take a look at: https://github.com/pellcorp/creality/wiki/K1-Bltouch#what-hardware-do-i-need
+## Cable / connectors
 
-**IMPORTANT:** Any information other than physically mounting the probe in the K1-bltouch guide should be ignored as its specific to helper script installations and is not compatible with this guide! 
+The probe and the TOUCH port on the Nozzle MCU board both mate with a 5-pin Molex Picoblade connector. A 5-pin cable is needed to connect the probe to the TOUCH port.
+
+Some sellers may call the connector "Micro JST SH 1.25" but that is [incorrect](https://www.reddit.com/r/AskElectronics/comments/m6mibq/comment/gr6w1m0). Several premade cables are compatible. Most notably the Creality cable for their CR Touch probe:
+- https://www.aliexpress.us/item/1005004960067376.html
+- https://www.amazon.com/dp/B0BKPFY24M/
+- https://www.bastelgarage.ch/0-1m-creality-cr-touch-bl-touch-adapterkabel-sprite-extruder
+
+Alternatively, two pre-crimped cables can be soldered together:
+- https://www.amazon.de/dp/B0BNF6J1RJ
+
+Or a cable built from pre-crimped wires and connector housings:
+- https://www.amazon.de/dp/B08RMQP6YP
+
+![image-1.png](image/image-1.png)
+
+![image.png](image/image.png)
+
+Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LIDAR) side of the printhead and only the external cover of the printhead has to be removed.
+
+![image-2.png](image/image-2.png)
+
+![350822478-cf895537-a1a1-449b-8456-1730aab4fe25](https://github.com/user-attachments/assets/6d496572-adb7-4362-b465-4d92c5b7d44c)
 
 **IMPORTANT:** The configuration file assumes a bltouch is mounted on the back of the tool head.   If you have a Crtouch or are mounting your bltouch or 3dtouch using a different model, you must make additional changes to the bltouch-k1.cfg or bltouch-k1m.cfg files before trying to home your printer.
 
