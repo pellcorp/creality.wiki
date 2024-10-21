@@ -33,7 +33,7 @@ If you want to select a particular [cartographer model](https://docs.cartographe
 You can either hard code it to a particular model, like `CARTOGRAPHER_MODEL=mymodel` or you can specify a model based on orca slicer variables, such as `CARTOGRAPHER_MODEL="[curr_bed_type] - [filament_type]"`, but you have to make sure you have all the possible models
 defined for each of the bed type and filament type combinations.
 
-# Assumptions
+# Mounts
 
 The configuration assumes you are using the D3vil Design mount, models for which can be found here:
 https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
