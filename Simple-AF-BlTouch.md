@@ -51,6 +51,8 @@ Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LI
 
 **IMPORTANT:** The configuration file assumes a bltouch is mounted on the back of the tool head.   If you have a Crtouch or are mounting your bltouch or 3dtouch using a different model, you must make additional changes to the bltouch-k1.cfg or bltouch-k1m.cfg files before trying to home your printer.
 
+**Source:** Portions of this section are copied from the K1 Bltouch guide for helper script.
+
 # Installation
 
 The installation can only be performed on a printer which has been rooted and ssh granted
