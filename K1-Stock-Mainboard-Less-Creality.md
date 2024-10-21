@@ -350,6 +350,8 @@ It is a good idea to heat the nozzle to 150c for this step first!
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
+**WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
+
 After the save config you have todo the CARTOGRAPHER_THRESHOLD_SCAN
 
 **WARNING:** For this next step, it is really important to be near your printer for this step, because if there
@@ -384,6 +386,8 @@ your bed mesh, so best to do it before.
 2. Run `AXIS_TWIST_COMPENSATION_CALIBRATE`
 The calibration wizard will prompt you to measure the probe Z offset at a few points along the bed
 Upon completion *`SAVE_CONFIG`*
+
+**WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
 
 **Source:** https://www.klipper3d.org/Axis_Twist_Compensation.html
 
@@ -436,6 +440,8 @@ Restart klipper if you had to change the `serial` entry.
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
+**WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
+
 #### Important Safety Check
 
 While your motors are disabled, manually move the bed away from the nozzle (at least a fist away) and type into klipper’s console: **`M119`**.
@@ -453,6 +459,8 @@ your bed mesh, so best to do it before.
 2. Run `AXIS_TWIST_COMPENSATION_CALIBRATE`
 The calibration wizard will prompt you to measure the probe Z offset at a few points along the bed
 Upon completion *`SAVE_CONFIG`*
+
+**WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
 
 **Source:** https://www.klipper3d.org/Axis_Twist_Compensation.html
 
@@ -480,6 +488,8 @@ Upon completion *`SAVE_CONFIG`*
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
+**WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
+
 ### Axis Twist Compensation
 
 Next it is highly recommended to perform axis twist compensation calibration before doing anything else, this will affect the quality of
@@ -489,6 +499,8 @@ your bed mesh, so best to do it before.
 2. Run `AXIS_TWIST_COMPENSATION_CALIBRATE`
 The calibration wizard will prompt you to measure the probe Z offset at a few points along the bed
 Upon completion *`SAVE_CONFIG`*
+
+**WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
 
 **Source:** https://www.klipper3d.org/Axis_Twist_Compensation.html
 
