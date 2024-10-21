@@ -1,5 +1,7 @@
 **I AM NOT RESPONSIBLE FOR DAMAGE TO YOUR PRINTER - INSTALLING CUSTOM FIRMWARE IS A RISK**
 
+![image](https://github.com/pellcorp/creality/assets/7646213/4cd5383c-78dc-4dc0-9046-d34a7b48b1f9)
+
 # Firmware requirements
 
 This guide assumes you have a K1, K1C or K1 Max and you are running stock creality firmware 1.3.3.5 or higher, or alternately you are using  [my prerooted firmware](https://github.com/pellcorp/creality/wiki/Prerooted-K1-Firmware).   Any other pre-rooted firmware is explicitly not supported and the installer.sh will validate this and refuse to proceed if you try to use it on different firmware.
@@ -26,9 +28,30 @@ END_PRINT
 
 The configuration assumes you are using a V2 probe with this mount https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
 
-If you need more help with physically mounting microprobe, you can take a look at: https://github.com/pellcorp/creality/wiki/BIQU-MicroProbe-v2#cable--connectors
+## Cable / connectors
 
-**IMPORTANT:** Any information other than physically mounting the probe in the BIQU-MicroProbe-V2 guide should be ignored as its specific to helper script installations and is not compatible with this guide.
+The probe and the TOUCH port on the Nozzle MCU board both mate with a 5-pin Molex Picoblade connector. A 5-pin cable is needed to connect the probe to the TOUCH port.
+
+Some sellers may call the connector "Micro JST SH 1.25" but that is [incorrect](https://www.reddit.com/r/AskElectronics/comments/m6mibq/comment/gr6w1m0). Several premade cables are compatible. Most notably the Creality cable for their CR Touch probe:
+- https://www.aliexpress.us/item/1005004960067376.html
+- https://www.amazon.com/dp/B0BKPFY24M/
+- https://www.bastelgarage.ch/0-1m-creality-cr-touch-bl-touch-adapterkabel-sprite-extruder
+
+Alternatively, two pre-crimped cables can be soldered together:
+- https://www.amazon.de/dp/B0BNF6J1RJ
+
+Or a cable built from pre-crimped wires and connector housings:
+- https://www.amazon.de/dp/B08RMQP6YP
+
+![image-1.png](image/image-1.png)
+
+![image.png](image/image.png)
+
+Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LIDAR) side of the printhead and only the external cover of the printhead has to be removed.
+
+![image-2.png](image/image-2.png)
+
+![IMG_6839](https://github.com/user-attachments/assets/cf895537-a1a1-449b-8456-1730aab4fe25)
 
 # Installation
 
