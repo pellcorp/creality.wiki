@@ -74,8 +74,6 @@ To run the script, you must specify the probe you want to use.
 
 `/usr/data/pellcorp/k1/installer.sh --install cartotouch`
 
-**TODO:** Soon the existing 'cartographer' support will be removed and the existing cartotouch installation will become cartographer
-
 <details>
 <summary>RPC failed; curl 18 transfer closed</summary>
 You might get this error:
@@ -136,14 +134,14 @@ https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troublesh
 <summary>Manual Cartographer Serial Device configuration</summary>
 You may have to update the [scanner] section in the cartotouch.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
 
-Open the `cartographer.cfg` in fluidd or mainsail and edit it there if needed.
+Open the `cartotouch.cfg` in fluidd or mainsail and edit it there if needed.
 
 Find the serial device for the cartographer, from the command line:
 ```
 ls /dev/serial/by-id/usb-Cartographer*
 ```
 
-Then replace the `[scanner]` line from `cartographer.cfg`:
+Then replace the `[scanner]` line from `cartotouch.cfg`:
 
 ```
 serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
