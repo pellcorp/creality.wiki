@@ -117,7 +117,7 @@ as in it will try to dig a hole into the bed.
 
 ## Timer too close and microsteps
 
-For bltouch, etc you cannot use more than `microsteps: 64.
+For bltouch, etc you cannot use more than `microsteps: 64`.
 
 ## Axis Twist Compensation
 
