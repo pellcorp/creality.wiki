@@ -33,7 +33,7 @@ If you want to select a particular [cartographer model](https://docs.cartographe
 You can either hard code it to a particular model, like `CARTOGRAPHER_MODEL=mymodel` or you can specify a model based on orca slicer variables, such as `CARTOGRAPHER_MODEL="[curr_bed_type] - [filament_type]"`, but you have to make sure you have all the possible models
 defined for each of the bed type and filament type combinations.
 
-# Mounts
+# Probe Installation
 
 The configuration assumes you are using the D3vil Design mount, models for which can be found here:
 https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
@@ -46,15 +46,12 @@ Alternatively you could try this: https://www.printables.com/model/893452-cartog
 
 # Cartographer Firmware
 
-If you want to use cartographer, you must have flashed your carto with the survey firmware **before** starting the installation!!!
+You must have flashed your carto with the `5.0.0 K1` survey firmware **before** starting the installation!!!
 
 You must have the `5.0.0 K1` scanner firmware:
 ![image](https://github.com/user-attachments/assets/0967087c-c874-4e74-94b6-8b8b77dc622c)
 
-I have put together a basic guide for this [here](https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu)
-
-It is really important you flash the K1 Specific Carto Touch firmware for best experience:
-https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu#flashing-k1-carto-touch-v500-firmware
+There is a guide for this [here](https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu)
 
 # Installation
 
