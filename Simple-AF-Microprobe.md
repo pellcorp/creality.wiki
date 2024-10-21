@@ -51,6 +51,8 @@ Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LI
 
 ![IMG_6839](https://github.com/user-attachments/assets/cf895537-a1a1-449b-8456-1730aab4fe25)
 
+**Source:** Portions of this section are copied from the BIQU-MicroProbe-v2 guide for helper script.
+
 # Installation
 
 The installation can only be performed on a printer which has been rooted and ssh granted
