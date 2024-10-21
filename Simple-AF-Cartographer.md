@@ -279,3 +279,7 @@ Refer to https://github.com/SoftFever/OrcaSlicer/wiki/Calibration for more calib
 
 This is an excellent resource for all things 3d print tuning:
 https://ellis3dp.com/Print-Tuning-Guide/
+
+## Scan Calibration Method
+
+Some cartographer users choose to use scan only instead of touch and that is easy enough to do once you have finished setting it up, just change the cartotouch.cfg `calibration_method` to be `scan`.
