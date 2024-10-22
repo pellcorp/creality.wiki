@@ -48,7 +48,7 @@ Zero has provided an alternative mount which mounts where the lidar normally goe
 
 # Cartographer Firmware
 
-You must have flashed your carto with the `5.0.0 K1` survey firmware **before** starting the installation:
+You must have flashed your cartographer with `5.0.0 K1` survey firmware **before** starting the installation:
 ![image](https://github.com/user-attachments/assets/0967087c-c874-4e74-94b6-8b8b77dc622c)
 
 There is a guide for this [here](https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu)
