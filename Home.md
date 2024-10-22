@@ -1,1 +1,1 @@
-Welcome to my Wiki for all things Creality printers.
+You are probably looking for [Simple AF](Simple-AF)
