@@ -4,24 +4,24 @@ The **Simple AF** project is for anyone who wants to use a different probe with 
 
 This project supports the following probes:
 
-- Microprobe
-- BLTouch, 3dTouch, CrTouch
 - Cartographer
 - BTT Eddy
+- Microprobe
+- BLTouch, 3dTouch, CrTouch
 
 # Installation
 
 There is a separate guide for each probe
 
-- If you have a Microprobe, follow the [Microprobe guide](Simple-AF-Microprobe)
-
-- If you have a BLTouch, 3dtouch or Crtouch follow the [Bltouch guide](Simple-AF-Bltouch)
-
 - If you have a Cartographer follow the [Cartographer guide](Simple-AF-Cartographer-(5.0.0-K1))
 
 - If you have a BTT Eddy, follow the [BTT Eddy guide](Simple-AF-BTT-Eddy)
 
-# Other Projects
+- If you have a Microprobe, follow the [Microprobe guide](Simple-AF-Microprobe)
+
+- If you have a BLTouch, 3dTouch or CrTouch follow the [Bltouch guide](Simple-AF-Bltouch)
+
+# Not Simple AF
 
 If you wish to keep using the nozzle for leveling and z-offset, this is not the guide you are looking for!
 
