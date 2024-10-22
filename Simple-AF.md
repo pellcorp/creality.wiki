@@ -11,15 +11,15 @@ This project supports the following probes:
 
 # Installation
 
-There is a separate guide for each probe, see below
+There is a separate guide for each probe
 
-If you have a Microprobe, follow the [Microprobe guide](Simple-AF-Microprobe)
+- If you have a Microprobe, follow the [Microprobe guide](Simple-AF-Microprobe)
 
-If you have a BLTouch, 3dtouch or Crtouch follow the [Bltouch guide](Simple-AF-Bltouch)
+- If you have a BLTouch, 3dtouch or Crtouch follow the [Bltouch guide](Simple-AF-Bltouch)
 
-If you have a Cartographer follow the [Cartographer guide](Simple-AF-Cartographer-(5.0.0-K1))
+- If you have a Cartographer follow the [Cartographer guide](Simple-AF-Cartographer-(5.0.0-K1))
 
-If you have a BTT Eddy, follow the [BTT Eddy guide](Simple-AF-BTT-Eddy)
+- If you have a BTT Eddy, follow the [BTT Eddy guide](Simple-AF-BTT-Eddy)
 
 # Other Projects
 
