@@ -1,5 +1,11 @@
 **I AM NOT RESPONSIBLE FOR DAMAGE TO YOUR PRINTER - INSTALLING CUSTOM FIRMWARE IS A RISK**
 
+# Where can I get help?
+
+Come on over to the pellcorp discord server, here is the invite https://discord.com/invite/2uGDzyJ3WX
+
+The `#simple-af-carto` channel has been setup for anyone wanting support for cartographer.
+
 # Firmware requirements
 
 This guide assumes you have a K1, K1C or K1 Max and you are running stock creality firmware 1.3.3.5 or higher, or alternately you are using  [my prerooted firmware](https://github.com/pellcorp/creality/wiki/Prerooted-K1-Firmware).   Any other pre-rooted firmware is explicitly not supported and the installer.sh will validate this and refuse to proceed if you try to use it on different firmware.
