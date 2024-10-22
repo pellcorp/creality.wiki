@@ -247,7 +247,7 @@ To update your installation with the latest fixes you should run:
 This backs up your customisations, updates all git repos, downloads new versions of any files and copies applies all changes to your
 `/usr/data/printer_data/config` directory and then reapplies your customisations over the top.
 
-Refer to [Update or Reinstall - What gets overriden](Update-or-Reinstall)
+Refer to [Update or Reinstall - What gets overriden](Simple-AF-Update-or-Reinstall)
 
 In future, it will be possible to run an update from Fluidd or Mainsail as a result of clicking the Update button in the software section, but that is not currently supported.
 
@@ -255,7 +255,7 @@ In future, it will be possible to run an update from Fluidd or Mainsail as a res
 
 A reinstall is only needed if you are switching probes or one or more github repos have got into an inconsistent state.
 
-Refer to [Update or Reinstall - What gets overriden](Update-or-Reinstall)
+Refer to [Update or Reinstall - What gets overriden](Simple-AF-Update-or-Reinstall)
 
 # Emergency Factory Reset
 
