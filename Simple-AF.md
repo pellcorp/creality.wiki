@@ -62,9 +62,7 @@ Follow the [BTT Eddy guide](Simple-AF-BTT-Eddy)
 
 ## Cartographer (Legacy)
 
-This is for the old 4.0.0 cartographer firmware which turns the camera on and off for carto activities and is deprecated soon to be removed.
-
-Follow the [Cartographer (Legacy) guide](Simple-AF-Cartographer-(Legacy))
+This is for the old 4.0.0 cartographer firmware which turns the camera on and off for carto activities and is no longer supported!
 
 # Returning to Helper Script
 
