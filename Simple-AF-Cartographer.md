@@ -38,11 +38,13 @@ defined for each of the bed type and filament type combinations.
 The configuration assumes you are using the D3vil Design mount, models for which can be found here:
 https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
 
-Follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing)
+For the default mount which uses a flat pack, you will need to follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing), this is not required for the right angle mount if using Zero mount.
 
 If you want a cable bracket for stock then grab it from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
 
 Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
+
+Zero has provided an alternative mount which mounts where the lidar normally goes: https://www.printables.com/model/1037606-cartographer-3d-right-angle-k1-series-mount you can skip axis twist compensation if you use his mount, you will need to enable the alternative config in cartotouch.cfg and cartographer-k1.cfg or cartographer-k1m.cfg (TODO) after installation.
 
 # Cartographer Firmware
 
