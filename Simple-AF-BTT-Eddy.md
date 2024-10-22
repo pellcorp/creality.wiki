@@ -4,7 +4,7 @@
 
 Come on over to the pellcorp discord server, here is the invite https://discord.com/invite/2uGDzyJ3WX
 
-The `#simple-af-btteddy` channel has been setup for anyone wanting support for cartographer.
+The `#simple-af-btteddy` channel has been setup for anyone wanting support for btt eddy.
 
 # Firmware requirements
 
