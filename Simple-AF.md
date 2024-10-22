@@ -13,7 +13,7 @@ This project supports the following probes:
 
 There is a separate guide for each probe
 
-- If you have a Cartographer follow the [Cartographer guide](Simple-AF-Cartographer-(5.0.0-K1))
+- If you have a Cartographer follow the [Cartographer guide](Simple-AF-Cartographer)
 
 - If you have a BTT Eddy, follow the [BTT Eddy guide](Simple-AF-BTT-Eddy)
 
