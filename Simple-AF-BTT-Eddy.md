@@ -54,7 +54,7 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-upda
 
 ZeroDotCmd (aka Zero on discord) has provided an excellent BTT Eddy installation video, you can find it https://www.youtube.com/watch?v=B17sS1klRxA
 
-**WARNING:** Using the save-zoffset.cfg from Zero SimpleAddon is not supported by Simple AF and its use is **strongly discouraged**  The standard z_offset support provided by BTT Eddy should be sufficient and behaves like all other probe z_offsets.
+**Important:** Using the save-zoffset.cfg from Zero seems like it is required for decent first layers on the btt eddy, this funcionality will be absorbed into Simple AF soon.
 
 ## Factory Reset 
 
