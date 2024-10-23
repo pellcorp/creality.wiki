@@ -60,6 +60,13 @@ Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LI
 
 **Source:** Portions of this section are copied from the K1 Bltouch guide for helper script.
 
+## CrTouch
+
+Unfortunately I don't have a CrTouch, so ive never tested it, but I know its possible to use it, this is a model I know other users have used,
+https://www.printables.com/model/777638-cr-touch-mount-k1-k1maxk1c
+
+But currently I don't have all the right config changes that are required, but probably you will need the change the min and max mesh, max and min positions for y and x might need to be changed.
+
 # Installation
 
 The installation can only be performed on a printer which has been rooted and ssh granted
