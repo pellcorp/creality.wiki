@@ -43,10 +43,18 @@ defined for each of the bed type and filament type combinations.
 
 ## D3vil Design Mount 
 
-The configuration assumes you are using the D3vil Design mount, models for which can be found here:
+**IMPORTANT:** While currently the default configuration assumes you are using the D3vil design mount, if you have not yet purchased your cartographer and are using the stock gantry, it is **strongly** recommended that you buy a right angle mount and switch to Zero mount (see next).
+
+The configuration currently assumes you are using the D3vil Design mount, models for which can be found here:
 https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
 
 For the default mount which uses a flat pack, you will need to follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing), this is not required for the right angle carto if using the Zero mount (see below)
+
+### Cable Bracket
+
+If you want a cable bracket for stock then grab it from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
+
+Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
 
 ## Zero Right Angle mount
 
@@ -61,12 +69,6 @@ to shim it to get it within range!
 
 This model from ZeroDotCmd (aka Zero) might be helpful, long as you have a dial indicator:
 https://www.printables.com/refresh?redirectUrl=%2Fmodel%2F1050369-probe-z-offset-dial-indicator-base
-
-## Cable Bracket
-
-If you want a cable bracket for stock then grab it from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
-
-Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
 
 # Cartographer Firmware
 
