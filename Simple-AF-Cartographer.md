@@ -54,6 +54,11 @@ Zero has provided an alternative mount which mounts where the lidar normally goe
 
 Make sure to use a flathead/flush screw head so it doesn't protrude towards the bed. It is recommended to snip the soldered pins sticking through the coil plate so they are closer to the coil plate.
 
+## Booty Gantry Mount 
+
+If you are using the booty gantry mount, please make sure you verify that the nozzle to coil offset is between 2.5mm and 3.0mm, you may need
+to shim it to get it within range!
+
 ## Cable Bracket
 
 If you want a cable bracket for stock then grab it from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
