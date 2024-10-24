@@ -21,15 +21,6 @@ There is a separate guide for each probe
 
 - If you have a BLTouch, 3dTouch or CrTouch follow the [Bltouch guide](Simple-AF-Bltouch)
 
-# Not Simple AF
-
-If you wish to keep using the nozzle for leveling and z-offset, this is not the guide you are looking for!
-
-If you want to use your strain guages but not prtouch, then check this out instead:
-https://github.com/cryoz/K1_tenso_manual/blob/main/README_ENG.md
-
-If you wish to use the Guilouz Helper script, this guide is not the guide you are looking for!   The Guilouz Helper and Creality scripts for Mainsail and Fluid are **not** compatible with this project.
-
 # The Details
 
 The installation script will perform the following steps:
