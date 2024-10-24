@@ -318,12 +318,6 @@ If you see these messages:
 ```
 It means you have not as yet properly restarted moonraker and/or klipper.    If in doubt just power cycle your machine.
 
-# KAMP Configuration
-
-The installer enables the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, but we use Klipper adaptive mesh, since the KAMP adaptive mesh and the klipper adaptive mesh are exactly the same feature wise, and even by the same author, this project won't offer KAMP adaptive mesh as a configuration option.
-
-**Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
-
 # Configuring Timezone
 
 The /etc/init.d/S58factoryreset has recently been updated not to delete the /etc/localtime, so you can configure it once and it should survive any number of factory resets, following the excellent guide here:
@@ -338,12 +332,10 @@ To update your installation with the latest fixes you should run:
 /usr/data/pellcorp/k1/installer.sh --update
 ```
 
-This backs up your customisations, updates all git repos, downloads new versions of any files and copies applies all changes to your
+This backs up your customisations, updates all git repos, downloads new versions of any files and applies all changes to your
 `/usr/data/printer_data/config` directory and then reapplies your customisations over the top.
 
 Refer to [Update or Reinstall - What gets overriden](Simple-AF-Update-or-Reinstall)
-
-In future, it will be possible to run an update from Fluidd or Mainsail as a result of clicking the Update button in the software section, but that is not currently supported.
 
 # Reinstalling
 
