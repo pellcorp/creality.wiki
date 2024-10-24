@@ -161,7 +161,7 @@ Upon completion *`SAVE_CONFIG`*
 
 ## Axis Twist Compensation
 
-Next it is highly recommended to perform axis twist compensation calibration before doing anything else, this will affect the quality of
+Next it is highly recommended to perform axis twist compensation **if you are using a rear mount**  before doing anything else, this will affect the quality of
 your bed mesh, so best to do it before.
 
 1. Home All (`G28`)
