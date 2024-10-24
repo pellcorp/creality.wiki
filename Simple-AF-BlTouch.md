@@ -234,6 +234,12 @@ Refer to https://github.com/SoftFever/OrcaSlicer/wiki/Calibration for more calib
 This is an excellent resource for all things 3d print tuning:
 https://ellis3dp.com/Print-Tuning-Guide/
 
+# Octoeverywhere Companion
+
+Octoeverywhere can be installed onto the K1 when running the BlTouch, CrTouch or 3dTouch.  However it is strongly recommend that you do not do this as the stress placed on the system by running octoeverywhere is significant.  The octoeverywhere companion running on another device on the same WIFI network as the K1 works great.
+
+https://blog.octoeverywhere.com/octoeverywhere-companion-remote-access-for-any-klipper-printer/
+
 # Moonraker Timelapse
 
 Moonraker timelapse is installed but not enabled by default.  To enable it there are a few steps, you need to add the following include to printer.cfg:
@@ -251,13 +257,6 @@ If you see these messages:
 15:14:24  // Unknown command:"HYPERLAPSE"
 ```
 It means you have not as yet properly restarted moonraker and/or klipper.    If in doubt just power cycle your machine.
-
-# Octoeverywhere Companion
-
-Octoeverywhere can be installed onto the K1 when running the BlTouch, CrTouch or 3dTouch, but it is strongly recommend that you do not do this as the stress placed on the system by running octoeverywhere is significant.  However the octoeverywhere companion running on another device on the same WIFI network as the K1 works great.
-
-https://blog.octoeverywhere.com/octoeverywhere-companion-remote-access-for-any-klipper-printer/
-
 
 # Configuring Timezone
 
