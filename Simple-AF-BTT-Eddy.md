@@ -177,8 +177,6 @@ Upon completion *`SAVE_CONFIG`*
 
 For this first print you can go and do the tuning first (PID Tuning, etc) or you can go ahead and optimise your `z_offset`.  Note you would think that the `z_offset` in `[probe_eddy_current btt_eddy]` would allow you to adjust the z offset for a nice first layer, but it seems like the z_offset does not work that way for btt eddy, so we are using the save-zoffset hack originally from Helper Script for btt eddy until such time as the z_offset does actually work correctly.
 
-**Note:** Because of the save zoffset hack we have added to btt eddy, you dont need to hit the Fluidd / Mainsail save button after baby stepping, its automatically saved to the variables.cfg in the config directory.
-
 ## Bed Mesh
 
 Now you can now run your first bed mesh:
