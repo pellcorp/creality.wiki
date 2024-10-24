@@ -252,11 +252,12 @@ If you see these messages:
 ```
 It means you have not as yet properly restarted moonraker and/or klipper.    If in doubt just power cycle your machine.
 
-# KAMP Configuration
+# Octoeverywhere Companion
 
-The installer enables the KAMP LINE_PURGE and SMART_PARK macros in START_PRINT, but we use Klipper adaptive mesh, since the KAMP adaptive mesh and the klipper adaptive mesh are exactly the same feature wise, and even by the same author, this project won't offer KAMP adaptive mesh as a configuration option.
+Octoeverywhere can be installed onto the K1 when running the BlTouch, CrTouch or 3dTouch, but it is strongly recommend that you do not do this as the stress placed on the system by running octoeverywhere is significant.  However the octoeverywhere companion running on another device on the same WIFI network as the K1 works great.
 
-**Source:** https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
+https://blog.octoeverywhere.com/octoeverywhere-companion-remote-access-for-any-klipper-printer/
+
 
 # Configuring Timezone
 
