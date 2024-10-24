@@ -300,6 +300,12 @@ https://ellis3dp.com/Print-Tuning-Guide/
 
 Some cartographer users choose to use scan only instead of touch and that is easy enough to do once you have finished setting it up, just change the cartotouch.cfg `calibration_method` to be `scan`.   You can then use the CARTOGRAPHER_MODEL parameter to start print from your slicer to select different filament profiles, this is required if you print with different filaments and/or use different bed aurfaces.
 
+# Octoeverywhere Companion
+
+Octoeverywhere cannot be installed onto the K1 when running the Cartographer, the stress placed on the system by running octoeverywhere is too great, however the octoeverywhere companion running on another device on the same WIFI network as the K1 works great.
+
+https://blog.octoeverywhere.com/octoeverywhere-companion-remote-access-for-any-klipper-printer/
+
 # Moonraker Timelapse
 
 Moonraker timelapse is installed but not enabled by default.  To enable it there are a few steps, you need to add the following include to printer.cfg:
