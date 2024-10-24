@@ -59,6 +59,9 @@ Make sure to use a flathead/flush screw head so it doesn't protrude towards the 
 If you are using the booty gantry mount, please make sure you verify that the nozzle to coil offset is between 2.5mm and 3.0mm, you may need
 to shim it to get it within range!
 
+This model from ZeroDotCmd (aka Zero) might be helpful, long as you have a dial indicator:
+https://www.printables.com/refresh?redirectUrl=%2Fmodel%2F1050369-probe-z-offset-dial-indicator-base
+
 ## Cable Bracket
 
 If you want a cable bracket for stock then grab it from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
