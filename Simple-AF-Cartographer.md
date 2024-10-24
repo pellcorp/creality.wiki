@@ -114,7 +114,7 @@ If you have pellcorp-overrides in github but not stored locally, [you need to re
 
 ## Run the installer
 
-To run the script, you must specify the probe you want to use.
+To run the script, you must use the following command:
 
 `/usr/data/pellcorp/k1/installer.sh --install cartotouch`
 
