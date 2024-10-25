@@ -30,13 +30,19 @@ END_PRINT
 
 # Probe Installation
 
-The configuration assumes you are using this mount: https://www.printables.com/model/965667-wip-k1-btt-eddy-rear-mount-v4
+The configuration assumes you are using this mount from ZeroDotCmd: https://www.printables.com/model/1012524-btteddy-creality-k1-k1c-k1-max-mount which mounts where the lidar normally goes, and you can skip axis twist calibration as its not required.
+
+## Rear Mount
+
+Previously the recommended mount is my rear mount, I do not recommend this anymore, as it requires axis twist, but the mount is:
+https://www.printables.com/model/965667-wip-k1-btt-eddy-rear-mount-v4
+
+You will need to enable the alternative config in `btteddy.cfg` and btteddy-k1.cfg or btteddy-k1m.cfg after installation.
 
 If you want a cable bracket for stock then grab ZIMZ excellent cable bracket from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
 
 Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
 
-Zero has provided an alternative mount which mounts where the lidar normally goes: https://www.printables.com/model/1012524-btteddy-creality-k1-k1c-k1-max-mount you can skip axis twist compensation if you use his mount, you will need to enable the alternative config in `btteddy.cfg` and btteddy-k1.cfg or btteddy-k1m.cfg after installation.
 
 # BTT Eddy Firmware
 
