@@ -41,7 +41,7 @@ defined for each of the bed type and filament type combinations.
 
 # Probe Installation
 
-The configuration assumes you are using this mount from ZeroDotCmd: https://www.printables.com/model/1037606-cartographer-3d-right-angle-k1-series-mount  which mounts where the lidar normally goes, and you can skip axis twist calibration as its not required.   **This mount requires the right angle cartographer, not the flat pack!**
+The configuration assumes you are using this mount from ZeroDotCmd: https://www.printables.com/model/1037606-cartographer-3d-right-angle-k1-series-mount which mounts where the lidar normally goes, and you can skip axis twist calibration as its not required.   **This mount requires the right angle cartographer, not the flat pack!**
 
 **IMPORTANT:** Make sure to use a flathead/flush screw heads so they don't protrude towards the bed. It is recommended to snip the soldered pins sticking through the coil plate so they are closer to the coil plate.
 
