@@ -41,11 +41,13 @@ defined for each of the bed type and filament type combinations.
 
 # Probe Installation
 
+The configuration assumes you are using this mount from ZeroDotCmd: https://www.printables.com/model/1037606-cartographer-3d-right-angle-k1-series-mount  which mounts where the lidar normally goes, and you can skip axis twist calibration as its not required.   **This mount requires the right angle cartographer, not the flat pack!**
+
+**IMPORTANT:** Make sure to use a flathead/flush screw heads so they don't protrude towards the bed. It is recommended to snip the soldered pins sticking through the coil plate so they are closer to the coil plate.
+
 ## D3vil Design Mount 
 
-**IMPORTANT:** While currently the default configuration assumes you are using the D3vil design mount, if you have not yet purchased your cartographer and are using the stock gantry, it is **strongly** recommended that you buy a right angle mount and switch to Zero mount (see next).
-
-The configuration currently assumes you are using the D3vil Design mount, models for which can be found here:
+If you have a flat pack cartographer, then you need to use the D3vil Design:
 https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
 
 For the default mount which uses a flat pack, you will need to follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing), this is not required for the right angle carto if using the Zero mount (see below)
@@ -55,12 +57,6 @@ For the default mount which uses a flat pack, you will need to follow the [Assem
 If you want a cable bracket for stock then grab it from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
 
 Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
-
-## Zero Right Angle mount
-
-Zero has provided an alternative mount which mounts where the lidar normally goes: https://www.printables.com/model/1037606-cartographer-3d-right-angle-k1-series-mount you can skip axis twist compensation if you use his mount, you will need to enable the alternative config in cartotouch.cfg and cartographer-k1.cfg or cartographer-k1m.cfg after installation.
-
-Make sure to use a flathead/flush screw head so it doesn't protrude towards the bed. It is recommended to snip the soldered pins sticking through the coil plate so they are closer to the coil plate.
 
 ## Booty Gantry Mount 
 
