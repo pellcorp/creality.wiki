@@ -241,6 +241,8 @@ is any issue with the printer configuration or your carto probe, its possible th
 3. Execute `CARTOGRAPHER_TOUCH CALIBRATE=1`
 Upon completion *`SAVE_CONFIG`*
 
+**Note:** If this fails after 3 tries, you should check to make sure there is not filament stuck to the bottom of your nozzle!
+
 **Note:** For the other calibrations, you were prompted to SAVE_CONFIG, for this particular calibration for whatever reason (maybe an oversight), the SAVE_CONFIG text is not output in the console after running the step, however the Save Config and Restart button at the top of Fluidd or the equivalent in Mainsail should have become active even so.
 
 **Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
