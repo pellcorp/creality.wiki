@@ -60,6 +60,9 @@ Alternatively you could try this: https://www.printables.com/model/893452-cartog
 
 ## Booty Gantry Mount 
 
+You can get the booty gantry mount from here:
+https://github.com/tlace17/K1-Linear-Rail-Gantry/tree/main/STLs/Probe%20Mounts
+
 If you are using the booty gantry mount, please make sure you verify that the nozzle to coil offset is between 2.5mm and 3.0mm, you may need
 to shim it to get it within range!
 
