@@ -26,7 +26,7 @@ Remove the following includes from printer.cfg:
 - `[include cartographer_macro.cfg]`
 - `[include cartographer_calibrate.cfg]`
 
-Add an `[include beacon.cfg]` to printer.cfg
+Add an `[include beacon.cfg]` to printer.cfg and save it (but don't restart yet)
 
 Add a new file called `beacon.cfg` to your config directory with the following contents:
 
@@ -49,13 +49,13 @@ ls /dev/serial/by-id/usb-usb-Beacon_Beacon*
 
 Then replace the line from beacon.cfg:
 
-serial:/dev/serial/by-id/XXX   # change this line to have your beacon id.
+serial: /dev/serial/by-id/usb-Beacon_Beacon_RevD_<..addyourserial..>-if00  # change this line to have your beacon id.
 
 So it should then look something like:
 
 serial: /dev/serial/by-id/usb-Beacon_Beacon_RevD_614e_160020001343303856303820-if00
 
-You should then save the printer.cfg and power cycle your printer.
+You should then save the beacon.cfg and power cycle your printer.
 
 Then hopefully there are no errors and you can continue with calibrating your printer, look I have no idea if this is going to work, but theoretically it should.
 
