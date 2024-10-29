@@ -26,6 +26,8 @@ Remove the following includes from printer.cfg:
 - `[include cartographer_macro.cfg]`
 - `[include cartographer_calibrate.cfg]`
 
+Add an `[include beacon.cfg]` to printer.cfg
+
 Add a new file called `beacon.cfg` to your config directory with the following contents:
 
 ```
@@ -39,7 +41,19 @@ mesh_runs: 2
 
 You will need to replace the `/dev/serial/by-id/usb-Beacon_Beacon_RevD_<..addyourserial..>-if00` with the actual serial that you get by connecting your beacon to your K1.
 
-Add an `[include beacon.cfg]` to printer.cfg
+## Finding the serial ID
+
+Find the serial device for the beacon, from the command line:
+
+ls /dev/serial/by-id/usb-usb-Beacon_Beacon*
+
+Then replace the line from beacon.cfg:
+
+serial:/dev/serial/by-id/XXX   # change this line to have your beacon id.
+
+So it should then look something like:
+
+serial: /dev/serial/by-id/usb-Beacon_Beacon_RevD_614e_160020001343303856303820-if00
 
 You should then save the printer.cfg and power cycle your printer.
 
