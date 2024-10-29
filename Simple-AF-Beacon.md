@@ -16,6 +16,8 @@ ln -s "/usr/data/beacon-klipper/beacon.py" "/usr/data/klipper/klippy/extras/beac
 echo "klippy/extras/beacon.py" >> "/usr/data/klipper/.git/info/exclude"
 ```
 
+**IMPORTANT:** The `install.sh` mentioned by the beacon docs will not work, so please do not try it, just run the steps I have noted here.
+
 # Configure Beacon
 
 Remove the following includes from printer.cfg:
