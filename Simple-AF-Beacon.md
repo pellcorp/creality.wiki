@@ -45,18 +45,31 @@ You will need to replace the `/dev/serial/by-id/usb-Beacon_Beacon_RevD_<..addyou
 
 Find the serial device for the beacon, from the command line:
 
+```
 ls /dev/serial/by-id/usb-usb-Beacon_Beacon*
+```
 
 Then replace the line from beacon.cfg:
 
+```
 serial: /dev/serial/by-id/usb-Beacon_Beacon_RevD_<..addyourserial..>-if00  # change this line to have your beacon id.
+```
 
 So it should then look something like:
 
+```
 serial: /dev/serial/by-id/usb-Beacon_Beacon_RevD_614e_160020001343303856303820-if00
+```
 
 You should then save the beacon.cfg and power cycle your printer.
+
+# Calibration
 
 Then hopefully there are no errors and you can continue with calibrating your printer, look I have no idea if this is going to work, but theoretically it should.
 
 https://docs.beacon3d.com/quickstart/#6-calibrate-beacon
+
+# Printing
+
+I think the existing START_PRINT macro will work for printing but I cannot be certain.   You do need to make sure your slicer has the right gcode configured as documented here:
+https://github.com/pellcorp/creality/wiki/Simple-AF-Cartographer#slicer-settings
