@@ -6,7 +6,7 @@ https://github.com/pellcorp/creality/wiki/Simple-AF-Cartographer
 
 # Beacon Git
 
-Do not do anything after running the installer as there are manual steps required.
+Do not do anything from that Cartographer guide after running the installer as there are manual steps required, that are described here.
 
 So after running the installer lets add beacon like so:
 
