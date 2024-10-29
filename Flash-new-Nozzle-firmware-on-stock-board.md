@@ -16,8 +16,7 @@ noz_version=noz0_120_G30-noz0_015_000
 
 The value should match the noz file from [https://github.com/pellcorp/klipper/tree/master/fw/K1](https://github.com/pellcorp/klipper/tree/master/fw/K1)
 
-![image](https://github.com/user-attachments/assets/187a7817-f474-41de-b5fe-f626f6582d2c)
-
+![image](https://github.com/user-attachments/assets/1eacb26d-308f-4a47-9c12-b9769ece7407)
 
 ## What do I do if I already have k1-klipper and want newer firmware
 
