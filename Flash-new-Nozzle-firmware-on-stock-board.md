@@ -11,7 +11,7 @@ This assumes you are not currently running updated k1-klipper firmware or anythi
 
 ```
 root@K1-0753 /root [#] cat /usr/data/mcu.versions | grep noz
-noz_version=noz0_120_G30-noz0_014_000
+noz_version=noz0_120_G30-noz0_015_000
 ```
 
 The value should match the noz file from [https://github.com/pellcorp/klipper/tree/master/fw/K1](https://github.com/pellcorp/klipper/tree/master/fw/K1)
@@ -25,7 +25,7 @@ So you can instead just download the firmware file and copy it to `/usr/data/kli
 
 ```
 rm /usr/data/klipper/k1/FW/noz*
-wget --no-check-certificate https://github.com/pellcorp/klipper/raw/master/fw/K1/noz0_120_G30-noz0_014_000.bin -O /usr/data/klipper/k1/FW/noz0_120_G30-noz0_014_000.bin
+wget --no-check-certificate https://github.com/pellcorp/klipper/raw/master/fw/K1/noz0_120_G30-noz0_015_000.bin -O /usr/data/klipper/k1/FW/noz0_120_G30-noz0_014_000.bin
 sync
 ```
 
