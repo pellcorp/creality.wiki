@@ -26,6 +26,8 @@ Remove the following includes from printer.cfg:
 - `[include cartographer_macro.cfg]`
 - `[include cartographer_calibrate.cfg]`
 
+Remove the entire `[scanner]` section from printer.cfg
+
 Add an `[include beacon.cfg]` to printer.cfg and save it (but don't restart yet)
 
 Add a new file called `beacon.cfg` to your config directory with the following contents:
