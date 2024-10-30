@@ -148,13 +148,14 @@ Your printer MCU firmware was updated successfully.   If you still see the `MCU 
 If you are using the booty gantry and gantry mount, you will need to adjust the printer.cfg stepper configuration, and the bed mesh configuration in the `btteddy-k1.cfg` or `btteddy-k1m.cfg`.
 
 ## Calibration
-
+### Drive Current Calibration
 1. Home XY (G28 X Y)
 2. Make sure nozzle is centred on bed
 3. Enable Force Move (via the button in the UI) to move your printer so that that eddy is about **20mm** above the bed
 4. Run `BTT_EDDY_CALIBRATE_DRIVE_CURRENT`
 5. Run SAVE_CONFIG
 
+### Mapping Eddy Readings To Nozzle Heights
 6. Home X and Y (`G28 X Y`)
 7. Make sure nozzle is centred on bed
 8. Enable Force Move (via the button in the UI) to move your printer so that that eddy is about **2mm** above the bed
