@@ -4,6 +4,10 @@ So I would start with installing carto touch, so follow the installer:
 
 https://github.com/pellcorp/creality/wiki/Simple-AF-Cartographer
 
+# Beacon Mount
+
+Depending on the mount used, before doing anything else after installation you must change the `[stepper_y]` `max_position` to avoid damaging the beacon when homing or doing bed meshes.   The default rear mount of the beacon shows it probably reduces usable y by at least 25mm, so for a k1 max you should reduce the value from 306 to 281.
+
 # Beacon Git
 
 Do not do anything from that Cartographer guide after running the installer as there are manual steps required, that are described here.
