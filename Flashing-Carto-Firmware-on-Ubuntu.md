@@ -18,7 +18,7 @@ https://ubuntu.com/tutorials/try-ubuntu-before-you-install#1-getting-started
 
 ```
 sudo apt-get update
-sudo apt-get install virtualenv python3-dev python3-pip libffi-dev build-essential git
+sudo apt-get install virtualenv python3-dev python3-pip libffi-dev build-essential git dfu-util
 ```
 
 # Clone Klipper and Cartographer-Klipper
