@@ -6,6 +6,10 @@ Come on over to the pellcorp discord server, here is the invite https://discord.
 
 The `#simple-af-carto` channel has been setup for anyone wanting support for cartographer.
 
+# Thanks
+
+Thanks to Richard from https://cartographer3d.com and Zarboz from https://wattskraken.xyz/ for donating Cartographers to the Simple AF project to add support and continue to support the cartographer.
+
 # Post Installation Changes for rear mounted cartographer
 
 **Please note if you are not using ZeroDotCmd rear mount you must make config changes to cartotouch.cfg and cartographer-k1.cfg or cartographer-k1m.cfg before doing anything else!  See more details below.** 
