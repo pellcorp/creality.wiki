@@ -12,7 +12,7 @@ Thanks to Richard from https://cartographer3d.com and Zarboz from https://wattsk
 
 # Post Installation Changes for rear mounted cartographer
 
-**Please note if you are not using ZeroDotCmd side mount you must make config changes to cartotouch.cfg and cartographer-k1.cfg or cartographer-k1m.cfg before doing anything else!  See [probe installation](#probe-installation) for more details.** 
+<span style="color : red">Please note if you are not using ZeroDotCmd side mount you must make config changes to cartotouch.cfg and cartographer-k1.cfg or cartographer-k1m.cfg before doing anything else!  See [probe installation](#probe-installation) for more details.</span>
 
 # Firmware requirements
 
