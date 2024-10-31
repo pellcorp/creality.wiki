@@ -6,6 +6,10 @@ Come on over to the pellcorp discord server, here is the invite https://discord.
 
 The `#simple-af-btteddy` channel has been setup for anyone wanting support for btt eddy.
 
+# Post Installation Changes for rear mounted btt eddy
+
+**Please note if you are not using ZeroDotCmd rear mount you must make config changes to btteddy.cfg and btteddy-k1.cfg or btteddy-k1m.cfg before doing anything else!  See [probe installation](#probe-installation) for more details.** 
+
 # Firmware requirements
 
 This guide assumes you have a K1, K1C or K1 Max and you are running stock creality firmware 1.3.3.5 or higher, or alternately you are using  [my prerooted firmware](https://github.com/pellcorp/creality/wiki/Prerooted-K1-Firmware).   Any other pre-rooted firmware is explicitly not supported and the installer.sh will validate this and refuse to proceed if you try to use it on different firmware.
