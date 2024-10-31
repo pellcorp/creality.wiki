@@ -4,6 +4,10 @@
 
 - [Flashing Cartographer](Flashing-Carto-Firmware-on-Ubuntu)
 
+[Simple AF Beacon](Simple-AF-Beacon) **COMING SOON**
+
+- [Flashing Beacon](Flashing-Beacon-Firmware-on-Ubuntu)
+
 [Simple AF BTT Eddy](Simple-AF-BTT-Eddy)
 
 - [Flashing BTT Eddy](Flashing-BTT-Eddy-on-Ubuntu)
