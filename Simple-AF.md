@@ -38,4 +38,4 @@ The installation script will perform the following steps:
 - Install KAMP
 - Install Vanilla Klipper
 - Install Guppyscreen
-- Setup bltouch/crtouch/3dtouch, Microprobe, Cartographer or Btt Eddy
+- Setup the probe of course
