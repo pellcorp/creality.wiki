@@ -5,6 +5,7 @@ The **Simple AF** project is for anyone who wants to use a different probe with 
 This project supports the following probes:
 
 - Cartographer
+- Beacon **EXPERIMENTAL SUPPORT COMING SOON**
 - BTT Eddy
 - Microprobe
 - BLTouch, 3dTouch, CrTouch
