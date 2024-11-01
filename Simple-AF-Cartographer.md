@@ -53,12 +53,30 @@ The configuration assumes you are using this mount from ZeroDotCmd: https://www.
 
 **IMPORTANT:** Make sure to use a flathead/flush screw heads so they don't protrude towards the bed. It is recommended to snip the soldered pins sticking through the coil plate so they are closer to the coil plate.
 
+|File                |Section |Key     |Value|
+|--------------------|--------|--------|-----|
+|cartotouch.cfg      |scanner |x_offset|-16.0|
+|                    |        |y_offset|0.0|
+|cartographer-k1.cfg |bed_mesh|mesh_min|10,10|
+|                    |        |mesh_max|210,215|
+|cartographer-k1m.cfg|bed_mesh|mesh_min|10,10|
+|                    |        |mesh_max|287,287|
+
 ## D3vil Design Mount 
 
 If you have a flat pack cartographer, then you need to use the D3vil Design:
 https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
 
 For the default mount which uses a flat pack, you will need to follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing), this is not required for the right angle carto if using the Zero mount (see below)
+
+|File                |Section |Key     |Value|
+|--------------------|--------|--------|-----|
+|cartotouch.cfg      |scanner |x_offset|0.0|
+|                    |        |y_offset|16.86|
+|cartographer-k1.cfg |bed_mesh|mesh_min|30,25|
+|                    |        |mesh_max|210,210|
+|cartographer-k1m.cfg|bed_mesh|mesh_min|10,22|
+|                    |        |mesh_max|290,280|
 
 ### Cable Bracket
 
@@ -76,6 +94,15 @@ to shim it to get it within range!
 
 This model from ZeroDotCmd (aka Zero) might be helpful, long as you have a dial indicator:
 https://www.printables.com/refresh?redirectUrl=%2Fmodel%2F1050369-probe-z-offset-dial-indicator-base
+
+|File                |Section |Key     |Value|
+|--------------------|--------|--------|-----|
+|cartotouch.cfg      |scanner |x_offset|TODO|
+|                    |        |y_offset|TODO|
+|cartographer-k1.cfg |bed_mesh|mesh_min|TODO|
+|                    |        |mesh_max|TODO|
+|cartographer-k1m.cfg|bed_mesh|mesh_min|TODO|
+|                    |        |mesh_max|TODO|
 
 # Cartographer Firmware
 
