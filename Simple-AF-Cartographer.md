@@ -97,7 +97,7 @@ https://www.printables.com/refresh?redirectUrl=%2Fmodel%2F1050369-probe-z-offset
 
 |File                |Section |Key     |Value|
 |--------------------|--------|--------|-----|
-|cartotouch.cfg      |scanner |x_offset|TODO|
+|cartotouch.cfg      |scanner |x_offset|0.0|
 |                    |        |y_offset|TODO|
 |cartographer-k1.cfg |bed_mesh|mesh_min|TODO|
 |                    |        |mesh_max|TODO|
