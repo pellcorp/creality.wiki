@@ -151,9 +151,10 @@ Your printer MCU firmware was updated successfully.   If you still see the `MCU 
 
 If you are using the booty gantry and gantry mount, you will need to adjust the printer.cfg stepper configuration, and the bed mesh configuration in the `btteddy-k1.cfg` or `btteddy-k1m.cfg`.
 
+## Calibration
+
 **IMPORTANT:** It is extremely important that you perform the following calibrations while the btt eddy is cool, if you calibrate the eddy hot, you will experience `Error during homing z: Eddy current sensor error` errors while homing and performing bed mesh if the btt is significantly cooler than it was while doing initial calibration.   I suggest keeping the btt eddy below 30c during the next two calibration steps.  When we get to temp calibration of course that will be different, but the BTT_EDDY_CALIBRATE_DRIVE_CURRENT and BTT_EDDY_CURRENT_CALIBRATE must be done cold.
 
-## Calibration
 ### Drive Current Calibration
 1. Home XY (G28 X Y)
 2. Make sure nozzle is centred on bed
