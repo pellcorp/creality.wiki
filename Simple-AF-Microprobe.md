@@ -254,12 +254,9 @@ To update your installation with the latest fixes you should run:
 /usr/data/pellcorp/k1/installer.sh --update
 ```
 
-This backs up your customisations, updates all git repos, downloads new versions of any files and copies applies all changes to your
-`/usr/data/printer_data/config` directory and then reapplies your customisations over the top.
+This backs up your customisations, updates the creality repo, applies all changes to your `/usr/data/printer_data/config` directory and then reapplies your customisations over the top.
 
 Refer to [Update or Reinstall - What gets overriden](Simple-AF-Update-or-Reinstall)
-
-In future, it will be possible to run an update from Fluidd or Mainsail as a result of clicking the Update button in the software section, but that is not currently supported.
 
 # Reinstalling
 
