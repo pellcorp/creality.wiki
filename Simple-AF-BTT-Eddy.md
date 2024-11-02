@@ -130,6 +130,33 @@ will be the Installing Klipper stage!)
 You can also prefix the installer command with `AF_GIT_CLONE=ssh` to force git to clone via ssh, this will take a **lot** longer, but it will never time out, so its good in a pinch if you are getting repeated klipper repo clone failures.
 </details>
 
+
+<details>
+<summary>Manual BTT Eddy Serial Device configuration</summary>
+You may have to update the `[mcu eddy]` section in the btteddy.cfg with the correct btt eddy serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a btt eddy attached - skipping auto configuration`
+
+Open the `btteddy.cfg` in fluidd or mainsail and edit it there if needed.
+
+Find the serial device for the btt eddy, from the command line:
+```
+ls /dev/serial/by-id/usb-Klipper_rp2040*
+```
+
+Then replace the `[mcu eddy]` line from `btteddy.cfg`:
+
+```
+serial: /dev/serial/by-id/usb-Klipper_rp2040_45503571288CBAF8-if00   # change this line to have your b id.
+```
+
+So it should then look something like:
+
+```
+serial: /dev/serial/by-id/usb-Klipper_rp2040_45503571288CBAF8-if00
+```
+
+Restart klipper if you had to change the `serial` entry.
+</details>
+
 # Post Installation
 
 ## MCU Firmware updates are pending
