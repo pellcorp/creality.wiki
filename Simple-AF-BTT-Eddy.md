@@ -63,8 +63,6 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/install-and-upda
 
 ZeroDotCmd (aka Zero on discord) has provided an excellent BTT Eddy installation video, you can find it https://www.youtube.com/watch?v=B17sS1klRxA
 
-**Important:** Using the save-zoffset.cfg from Zero seems like it is required for decent first layers on the btt eddy, this funcionality will be absorbed into Simple AF soon.
-
 ## Factory Reset 
 
 You **must** do a factory reset before running the installer.sh.   Follow these steps to do a factory reset, which retains root access and skips the startup calibration checks:
