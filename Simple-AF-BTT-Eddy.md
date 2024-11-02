@@ -187,7 +187,7 @@ If you are using the booty gantry and gantry mount, you will need to adjust the 
 **Note:** The `BTTEDDY_CALIBRATE_DRIVE_CURRENT`, `BTTEDDY_CURRENT_CALIBRATE` and `BTTEDDY_TEMPERATURE_PROBE_CALIBRATE` macros will turn on the auxiliary fan until the btt eddy temp is less than 30c before starting the actual calibration.  If you are in a hot climate you may need to adjust the `btteddy_macro.cfg` `variable_calibration_max_temp` value to something higher than 30c if you can't get the btt eddy under 30c with the aux fan easily.
 
 ### Drive Current Calibration
-1. Home XY (G28 X Y)
+1. Home XY (`G28 X Y`)
 2. Make sure nozzle is centred on bed
 3. Enable Force Move (via the button in the UI) to move your printer so that that eddy is about **20mm** above the bed
 4. Run `BTTEDDY_CALIBRATE_DRIVE_CURRENT`
