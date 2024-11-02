@@ -8,7 +8,7 @@ The `#simple-af-btteddy` channel has been setup for anyone wanting support for b
 
 # Post Installation Changes for rear mounted btt eddy
 
-**Please note if you are not using ZeroDotCmd side mount you must make config changes to btteddy.cfg and btteddy-k1.cfg or btteddy-k1m.cfg before doing anything else!  See [probe installation](#probe-installation) for more details.** 
+**Please note if you are not using ZeroDotCmd side mount you must make post install config changes to btteddy.cfg and btteddy-k1.cfg or btteddy-k1m.cfg before homing your printer or doing a bed mesh!  See [probe installation](#probe-installation) for more details.** 
 
 # Firmware requirements
 
