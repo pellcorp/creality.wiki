@@ -332,8 +332,6 @@ This backs up your customisations, updates the creality repo, applies all change
 
 Refer to [Update or Reinstall - What gets overriden](Simple-AF-Update-or-Reinstall)
 
-In future, it will be possible to run an update from Fluidd or Mainsail as a result of clicking the Update button in the software section, but that is not currently supported.
-
 # Reinstalling
 
 A reinstall is only needed if you are switching probes or one or more github repos have got into an inconsistent state, so you can force a reinstall with the `--reinstall` argument in place of the `--install` argument.  The difference to a `--install`, is a `--install` will only finish up a partial install that failed due to a network failure or the like.
