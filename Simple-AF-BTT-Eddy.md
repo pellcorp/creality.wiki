@@ -154,24 +154,41 @@ If you are using the booty gantry and gantry mount, you will need to adjust the 
 
 ## Calibration
 
-**IMPORTANT:** It is extremely important that you perform the following calibrations while the btt eddy is cool, if you calibrate the eddy hot, you will experience `Error during homing z: Eddy current sensor error` errors while homing and performing bed mesh if the btt is significantly cooler than it was while doing initial calibration.   I suggest keeping the btt eddy below 30c during the next two calibration steps.  When we get to temp calibration of course that will be different, but the BTT_EDDY_CALIBRATE_DRIVE_CURRENT and BTT_EDDY_CURRENT_CALIBRATE must be done cold.
+**IMPORTANT:** It is extremely important that you perform the following calibrations while the btt eddy is cool, if you calibrate the eddy hot, you will experience `Error during homing z: Eddy current sensor error` errors while homing and performing bed mesh if the btt is significantly cooler than it was while doing initial calibration.   I suggest keeping the btt eddy below 30c during the next two calibration steps.  When we get to temp calibration of course that will be different, but the BTTEDDY_CALIBRATE_DRIVE_CURRENT and BTTEDDY_CURRENT_CALIBRATE must be done cold.
 
 ### Drive Current Calibration
 1. Home XY (G28 X Y)
 2. Make sure nozzle is centred on bed
 3. Enable Force Move (via the button in the UI) to move your printer so that that eddy is about **20mm** above the bed
-4. Run `BTT_EDDY_CALIBRATE_DRIVE_CURRENT`
+4. Run `BTTEDDY_CALIBRATE_DRIVE_CURRENT`
 5. Run SAVE_CONFIG
 
+**Source: ** https://github.com/bigtreetech/Eddy?tab=readme-ov-file#2-drive-current-calibration
+
 ### Mapping Eddy Readings To Nozzle Heights
+
 6. Home X and Y (`G28 X Y`)
 7. Make sure nozzle is centred on bed
 8. Enable Force Move (via the button in the UI) to move your printer so that that the nozzle is about **2mm** above the bed
-9. Run `BTT_EDDY_CURRENT_CALIBRATE` (Triggers manual z offset calibration - paper test)
+9. Run `BTTEDDY_CURRENT_CALIBRATE` (Triggers manual z offset calibration - paper test)
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
 **WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
+
+**Source:** https://github.com/bigtreetech/Eddy?tab=readme-ov-file#3-mapping-eddy-readings-to-nozzle-heights
+
+###  Temperature Compensation Calibration
+
+10. Home X and Y (`G28 X Y`)
+11. Make sure nozzle is centred on bed
+12. Enable Force Move (via the button in the UI) to move your printer so that that the nozzle is about **2mm** above the bed
+13. Run `BTTEDDY_TEMPERATURE_PROBE_CALIBRATE`
+Upon completion *`SAVE_CONFIG`*
+
+**WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
+
+**Source:** https://github.com/bigtreetech/Eddy?tab=readme-ov-file#5-temperature-compensation-calibration-eddy-usb-only
 
 ## Axis Twist Compensation
 
