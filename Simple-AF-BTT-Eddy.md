@@ -191,7 +191,7 @@ If you are using the booty gantry and gantry mount, you will need to adjust the 
 4. Run `BTTEDDY_CALIBRATE_DRIVE_CURRENT`
 5. Run SAVE_CONFIG
 
-**Source: ** https://github.com/bigtreetech/Eddy?tab=readme-ov-file#2-drive-current-calibration
+**Source:** https://github.com/bigtreetech/Eddy?tab=readme-ov-file#2-drive-current-calibration
 
 ### Mapping Eddy Readings To Nozzle Heights
 
