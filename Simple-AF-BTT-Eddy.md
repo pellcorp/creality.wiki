@@ -47,7 +47,6 @@ If you want a cable bracket for stock then grab ZIMZ excellent cable bracket fro
 
 Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
 
-
 # BTT Eddy Firmware
 
 It is assumed that you have flashed your eddy with the firmware from https://github.com/pellcorp/klipper/blob/master/fw/K1/btteddy.uf2
@@ -76,7 +75,9 @@ chmod +x S58factoryreset
 ./S58factoryreset reset
 ```
 
-**IMPORTANT:** Do not `CTRL-C` or close the terminal running this command until your printer disconnects the session itself, doing so will interrupt the factory reset and leave things in a weird state.
+**IMPORTANT:** Do not `CTRL-C` or close the terminal running this command until your printer disconnects the session itself, or the K1 screen UI reappears with the 3002 error, doing so will interrupt the factory reset and leave things in a weird state.
+
+![](image/error3002.jpg)
 
 ## Clone the Repo
 
