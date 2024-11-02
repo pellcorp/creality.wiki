@@ -130,6 +130,9 @@ will be the Installing Klipper stage!)
 You can also prefix the installer command with `AF_GIT_CLONE=ssh` to force git to clone via ssh, this will take a **lot** longer, but it will never time out, so its good in a pinch if you are getting repeated klipper repo clone failures.
 </details>
 
+# Post Installation
+
+## Troubleshooting
 
 <details>
 <summary>Manual BTT Eddy Serial Device configuration</summary>
@@ -156,8 +159,6 @@ serial: /dev/serial/by-id/usb-Klipper_rp2040_45503571288CBAF8-if00
 
 Restart klipper if you had to change the `serial` entry.
 </details>
-
-# Post Installation
 
 ## MCU Firmware updates are pending
 
