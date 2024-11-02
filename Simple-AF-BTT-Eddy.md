@@ -146,7 +146,7 @@ ls /dev/serial/by-id/usb-Klipper_rp2040*
 Then replace the `[mcu eddy]` line from `btteddy.cfg`:
 
 ```
-serial: /dev/serial/by-id/usb-Klipper_rp2040_45503571288CBAF8-if00   # change this line to have your b id.
+serial: /dev/serial/by-id/XXX  # change this based on your device
 ```
 
 So it should then look something like:
