@@ -183,6 +183,36 @@ You can also prefix the installer command with `AF_GIT_CLONE=ssh` to force git t
 
 # Post Installation
 
+## Troubleshooting
+
+https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troubleshooting
+
+<details>
+<summary>Manual Cartographer Serial Device configuration</summary>
+You may have to update the [scanner] section in the cartotouch.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
+
+Open the `cartotouch.cfg` in fluidd or mainsail and edit it there if needed.
+
+Find the serial device for the cartographer, from the command line:
+```
+ls /dev/serial/by-id/usb-Cartographer*
+```
+
+Then replace the `[scanner]` line from `cartotouch.cfg`:
+
+```
+serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
+```
+
+So it should then look something like:
+
+```
+serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
+```
+
+Restart klipper if you had to change the `serial` entry.
+</details>
+
 ## MCU Firmware updates are pending
 
 At the end of the installer process if you get this message:
@@ -215,36 +245,6 @@ If you really want to use more than 32 microsteps, you will need to switch to my
 ```
 
 This change will persist for updates, but not for a reinstall
-
-## Troubleshooting
-
-https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troubleshooting
-
-<details>
-<summary>Manual Cartographer Serial Device configuration</summary>
-You may have to update the [scanner] section in the cartotouch.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
-
-Open the `cartotouch.cfg` in fluidd or mainsail and edit it there if needed.
-
-Find the serial device for the cartographer, from the command line:
-```
-ls /dev/serial/by-id/usb-Cartographer*
-```
-
-Then replace the `[scanner]` line from `cartotouch.cfg`:
-
-```
-serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
-```
-
-So it should then look something like:
-
-```
-serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
-```
-
-Restart klipper if you had to change the `serial` entry.
-</details>
 
 ## Calibration
 
