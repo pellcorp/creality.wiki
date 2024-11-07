@@ -237,7 +237,7 @@ If you are using the booty gantry and gantry mount, you will need to adjust the 
 
 For cartographer you cannot use more than `microsteps: 32`, the MCU cannot handle both more microsteps and cartographer, it puts too much pressure on the system and it will throw timer too close during bed meshes.
 
-If you really want to use more than 32 microsteps, you will need to switch to my older klipper repo with the following command:
+If even after this change, you continue to experience timer too close during normal printing, you can switch to my older klipper repo with the following command:
 
 ```
 /usr/data/pellcorp/k1/installer.sh --update-repo
