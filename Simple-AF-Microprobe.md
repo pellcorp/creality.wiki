@@ -2,9 +2,18 @@
 
 # Where can I get help?
 
-Come on over to the pellcorp discord server, here is the invite https://discord.com/invite/2uGDzyJ3WX
+Come on over to the pellcorp discord server, here is the invite https://discord.gg/tQFy85DWEV
 
 The `#simple-af-support` channel has been setup for anyone wanting support for microprobe.
+
+Once you accept the invite, you will also need to prove you are human by clicking on the YAGPDB.xyz link to solve a captcha:
+
+![image](https://github.com/user-attachments/assets/fcf1e531-a5d9-4b88-bac0-1a1f17de6eda)
+
+Then you should be able to open the #rules channel, click the Agree link to get access to all the channels:
+![image](https://github.com/user-attachments/assets/d73b3b7d-62cc-4226-b6b9-3aa3432a9e96)
+
+I know its a pain, but we were getting unwanted bots on the server and had no choice.
 
 # Firmware requirements
 
