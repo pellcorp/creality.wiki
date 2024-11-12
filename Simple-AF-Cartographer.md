@@ -100,10 +100,10 @@ You can get the booty gantry mount from here:
 https://github.com/tlace17/K1-Linear-Rail-Gantry/tree/main/STLs/Probe%20Mounts
 
 If you are using the booty gantry mount, please make sure you verify that the nozzle to coil offset is between 2.5mm and 3.0mm, you may need
-to shim it to get it within range!   Likely at least a 0.5mm spacer is required to move the Carto closer to the bed.
+to shim it to get it within range!   At least a 0.5mm spacer might be required to move the Carto closer to the bed.
 
-This model from ZeroDotCmd (aka Zero) might be helpful, long as you have a dial indicator:
-https://www.printables.com/refresh?redirectUrl=%2Fmodel%2F1050369-probe-z-offset-dial-indicator-base
+To verify the nozzle offset of the carto you can use this model recommended by the cartographer team:
+https://www.printables.com/model/1060868-cartographer-probe-nozzle-offset-tool
 
 |File                |Section |Key     |Value|
 |--------------------|--------|--------|-----|
