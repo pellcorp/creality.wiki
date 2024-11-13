@@ -69,7 +69,7 @@ chmod +x S58factoryreset
 ./S58factoryreset reset
 ```
 
-**IMPORTANT:** Do not `CTRL-C` or close the terminal running this command until your printer disconnects the session itself, or the K1 screen UI reappears with the 3002 error, doing so will interrupt the factory reset and leave things in a weird state.
+**IMPORTANT:** Do not `CTRL-C` or close the terminal running this command until your printer disconnects the session itself, or the K1 screen UI reappears with **or without** the 3002 error, doing so will interrupt the factory reset and leave things in a weird state.
 
 ![error3002](https://github.com/user-attachments/assets/3d10c9ce-60a4-44d0-bb97-ea5d4c50fc14)
 
