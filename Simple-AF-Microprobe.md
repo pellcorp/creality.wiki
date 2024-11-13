@@ -84,7 +84,7 @@ chmod +x S58factoryreset
 ./S58factoryreset reset
 ```
 
-**IMPORTANT:** Do not `CTRL-C` or close the terminal running this command until your printer disconnects the session itself, or the K1 screen UI reappears with **or without** the 3002 error, doing so will interrupt the factory reset and leave things in a weird state.
+**IMPORTANT:** Do not `CTRL-C` or close the terminal running this command until your printer disconnects the session itself, or the K1 screen UI reappears with **or without** the 3002 error, doing so will interrupt the factory reset and leave things in a weird state.  Please ignore 'New firmware is found' message, do not do anything on the screen.
 
 ![image](https://github.com/user-attachments/assets/470b826c-bbc0-4361-aaae-be53f489f248)
 
