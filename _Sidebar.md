@@ -16,4 +16,11 @@
 
 [Simple AF Bltouch, CrTouch and 3dTouch](Simple-AF-Bltouch)
 
-[Help Simple AF](https://gofund.me/2033eedb)
+# Donations
+
+If you are looking for a way to support the project, and its entirely optional, this is my preferred approach.   The go fund me objective is $799 AUD (approx 516 USD) which seems to be about the normal RRP for a K1 in Australia.
+
+If you can't donate via go fund me directly, I have also added a kofi account.
+
+- https://gofund.me/2033eedb
+- https://ko-fi.com/pellcorp49698
