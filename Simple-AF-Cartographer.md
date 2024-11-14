@@ -1,8 +1,6 @@
 **I AM NOT RESPONSIBLE FOR DAMAGE TO YOUR PRINTER - INSTALLING CUSTOM FIRMWARE IS A RISK**
 
-# Want to help?
-
-![](./donate.svg)
+![](donate.svg)
 
 # Where can I get help?
 
