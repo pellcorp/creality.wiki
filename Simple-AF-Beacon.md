@@ -1,5 +1,11 @@
 **I AM NOT RESPONSIBLE FOR DAMAGE TO YOUR PRINTER - INSTALLING CUSTOM SOFTWARE IS A RISK**
 
+# Donations
+
+I am currently doing a GoFundMe fundraiser to purchase an additional K1 printer, just so we can push out fixed and new features a bit faster.
+
+https://gofund.me/2033eedb
+
 # Where can I get help?
 
 Come on over to the pellcorp discord server, here is the invite https://discord.gg/tQFy85DWEV
