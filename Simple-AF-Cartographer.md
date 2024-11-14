@@ -2,7 +2,7 @@
 
 # Donations
 
-I am currently doing a GoFundMe fundraiser to purchase an additional K1 printer, just so we can push out fixed and new features a bit faster.
+I am currently doing a GoFundMe fundraiser to purchase an additional K1 printer, just so we can push out fixes and new features a bit faster.
 
 https://gofund.me/2033eedb
 
