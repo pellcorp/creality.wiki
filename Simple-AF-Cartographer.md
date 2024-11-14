@@ -284,10 +284,10 @@ After the save config you have to do the CARTOGRAPHER_THRESHOLD_SCAN
 **WARNING:** For this next step, it is really important to be near your printer for this step, because if there
 is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
 
-1. Home All (`G28`)
-2. Make sure nozzle is centred on bed
-3. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
-4. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=1500 MAX=5000 STEP=100 VERIFY_SAMPLES=50 TARGET=0.08`
+6. Home All (`G28`)
+7. Make sure nozzle is centred on bed
+8. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
+9. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=1500 MAX=5000 STEP=100 VERIFY_SAMPLES=50 TARGET=0.08`
 Upon completion *`SAVE_CONFIG`*
 
 After the save config you have to do the touch calibration.   
@@ -295,9 +295,9 @@ After the save config you have to do the touch calibration.
 **WARNING:** For this next step, it is really important to be near your printer for this step, because if there
 is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
 
-1. Home All (`G28`)
-2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
-3. Execute `CARTOGRAPHER_TOUCH CALIBRATE=1`
+10. Home All (`G28`)
+11. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
+12. Execute `CARTOGRAPHER_TOUCH CALIBRATE=1`
 Upon completion *`SAVE_CONFIG`*
 
 **Note:** If this fails after 3 tries, you should check to make sure there is not filament stuck to the bottom of your nozzle!
