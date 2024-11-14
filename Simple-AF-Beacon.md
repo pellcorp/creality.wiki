@@ -2,9 +2,9 @@
 
 # Donations
 
-I am currently doing a GoFundMe fundraiser to purchase an additional K1 printer, just so we can push out fixed and new features a bit faster.
-
-https://gofund.me/2033eedb
+I am raising funds to purchase a additional K1 to make it possible to accelerate bug fixes and new features, you have two choices to donate:
+- https://gofund.me/2033eedb
+- https://ko-fi.com/pellcorp49698
 
 # Where can I get help?
 
