@@ -1,7 +1,5 @@
 **I AM NOT RESPONSIBLE FOR DAMAGE TO YOUR PRINTER - INSTALLING CUSTOM FIRMWARE IS A RISK**
 
-![](donate.svg)
-
 # Where can I get help?
 
 Come on over to the pellcorp discord server, here is the invite https://discord.gg/tQFy85DWEV
