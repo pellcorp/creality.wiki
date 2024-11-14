@@ -16,7 +16,4 @@
 
 [Simple AF Bltouch, CrTouch and 3dTouch](Simple-AF-Bltouch)
 
-
-***
-
-[Donate Now!](https://gofund.me/2033eedb)
+[Help Simple AF](https://gofund.me/2033eedb)
