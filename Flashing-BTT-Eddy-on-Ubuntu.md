@@ -2,17 +2,13 @@
 
 It is really important that you update the firmware on your eddy before doing an installation, otherwise the serial config will be wrong.
 
-# Creating a Live USB Key
+# On Windows or Linux Desktop
 
-If you do not have a Raspberry PI or an Linux Desktop or Server machine, you can create a live USB and boot into that, the following instructions work fine on a Usb Key, just make sure the USB is at least 8GB in size to allow for installing the packages we need and cloning klipper.
+Flashing the btt eddy is really easy, there is no need to have a Live USB or anything, all you need is the btteddy.uf2 file from https://github.com/pellcorp/klipper/blob/master/fw/K1/btteddy.uf2.
 
-https://ubuntu.com/tutorials/try-ubuntu-before-you-install#1-getting-started
+# On K1
 
-# Install some deps on Ubuntu 
-
-```
-sudo apt-get install build-essential git libusb-1.0.0-dev pkg-config
-```
+TODO - it is possible to flash the eddy directly on the K1, but I have not confirmed these steps as yet, I will update the wiki once I have.
 
 # Flashing
 
@@ -20,37 +16,10 @@ sudo apt-get install build-essential git libusb-1.0.0-dev pkg-config
 
 You need to connect your btt eddy to your computer in BOOTSEL mode, you do this by disconnecting the eddy usb, and then push and hold boot button on Eddy (It's next to where the cable plugs in) and at the same time, plug in the cable to your computer.
 
-You know its correct if you run an `lsusb` and see:
-![image](https://github.com/user-attachments/assets/a7c9a83b-b108-4529-94c0-8c0106f9275f)
+On windows or a Linux Desktop if you successfully connected the eddy in bootsel mode, it will be mounted as a new drive on your computer.
 
 ## Flashing btteddy.uf2 file
 
-First of all you need klipper:
+Copy the btteddy.uf2 file across to the btt eddy drive, it should automatically flash the eddy and disconnect for you.
 
-```
-git clone https://github.com/pellcorp/klipper.git
-```
-
-Then we need to build the rp2040_flash flasher:
-```
-cd klipper/lib/rp2040_flash
-make
-cd -
-```
-
-**Note:** If make fails you forgot to install `build-essential` package:
-
-```
-sudo apt-get install build-essential
-```
-
-Then try the make again
-
-Then we need to do the actual flashing:
-
-```
-cd klipper
-sudo python3 ./scripts/flash_usb.py -t rp2040 -d 2e8a:0003 fw/K1/btteddy.uf2
-```
-
-**Note:** We are not compiling new firmware, just flashing the firmware I have already prepared.
+Once this is done go ahead and reconnect your eddy to your K1.
