@@ -49,7 +49,7 @@ The Simple AF installer assumes you are using a rear mounted bltouch, and this m
 
 |File                |Section |Key     |Value|
 |--------------------|--------|--------|-----|
-|bltouch.cfg      |scanner |x_offset|0.0|
+|bltouch.cfg      |bltouch |x_offset|0.0|
 |                    |        |y_offset|25.25|
 |bltouch-k1.cfg |bed_mesh|mesh_min|5,30|
 |                    |        |mesh_max|210,209|
@@ -63,7 +63,7 @@ https://www.printables.com/model/1073375-cr-touch-mount-k1-k1maxk1c-zero-y-offse
 
 |File                |Section |Key     |Value|
 |--------------------|--------|--------|-----|
-|bltouch.cfg      |scanner |x_offset|-37.0|
+|bltouch.cfg      |bltouch |x_offset|-37.0|
 |                    |        |y_offset|0.0|
 |bltouch-k1.cfg |bed_mesh|mesh_min|3,5|
 |                    |        |mesh_max|192,215|
