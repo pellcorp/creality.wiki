@@ -43,7 +43,34 @@ END_PRINT
 
 # Probe Installation
 
-The configuration assumes you are using this mount: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
+## Bltouch Rear Mounted
+
+The Simple AF installer assumes you are using a rear mounted bltouch, and this mount: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
+
+|File                |Section |Key     |Value|
+|--------------------|--------|--------|-----|
+|bltouch.cfg      |scanner |x_offset|0.0|
+|                    |        |y_offset|25.25|
+|bltouch-k1.cfg |bed_mesh|mesh_min|5,30|
+|                    |        |mesh_max|210,209|
+|bltouch-k1m.cfg|bed_mesh|mesh_min|5,30|
+|                    |        |mesh_max|285,280|
+
+## CR-Touch Side mount
+
+If you have a CR-Touch you can try this side mount:
+https://www.printables.com/model/1073375-cr-touch-mount-k1-k1maxk1c-zero-y-offset
+
+|File                |Section |Key     |Value|
+|--------------------|--------|--------|-----|
+|bltouch.cfg      |scanner |x_offset|-37|
+|                    |        |y_offset|0.0|
+|bltouch-k1.cfg |bed_mesh|mesh_min|3,5|
+|                    |        |mesh_max|192,215|
+|bltouch-k1m.cfg|bed_mesh|mesh_min|TBD|
+|                    |        |mesh_max|TBD|
+
+## Wiring
 
 The probe and the TOUCH port on the Nozzle MCU board both mate with a 5-pin Molex Picoblade connector. A 5-pin cable is needed to connect the probe to the TOUCH port.
 
@@ -71,13 +98,6 @@ Connect to TOUCH port on the nozzle MCU. it is accessible from the side left (LI
 **IMPORTANT:** The configuration file assumes a bltouch is mounted on the back of the tool head.   If you have a Crtouch or are mounting your bltouch or 3dtouch using a different model, you must make additional changes to the bltouch-k1.cfg or bltouch-k1m.cfg files before trying to home your printer.
 
 **Source:** Portions of this section are copied from the K1 Bltouch guide for helper script.
-
-## CrTouch
-
-Unfortunately I don't have a CrTouch, so ive never tested it, but I know its possible to use it, this is a model I know other users have used,
-https://www.printables.com/model/777638-cr-touch-mount-k1-k1maxk1c
-
-But currently I don't have all the right config changes that are required, but probably you will need the change the min and max mesh, max and min positions for y and x might need to be changed.
 
 # Installation
 
