@@ -9,25 +9,15 @@ If you can't donate via go fund me directly, I have also added a kofi account.
 - https://gofund.me/2033eedb
 - https://ko-fi.com/pellcorp49698
 
-# What about CrTouch and 3dTouch
-
-Yep you can use a CrTouch or 3dTouch as an alternative to a BlTouch, however I have not personally used either of these with a K1 and so I can't currently provide detailed guidance on what config is required.   I also think 3dTouch might require slightly different wiring.
-
 # Where can I get help?
 
 Come on over to the pellcorp discord server, here is the invite https://discord.gg/tQFy85DWEV
 
 The `#simple-af-support` channel has been setup for anyone wanting support for bltouch, crtouch or 3dtouch.
 
-Once you accept the invite, you will be sent a DM from YAGPDB.xyz with a link you need to open to solve a captcha to prove you are not a robot:
+# What about CrTouch and 3dTouch
 
-![image](https://github.com/user-attachments/assets/fcf1e531-a5d9-4b88-bac0-1a1f17de6eda)
-
-Then you should be able to open the #rules channel, click the Agree link to get access to all the channels:
-
-![image](https://github.com/user-attachments/assets/d73b3b7d-62cc-4226-b6b9-3aa3432a9e96)
-
-I know its a pain, but we were getting unwanted bots on the server and had no choice.
+Yep you can use a CrTouch or 3dTouch as an alternative to a BlTouch, however I have not personally used either of these with a K1 and so I can't currently provide detailed guidance on what config is required.   I also think 3dTouch might require slightly different wiring.
 
 # Firmware requirements
 
