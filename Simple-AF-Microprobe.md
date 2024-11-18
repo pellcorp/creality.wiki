@@ -15,16 +15,6 @@ Come on over to the pellcorp discord server, here is the invite https://discord.
 
 The `#simple-af-support` channel has been setup for anyone wanting support for microprobe.
 
-Once you accept the invite, you will be sent a DM from YAGPDB.xyz with a link you need to open to solve a captcha to prove you are not a robot:
-
-![image](https://github.com/user-attachments/assets/fcf1e531-a5d9-4b88-bac0-1a1f17de6eda)
-
-Then you should be able to open the #rules channel, click the Agree link to get access to all the channels:
-
-![image](https://github.com/user-attachments/assets/d73b3b7d-62cc-4226-b6b9-3aa3432a9e96)
-
-I know its a pain, but we were getting unwanted bots on the server and had no choice.
-
 # Firmware requirements
 
 This guide assumes you have a K1, K1C or K1 Max and you are running stock creality firmware 1.3.3.5 or higher, or alternately you are using  [my prerooted firmware](https://github.com/pellcorp/creality/wiki/Prerooted-K1-Firmware).   Any other pre-rooted firmware is explicitly not supported and the installer.sh will validate this and refuse to proceed if you try to use it on different firmware.
