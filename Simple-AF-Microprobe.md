@@ -11,7 +11,7 @@ If you can't donate via go fund me directly, I have also added a kofi account.
 
 # Where can I get help?
 
-Come on over to the pellcorp discord server, here is the invite https://discord.gg/tQFy85DWEV
+Come on over to the pellcorp discord server, here is the invite https://discord.gg/2uGDzyJ3WX
 
 The `#simple-af-support` channel has been setup for anyone wanting support for microprobe.
 
