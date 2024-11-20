@@ -206,10 +206,12 @@ If you are using the booty gantry and gantry mount, you will need to adjust the 
 
 6. Home X and Y (`G28 X Y`)
 7. Make sure nozzle is centred on bed
-8. Enable Force Move (via the button in the UI) to move your printer so that that the nozzle is about **2mm** above the bed
+8. Enable Force Move (via the button in the UI) to move your printer so that that the **nozzle** is about **2mm** above the bed.   
 9. Run `BTTEDDY_CURRENT_CALIBRATE` (Triggers manual z offset calibration - paper test)
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
+
+**Note:** The reason for the tip of nozzle being about 2mm above the bed is that as part of this calibration we will be temporarily saying that the position the nozzle is at right now is 0Z, so if you try to start your paper test when the nozzle is more than about 2mm above the bed, you might end up triggering a nozzle out of bounds error, if we have to jog the nozzle down more than 5mm for example.
 
 **WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
 
