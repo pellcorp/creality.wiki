@@ -61,7 +61,7 @@ https://docs.cartographer3d.com/cartographer-probe/firmware/broken-katapult-boot
 
 ```
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f $HOME/firmware/v2-v3/survey/5.0.0/Survey_Cartographer_K1_USB_8kib_offset.bin -d $CATAPULT_DEV
+sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f $HOME/cartographer-klipper/firmware/v2-v3/survey/5.0.0/Survey_Cartographer_K1_USB_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 You should see output this this:
