@@ -43,6 +43,14 @@ END_PRINT
 
 # Probe Installation
 
+## K1M vs K1/K1C/K1SE
+
+On a K1M you can use the lidar cable either directly by repinning it, or via the pass through lidar port on the toolhead.  However you cannot use the lidar port on the toolhead for K1, K1C or K1SE.   The reason this does not work is because for Lidar on the K1M creality actually routes a completely separate USB cable from the mainboard.
+
+TODO - provide more details
+
+## Side Mount
+
 The configuration assumes you are using this mount from ZeroDotCmd: https://www.printables.com/model/1012524-btteddy-creality-k1-k1c-k1-max-mount which mounts where the lidar normally goes, and you can skip axis twist calibration as its not required.
 
 ## Rear Mount
