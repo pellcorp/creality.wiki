@@ -76,14 +76,14 @@ The following configuration changes are used for this mount, but they are also t
 |cartographer-k1.cfg |bed_mesh|mesh_min|10,10|
 |                    |        |mesh_max|210,215|
 |                    |screws_tilt_adjust|screw1|42,20|
-|                    |screws_tilt_adjust|screw2|211,20|
-|                    |screws_tilt_adjust|screw3|211,190|
-|                    |screws_tilt_adjust|screw4|42,190|
+|                    |                  |screw2|211,20|
+|                    |                  |screw3|211,190|
+|                    |                  |screw4|42,190|
 |cartographer-k1m.cfg|bed_mesh|mesh_min|10,10|
 |                    |screws_tilt_adjust|screw1|35,23|
-|                    |screws_tilt_adjust|screw2|294,23|
-|                    |screws_tilt_adjust|screw3|264,272|
-|                    |screws_tilt_adjust|screw4|64,272|
+|                    |                  |screw2|294,23|
+|                    |                  |screw3|264,272|
+|                    |                  |screw4|64,272|
 
 ## D3vil Design Mount 
 
@@ -101,15 +101,15 @@ The following configuration changes are used for this mount.  Please note that I
 |cartographer-k1.cfg |bed_mesh|mesh_min|30,25|
 |                    |        |mesh_max|210,210|
 |                    |screws_tilt_adjust|screw1|25,3|
-|                    |screws_tilt_adjust|screw2|195,3|
-|                    |screws_tilt_adjust|screw3|195,173|
-|                    |screws_tilt_adjust|screw4|25,173|
+|                    |                  |screw2|195,3|
+|                    |                  |screw3|195,173|
+|                    |                  |screw4|25,173|
 |cartographer-k1m.cfg|bed_mesh|mesh_min|10,22|
 |                    |        |mesh_max|290,280|
 |                    |screws_tilt_adjust|screw1|19,6|
-|                    |screws_tilt_adjust|screw2|278,6|
-|                    |screws_tilt_adjust|screw3|248,255|
-|                    |screws_tilt_adjust|screw4|48,255|
+|                    |                  |screw2|278,6|
+|                    |                  |screw3|248,255|
+|                    |                  |screw4|48,255|
 
 ### Cable Bracket
 
