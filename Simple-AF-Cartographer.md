@@ -68,8 +68,15 @@ The configuration assumes you are using this mount from ZeroDotCmd: https://www.
 |                    |        |y_offset|0.0|
 |cartographer-k1.cfg |bed_mesh|mesh_min|10,10|
 |                    |        |mesh_max|210,215|
+|                    |screws_tilt_adjust|screw1|TBD|
+|                    |screws_tilt_adjust|screw2|TBD|
+|                    |screws_tilt_adjust|screw3|TBD|
+|                    |screws_tilt_adjust|screw4|TBD|
 |cartographer-k1m.cfg|bed_mesh|mesh_min|10,10|
-|                    |        |mesh_max|287,287|
+|                    |screws_tilt_adjust|screw1|TBD|
+|                    |screws_tilt_adjust|screw2|TBD|
+|                    |screws_tilt_adjust|screw3|TBD|
+|                    |screws_tilt_adjust|screw4|TBD|
 
 ## D3vil Design Mount 
 
@@ -84,8 +91,16 @@ For the default mount which uses a flat pack, you will need to follow the [Assem
 |                    |        |y_offset|16.86|
 |cartographer-k1.cfg |bed_mesh|mesh_min|30,25|
 |                    |        |mesh_max|210,210|
+|                    |screws_tilt_adjust|screw1|TBD|
+|                    |screws_tilt_adjust|screw2|TBD|
+|                    |screws_tilt_adjust|screw3|TBD|
+|                    |screws_tilt_adjust|screw4|TBD|
 |cartographer-k1m.cfg|bed_mesh|mesh_min|10,22|
 |                    |        |mesh_max|290,280|
+|                    |screws_tilt_adjust|screw1|TBD|
+|                    |screws_tilt_adjust|screw2|TBD|
+|                    |screws_tilt_adjust|screw3|TBD|
+|                    |screws_tilt_adjust|screw4|TBD|
 
 ### Cable Bracket
 
@@ -110,8 +125,16 @@ https://www.printables.com/model/1060868-cartographer-probe-nozzle-offset-tool
 |                    |        |y_offset|20.0|
 |cartographer-k1.cfg |bed_mesh|mesh_min|20,20|
 |                    |        |mesh_max|200,200|
+|                    |screws_tilt_adjust|screw1|TBD|
+|                    |screws_tilt_adjust|screw2|TBD|
+|                    |screws_tilt_adjust|screw3|TBD|
+|                    |screws_tilt_adjust|screw4|TBD|
 |cartographer-k1m.cfg|bed_mesh|mesh_min|20,20|
 |                    |        |mesh_max|280,280|
+|                    |screws_tilt_adjust|screw1|TBD|
+|                    |screws_tilt_adjust|screw2|TBD|
+|                    |screws_tilt_adjust|screw3|TBD|
+|                    |screws_tilt_adjust|screw4|TBD|
 
 # Cartographer Firmware
 
