@@ -80,6 +80,7 @@ The following configuration changes are used for this mount, but they are also t
 |                    |                  |screw3|211,190|
 |                    |                  |screw4|42,190|
 |cartographer-k1m.cfg|bed_mesh|mesh_min|10,10|
+|cartographer-k1m.cfg|        |mesh_max|290,280|
 |                    |screws_tilt_adjust|screw1|35,23|
 |                    |                  |screw2|294,23|
 |                    |                  |screw3|264,272|
