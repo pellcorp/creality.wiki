@@ -67,7 +67,7 @@ The configuration assumes you are using this mount from ZeroDotCmd: https://www.
 
 **IMPORTANT:** Make sure to use a flathead/flush screw heads so they don't protrude towards the bed. It is recommended to snip the soldered pins sticking through the coil plate so they are closer to the coil plate.
 
-The following configuration changes are used for this mount, but they are also the defaults so if you have this mount you should not need to change anything.   Please note that I do not have a K1M printer, so especially for screw tilt adjust these are guesses.
+**WARNING:** The following configuration changes are used for this mount, but they are also the defaults so if you have this mount you should not need to change anything.   Please note that I do not have a K1M printer, so especially for screw tilt adjust these are guesses.
 
 |File                |Section |Key     |Value|
 |--------------------|--------|--------|-----|
@@ -93,7 +93,7 @@ https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
 
 For the default mount which uses a flat pack, you will need to follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing), this is not required for the right angle carto if using the Zero mount (see below)
 
-The following configuration changes are used for this mount.  Please note that I do not have a K1M printer, so especially for screw tilt adjust these are guesses.
+**WARNING:** The following configuration changes are used for this mount.  Please note that I do not have a K1M printer, so especially for screw tilt adjust these are guesses.
 
 |File                |Section |Key     |Value|
 |--------------------|--------|--------|-----|
@@ -129,7 +129,7 @@ to shim it to get it within range!   At least a 0.5mm spacer might be required t
 To verify the nozzle offset of the carto you can use this model recommended by the cartographer team:
 https://www.printables.com/model/1060868-cartographer-probe-nozzle-offset-tool
 
-The following configuration changes are used for this mount.  Please note that I do not have a Booty Gantry or a K1M, so especially for screw tilt adjust these are guesses.
+**WARNING:** The following configuration changes are used for this mount.  Please note that I do not have a Booty Gantry or a K1M, so especially for screw tilt adjust these are guesses.
 
 |File                |Section |Key     |Value|
 |--------------------|--------|--------|-----|
@@ -138,15 +138,15 @@ The following configuration changes are used for this mount.  Please note that I
 |cartographer-k1.cfg |bed_mesh|mesh_min|20,20|
 |                    |        |mesh_max|200,200|
 |                    |screws_tilt_adjust|screw1|25,0|
-|                    |screws_tilt_adjust|screw2|195,0|
-|                    |screws_tilt_adjust|screw3|195,170|
-|                    |screws_tilt_adjust|screw4|25,170|
+|                    |                  |screw2|195,0|
+|                    |                  |screw3|195,170|
+|                    |                  |screw4|25,170|
 |cartographer-k1m.cfg|bed_mesh|mesh_min|20,20|
 |                    |        |mesh_max|280,280|
 |                    |screws_tilt_adjust|screw1|19,3|
-|                    |screws_tilt_adjust|screw2|278,3|
-|                    |screws_tilt_adjust|screw3|248,252|
-|                    |screws_tilt_adjust|screw4|48,252|
+|                    |                  |screw2|278,3|
+|                    |                  |screw3|248,252|
+|                    |                  |screw4|48,252|
 
 # Cartographer Firmware
 
