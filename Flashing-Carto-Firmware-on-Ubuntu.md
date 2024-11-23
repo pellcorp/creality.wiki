@@ -12,6 +12,8 @@ You must make sure that the cable you are using is pinned correctly.  For both f
 
 If you do not have a Raspberry PI or an Linux Desktop or Server machine, you can create a live USB and boot into that, the following instructions work fine on a Usb Key, just make sure the USB is at least 8GB in size to allow for installing the packages we need and cloning klipper and cartographer-klipper.
 
+I strongly recommend using 24.04 latest LTS release of Ubuntu.
+
 https://ubuntu.com/tutorials/try-ubuntu-before-you-install#1-getting-started
 
 # Install some deps on Ubuntu 
