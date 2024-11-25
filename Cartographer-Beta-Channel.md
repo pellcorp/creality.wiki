@@ -1,5 +1,7 @@
 # Switching to Beta
 
+# CURRENTLY SWITCHING TO THE BETA CHANNEL MAY CAUSE SOFT BRICK OF CARTO REQUIRING EMERGENCY FACTORY RESET
+
 - Step 1 - change cartographer.conf
 
 Change the channel from `stable` to `dev`
