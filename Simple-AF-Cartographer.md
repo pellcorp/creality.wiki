@@ -307,7 +307,7 @@ Upon completion *`SAVE_CONFIG`*
 
 **WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
 
-After the save config you have to do the CARTOGRAPHER_THRESHOLD_SCAN
+After the save config you have to do the cartographer threshold scan (see next)
 
 **WARNING:** For this next step, it is really important to be near your printer for this step, because if there
 is any issue with the printer configuration or your carto probe, its possible the nozzle will dig itself into the bed, so be hovering over that e-stop button!
