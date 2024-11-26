@@ -209,7 +209,9 @@ If you have pellcorp-overrides in github but not stored locally, [you need to re
 
 To run the script, you must use the following command:
 
-`/usr/data/pellcorp/k1/installer.sh --install cartotouch`
+```
+/usr/data/pellcorp/k1/installer.sh --install cartotouch
+```
 
 <details>
 <summary>RPC failed; curl 18 transfer closed</summary>
