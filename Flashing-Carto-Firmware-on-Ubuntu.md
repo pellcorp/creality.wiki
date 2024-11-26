@@ -6,6 +6,8 @@ You must make sure that the cable you are using is pinned correctly.  For both f
 
 ![image](https://github.com/user-attachments/assets/724d42ed-1776-4db5-897e-330c5585c39d)
 
+**IMPORTANT:** The right angle and flat pack pin out is different to using a low profile carto, so the image above **does not apply** to low profile cartographers!
+
 **IMPORTANT:** You **cannot** use the firmware.cartographer3d.com, it will not flash the proper version of `5.0.0 K1` firmware for the K1.
 
 # Flashing the Cartographer
