@@ -77,6 +77,7 @@ The configuration assumes you are using this mount from ZeroDotCmd: https://www.
 
 |File                |Section |Key     |Value|
 |--------------------|--------|--------|-----|
+|printer.cfg         |stepper_y|position_max|226 (K1) or 306 (K1M)|
 |cartotouch.cfg      |scanner |x_offset|-16.0|
 |                    |        |y_offset|0.0|
 |cartographer-k1.cfg |bed_mesh|mesh_min|10,10|
