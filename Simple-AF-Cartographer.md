@@ -301,10 +301,6 @@ serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
 Restart klipper if you had to change the `serial` entry.
 </details>
 
-## Booty Gantry Bed Mesh changes
-
-If you are using the booty gantry and gantry mount, you will need to adjust the printer.cfg stepper configuration, and the bed mesh configuration in the `cartographer-k1.cfg` or `cartographer-k1m.cfg`.
-
 ### Timer too close and microsteps
 
 For cartographer you cannot use more than `microsteps: 32`, the MCU cannot handle both more microsteps and cartographer, it puts too much pressure on the system and it will throw timer too close during bed meshes.
