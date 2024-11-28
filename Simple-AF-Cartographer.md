@@ -247,6 +247,22 @@ You can also prefix the installer command with `AF_GIT_CLONE=ssh` to force git t
 
 # Post Installation
 
+## MCU Firmware updates are pending
+
+At the end of the installer process if you get this message:
+
+```
+WARNING: MCU Firmware updates are pending you need to power cycle your printer!
+```
+
+It means that new MCU firmware updates need to be applied and this can only be done by power cycling the printer.  After your printer is power cycled you can verify firmware was updated with the `CHECK_FIRMWARE` macro from Fluidd or Mainsail, if you see this message:
+
+```
+INFO: Your MCU Firmware is up to date!
+```
+
+Your printer MCU firmware was updated successfully.   If you still see the `MCU Firmware updates are pending you need to power cycle your printer!` message after a power cycle, check the `/tmp/mcu_update.log`, you may be asked to provide this file on Discord if you need additional assistance, sometimes an additional power cycle can solve the problem, there is a very short window of time (15 seconds) in which the MCU firmware can be updated, so  there is a chance it will work after an additional power cycle.
+
 ## Verify USB Key
 
 It is important to make sure you have a way to [emergency factory reset](#emergency-factory-reset) the printer, if the worst happens.   There is a macro in Simple AF called `CHECK_USB_KEY` that will wait for you to plug a USB key in and tell you if it was able to be successfully mounted.   You should verify your USB key often just to make sure you have something if you need to unbrick your printer, simply type `CHECK_USB_KEY` or hit the button in Fluidd / Mainsail
@@ -284,22 +300,6 @@ serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
 
 Restart klipper if you had to change the `serial` entry.
 </details>
-
-## MCU Firmware updates are pending
-
-At the end of the installer process if you get this message:
-
-```
-WARNING: MCU Firmware updates are pending you need to power cycle your printer!
-```
-
-It means that new MCU firmware updates need to be applied and this can only be done by power cycling the printer.  After your printer is power cycled you can verify firmware was updated with the `CHECK_FIRMWARE` macro from Fluidd or Mainsail, if you see this message:
-
-```
-INFO: Your MCU Firmware is up to date!
-```
-
-Your printer MCU firmware was updated successfully.   If you still see the `MCU Firmware updates are pending you need to power cycle your printer!` message after a power cycle, check the `/tmp/mcu_update.log`, you may be asked to provide this file on Discord if you need additional assistance, sometimes an additional power cycle can solve the problem, there is a very short window of time (15 seconds) in which the MCU firmware can be updated, so  there is a chance it will work after an additional power cycle.
 
 ## Booty Gantry Bed Mesh changes
 
