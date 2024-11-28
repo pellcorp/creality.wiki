@@ -70,6 +70,9 @@ The configuration assumes you are using this mount from ZeroDotCmd: https://www.
 
 **IMPORTANT:** Make sure to use a flathead/flush screw heads so they don't protrude towards the bed. It is recommended to snip the soldered pins sticking through the coil plate so they are closer to the coil plate.
 
+<details>
+<summary>Configuration Changes Required</summary>
+
 **WARNING:** The following configuration changes are used for this mount, but they are also the defaults so if you have this mount you should not need to change anything.   Please note that I do not have a K1M printer, so especially for screw tilt adjust these are guesses.
 
 |File                |Section |Key     |Value|
@@ -88,6 +91,7 @@ The configuration assumes you are using this mount from ZeroDotCmd: https://www.
 |                    |                  |screw2|294,23|
 |                    |                  |screw3|264,272|
 |                    |                  |screw4|64,272|
+</details>
 
 ## D3vil Design Mount 
 
@@ -95,6 +99,9 @@ If you have a flat pack cartographer, then you need to use the D3vil Design:
 https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
 
 For the default mount which uses a flat pack, you will need to follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing), this is not required for the right angle carto if using the Zero mount (see below)
+
+<details>
+<summary>Configuration Changes Required</summary>
 
 **WARNING:** The following configuration changes are used for this mount.  Please note that I do not have a K1M printer, so especially for screw tilt adjust these are guesses.
 
@@ -114,6 +121,7 @@ For the default mount which uses a flat pack, you will need to follow the [Assem
 |                    |                  |screw2|278,6|
 |                    |                  |screw3|248,255|
 |                    |                  |screw4|48,255|
+</details>
 
 ### Cable Bracket
 
@@ -131,6 +139,9 @@ to shim it to get it within range!   At least a 0.5mm spacer might be required t
 
 To verify the nozzle offset of the carto you can use this model recommended by the cartographer team:
 https://www.printables.com/model/1060868-cartographer-probe-nozzle-offset-tool
+
+<details>
+<summary>Configuration Changes Required</summary>
 
 **WARNING:** The following configuration changes are used for this mount.  Please note that I do not have a Booty Gantry or a K1M, so especially for screw tilt adjust these are guesses.
 
@@ -150,6 +161,7 @@ https://www.printables.com/model/1060868-cartographer-probe-nozzle-offset-tool
 |                    |                  |screw2|278,3|
 |                    |                  |screw3|248,252|
 |                    |                  |screw4|48,252|
+</details>
 
 # Cartographer Firmware
 
