@@ -108,6 +108,7 @@ For the default mount which uses a flat pack, you will need to follow the [Assem
 
 |File                |Section |Key     |Value|
 |--------------------|--------|--------|-----|
+|printer.cfg         |stepper_y|position_max|210 (K1) or 290 (K1M)|
 |cartotouch.cfg      |scanner |x_offset|0.0|
 |                    |        |y_offset|16.86|
 |cartographer-k1.cfg |bed_mesh|mesh_min|30,25|
@@ -148,6 +149,7 @@ https://www.printables.com/model/1060868-cartographer-probe-nozzle-offset-tool
 
 |File                |Section |Key     |Value|
 |--------------------|--------|--------|-----|
+|printer.cfg         |stepper_y|position_max|210 (K1) or 290 (K1M)|
 |cartotouch.cfg      |scanner |x_offset|0.0|
 |                    |        |y_offset|20.0|
 |cartographer-k1.cfg |bed_mesh|mesh_min|20,20|
