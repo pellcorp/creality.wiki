@@ -17,7 +17,7 @@ The `#simple-af-beacon` channel has been setup for anyone wanting support for be
 
 # Thanks
 
-Thanks to https://raven3dtech.com.au/ for donating a Beacon probe to the Simple AF project to add support and continue to support the Beacon.
+Thanks to https://raven3dtech.com.au/ and https://beacon3d.com for donating Beacon probes to the Simple AF project to add support and continue to support the Beacon.
 
 # Firmware requirements
 
