@@ -16,7 +16,7 @@ There is a separate guide for each probe
 
 - If you have a Cartographer follow the [Cartographer guide](Simple-AF-Cartographer)
 
-- If you have a Beacon follow the [Beacon guide](Simple-AF-Beacon) **COMING SOON**
+- If you have a Beacon follow the [Beacon guide](Simple-AF-Beacon)
 
 - If you have a BTT Eddy, follow the [BTT Eddy guide](Simple-AF-BTT-Eddy)
 
