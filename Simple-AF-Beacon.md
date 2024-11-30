@@ -148,13 +148,11 @@ It is important to make sure you have a way to [emergency factory reset](#emerge
 
 If you get the message: `INFO - USB Key was recognised and mounted correctly (/tmp/udisk/sda1)`, your USB is perfect to use for a factory reset.   If you get no message at all before the script ends (after 60 seconds), your USB is defective.   You can check the `messages` file in the logs section of your UI to get more details about why the usb key could not be mounted!
 
-## Booty Gantry Bed Mesh changes
-
-TODO
-
 ### Timer too close and microsteps
 
 For beacon you cannot use more than `microsteps: 32`, the MCU cannot handle both more microsteps and beacon, it puts too much pressure on the system and it will throw timer too close during bed meshes.
+
+## Troubleshooting 
 
 <details>
 <summary>Manual Beacon Serial Device configuration</summary>
@@ -185,20 +183,6 @@ Restart klipper if you had to change the `serial` entry.
 ## Calibration
 
 https://docs.beacon3d.com/quickstart/#6-calibrate-beacon
-
-## Axis Twist Compensation
-
-Next it is highly recommended to perform axis twist compensation calibration before doing anything else, this will affect the quality of
-your bed mesh, so best to do it before.
-
-1. Home All (`G28`)
-2. Run `AXIS_TWIST_COMPENSATION_CALIBRATE`
-The calibration wizard will prompt you to measure the probe Z offset at a few points along the bed
-Upon completion *`SAVE_CONFIG`*
-
-**WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
-
-**Source:** https://www.klipper3d.org/Axis_Twist_Compensation.html
 
 ## First Print
 
