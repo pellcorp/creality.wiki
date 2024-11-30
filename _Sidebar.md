@@ -4,7 +4,7 @@
 
 - [Flashing Cartographer](Flashing-Carto-Firmware-on-Ubuntu)
 
-[Simple AF Beacon](Simple-AF-Beacon) **COMING SOON**
+[Simple AF Beacon](Simple-AF-Beacon) **EXPERIMENTAL**
 
 - [Flashing Beacon](Flashing-Beacon-Firmware-on-Ubuntu)
 
