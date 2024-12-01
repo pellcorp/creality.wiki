@@ -11,11 +11,13 @@ The following core config files can have overrides saved for them, please note t
 - microprobe-k1.cfg
 - microprobe-k1m.cfg
 - cartographer.cfg
+- cartographer.conf
 - cartographer-k1.cfg
 - cartographer-k1m.cfg
 - btteddy.cfg
 - btteddy-k1.cfg
 - btteddy-k1m.cfg
+- beacon.conf
 - beacon.cfg
 - beacon-k1.cfg
 - beacon-k1m.cfg
