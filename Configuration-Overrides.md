@@ -16,13 +16,14 @@ The following core config files can have overrides saved for them, please note t
 - btteddy.cfg
 - btteddy-k1.cfg
 - btteddy-k1m.cfg
+- beacon.cfg
+- beacon-k1.cfg
+- beacon-k1m.cfg
 - KAMP_Settings.cfg
 - moonraker.conf
 - start_end.cfg
 - useful_macros.cfg
 - fan_control.cfg
-
-This is a recently added feature and it requires you to have factory reset against a recent release (27th June 2024 onwards).
 
 **IMPORTANT:** You should run the CONFIG_OVERRIDES macro every time you make any changes to either your own custom cfg or conf files, or make changes to any core config files.  There is no process monitoring your config directory for changes, this is Simple AF after all, and automatically doing stuff is not simple af!
 
