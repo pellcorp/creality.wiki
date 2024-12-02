@@ -18,7 +18,7 @@ Once this is done go ahead and reconnect your eddy to your K1.
 
 # On K1
 
-You can flash the eddy on your K1, but you need to be able to disconnect and reconnect it and have ssh access to your printer
+You can also flash the eddy on your K1, but you need to be able to disconnect and reconnect it for this to work, there is currently no way to get the eddy into boot mode any other way!
 
 So by default when connecting the btt eddy to the K1, `lsusb` will report:
 
