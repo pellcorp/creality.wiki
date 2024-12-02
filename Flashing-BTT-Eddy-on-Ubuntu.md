@@ -2,11 +2,23 @@
 
 It is really important that you update the firmware on your eddy before doing an installation, otherwise the serial config will be wrong.
 
-# On Windows or Linux Desktop
+# Flashing on Windows or Linux Desktop
 
-Flashing the btt eddy is really easy, there is no need to have a Live USB or anything, all you need is the btteddy.uf2 file from https://github.com/pellcorp/klipper/blob/master/fw/K1/btteddy.uf2.
+## Connecting in BOOTSEL mode
+
+You need to connect your btt eddy to your computer in BOOTSEL mode, you do this by disconnecting the eddy usb **or eddy duo**, and then push and hold boot button on Eddy (It's next to where the cable plugs in) and at the same time, plug in the cable to your computer.
+
+On windows or a Linux Desktop if you successfully connected the eddy in bootsel mode, it will be mounted as a new drive on your computer.
+
+## Flashing btteddy.uf2 file
+
+Copy the btteddy.uf2 file across to the btt eddy drive, it should automatically flash the eddy and disconnect for you.
+
+Once this is done go ahead and reconnect your eddy to your K1.
 
 # On K1
+
+You can flash the eddy on your K1, but you need to be able to disconnect and reconnect it and have ssh access to your printer
 
 So by default when connecting the btt eddy to the K1, `lsusb` will report:
 
@@ -31,17 +43,3 @@ If you check `lsusb` again, it should have switched back to:
 ```
 Bus 001 Device 102: ID 1d50:614e OpenMoko, Inc. USB2.0 Hub
 ```
-
-# Flashing
-
-## Connecting in BOOTSEL mode
-
-You need to connect your btt eddy to your computer in BOOTSEL mode, you do this by disconnecting the eddy usb **or eddy duo**, and then push and hold boot button on Eddy (It's next to where the cable plugs in) and at the same time, plug in the cable to your computer.
-
-On windows or a Linux Desktop if you successfully connected the eddy in bootsel mode, it will be mounted as a new drive on your computer.
-
-## Flashing btteddy.uf2 file
-
-Copy the btteddy.uf2 file across to the btt eddy drive, it should automatically flash the eddy and disconnect for you.
-
-Once this is done go ahead and reconnect your eddy to your K1.
