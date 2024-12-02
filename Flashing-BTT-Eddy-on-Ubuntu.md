@@ -43,3 +43,16 @@ If you check `lsusb` again, it should have switched back to:
 ```
 Bus 001 Device 102: ID 1d50:614e OpenMoko, Inc. USB2.0 Hub
 ```
+
+# How do I know it flashed correctly?
+
+Unfortunately I know of no way to test this except by plugging it back into the K1, restarting klipper and verifying the via the System tab, a correctly flashed eddy will have 
+
+![image](https://github.com/user-attachments/assets/7eb13a7d-4773-471f-abd9-373735c5ba51)
+
+# Migrating from K1 Mod 
+
+The K1 mod has an older version of the btteddy firmware, if you still see this in the System tab, then your flashing failed
+
+![image](https://github.com/user-attachments/assets/0e98ff3a-1129-4308-a29f-fd7d45d9a73e)
+
