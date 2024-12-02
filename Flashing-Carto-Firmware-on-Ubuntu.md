@@ -10,6 +10,8 @@ You must make sure that the cable you are using is pinned correctly.  For both f
 
 **IMPORTANT:** You **cannot** use the firmware.cartographer3d.com, it will not flash the proper version of `5.0.0 K1` firmware for the K1.
 
+The reason this cannot be done on K1, seems to be some incompatibility with pyserial and MIPS, and issue for this has been opened https://github.com/Arksine/katapult/issues/137 
+
 # Flashing the Cartographer
 
 You will need some kind of linux environment, this can be a Raspberry Pi, desktop Linux or even a Linux Server if you can plug something in via USB.   If you do not have anything like that, you will need to create a Live USB key running Ubuntu 24.04 Desktop edition.
