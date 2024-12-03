@@ -49,6 +49,14 @@ $HOME/klippy-env/bin/pip3 install -r $HOME/klipper/scripts/klippy-requirements.t
 
 This firmware is provided by Richard from Cartographer3d.com specifically for the K1, K1M and K1C.   It is critical that you flash your carto with this version of the Survey firmware over the official Survey Firmware on K1, K1M and K1C to avoid Timer Too Close errors for bed meshes.
 
+## Connect Cartographer via USB
+
+Plug the cartographer into your computer and make sure it shows up if you type `lsusb` you should find an entry something like this:
+
+```
+Bus 001 Device 067: ID 1d50:614e OpenMoko, Inc.
+```
+
 ## Enable Bootloader
 
 ```
@@ -56,6 +64,8 @@ CARTO_DEV=$(ls /dev/serial/by-id/usb-Cartographer*)
 cd $HOME/klipper/scripts
 sudo $HOME/klippy-env/bin/python -c "import flash_usb as u; u.enter_bootloader('$CARTO_DEV')"
 ```
+
+**IMPORTANT:** If you get a message like `ls: cannot access '/dev/serial/by-id/usb-Cartographer': No such file or directory`, it means you forgot the `*` in the command above or else your carto cable is incorrectly pinned
 
 You should see a message like:
 
