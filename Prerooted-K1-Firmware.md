@@ -10,9 +10,9 @@ https://github.com/pellcorp/downloads/blob/main/creality/k1/firmware/CR4CU220812
 
 # What's Next
 
-Why not try Simple AF K1 Klipper on it
+Why not try Simple AF:
 
-https://github.com/pellcorp/creality/wiki/K1-Stock-Mainboard-Less-Creality
+https://github.com/pellcorp/creality/wiki/Simple-AF
 
 # How did I make it
 
