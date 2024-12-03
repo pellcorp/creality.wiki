@@ -126,9 +126,10 @@ cd $HOME/cartographer-klipper/firmware/v2-v3/combined-firmware/5.0.0
 And run dfu-util to write the firmware:
 
 ```
-dfu-util -R -a 0 -s 0x08000000:leave -D  Full_Survey_Cartographer_CrealityK1_USB_5_0_0.bin
+sudo dfu-util -R -a 0 -s 0x08000000:leave -D Full_Survey_Cartographer_CrealityK1_USB_5_0_0.bin
 ```
 
 ![image](https://github.com/user-attachments/assets/d6a0f005-8199-44f6-9ce0-8841fa046dc1)
+
 
 **Source:** https://docs.cartographer3d.com/cartographer-probe/firmware/manual-methods/cartographer-with-input-shaper/update-via-dfu-mode
