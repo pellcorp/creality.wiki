@@ -22,6 +22,8 @@ gcode:
    RESPOND TYPE=command MSG='I am getting called after G28'
 ```
 
+## Knomi Support 
+
 A prime use case for this would be knomi support, which currently might look like this:
 
 ```
