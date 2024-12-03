@@ -35,6 +35,11 @@ This means it is not in boot mode and you cannot flash any firmware to it.  You 
 ```
 Bus 001 Device 101: ID 2e8a:0003  USB2.0 Hub
 ```
+
+Verify that the btt eddy has been mounted as a disk drive on the K1 by running `mount`, you should see a `/tmp/udisk/sda1` entry:
+
+![image](https://github.com/user-attachments/assets/bd91c826-82bd-4c54-8bbd-46245e32baa6)
+
 Once this has happened you will be able to copy the btteddy.uf2 file to the eddy via this command:
 
 ```
