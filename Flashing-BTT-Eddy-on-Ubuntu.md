@@ -4,7 +4,9 @@ It is really important that you update the firmware on your eddy before doing an
 
 # Flashing Btt DUO
 
-It is possible this method will not work for the BTT Duo, especially if it is currently flashed for Can from the factory, and you will need to resort to the old fashioned approach documented [here](Flashing-BTT-Duo-with-Firmware-on-Ubuntu)
+Make sure to switch it to USB Mode first of all!!!
+
+It is possible this method will not work for the BTT Duo, especially if it is currently flashed for Can from the factory, and you may need to resort to the old fashioned approach documented [here](Flashing-BTT-Duo-with-Firmware-on-Ubuntu)
 
 # Flashing on Windows or Linux Desktop
 
