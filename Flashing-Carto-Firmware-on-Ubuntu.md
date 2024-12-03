@@ -74,8 +74,7 @@ Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F4330425
 ```
 **Note:** If the carto does not enter bootloader mode, it is possible you forgot to use sudo!
 
-**Note:** If your carto does show up in /dev/serial but won't enter bootloader mode, you will need to fix this with DFU, see
-https://docs.cartographer3d.com/cartographer-probe/firmware/broken-katapult-bootloader
+**Note:** If your carto does show up in /dev/serial but won't enter bootloader mode, you will need to fix this with [DFU mode](flashing-k1-firmware-via-dfu-mode)
 
 ## Flashing
 
@@ -114,4 +113,22 @@ When you reconnect your carto to your printer it should show a version `CARTOGRA
 
 # Flashing K1 Firmware via DFU Mode
 
-https://docs.cartographer3d.com/cartographer-probe/firmware/manual-methods/cartographer-with-input-shaper/update-via-dfu-mode
+You need to bridge the boot pins before you plug your carto in via USB to your Linux session, make sure `lsusb` reports it being in DFU mode, it should show
+
+![image](https://github.com/user-attachments/assets/4d692bed-95fd-4368-974b-6955c8ce26c8)
+
+Then cd to the combined firmware directory 
+
+```
+cd $HOME/cartographer-klipper/firmware/v2-v3/combined-firmware/5.0.0
+```
+
+And run dfu-util to write the firmware:
+
+```
+dfu-util -R -a 0 -s 0x08000000:leave -D  Full_Survey_Cartographer_CrealityK1_USB_5_0_0.bin
+```
+
+![image](https://github.com/user-attachments/assets/d6a0f005-8199-44f6-9ce0-8841fa046dc1)
+
+**Source:** https://docs.cartographer3d.com/cartographer-probe/firmware/manual-methods/cartographer-with-input-shaper/update-via-dfu-mode
