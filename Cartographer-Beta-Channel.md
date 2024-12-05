@@ -2,14 +2,7 @@
 
 ## Flash Cartographer with 5.1.0
 
-So in the Flashing Cartographer page, make sure you `git switch beta` for cartographer-klipper
-
-```
-cd $HOME/cartographer-klipper
-git fetch
-git switch beta
-sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f $HOME/cartographer-klipper/firmware/v2-v3/survey/5.1.0/Survey_Cartographer_K1_USB_8kib_offset.bin -d $CATAPULT_DEV
-```
+https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-5.1.0-on-Ubuntu
 
 ## Change cartographer.conf
 
@@ -36,13 +29,7 @@ Now you are on the beta
 
 ## Flash Cartographer according to the normal process
 
-```
-cd $HOME/cartographer-klipper
-git fetch
-git switch master
-CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f $HOME/cartographer-klipper/firmware/v2-v3/survey/5.0.0/Survey_Cartographer_K1_USB_8kib_offset.bin -d $CATAPULT_DEV
-```
+https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu
 
 ## Change cartographer.conf
 
@@ -64,3 +51,4 @@ cd ~
 ```
 
 Now you are on the stable
+
