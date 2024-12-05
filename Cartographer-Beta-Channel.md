@@ -7,7 +7,7 @@
 Change the channel from `stable` to `dev`
 Add or modify the `primary_branch` attribute and set it to `beta`
 
-![image](https://github.com/user-attachments/assets/ecc374f2-5360-424d-a0b0-4221f98f236e)
+![image](https://github.com/user-attachments/assets/7ee4dc88-f80e-4291-9488-f47b44182387)
 
 - Step 2 - login to your printer and run these commands:
 
@@ -16,6 +16,7 @@ cd /usr/data/cartographer-klipper
 git fetch
 git switch beta
 cd ~
+/usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
 /etc/init.d/S56moonraker_service restart
 /etc/init.d/S55klipper_service restart
 ```
