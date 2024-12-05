@@ -58,7 +58,6 @@ cd /usr/data/cartographer-klipper
 git fetch
 git switch master
 cd ~
-cd ~
 /usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
 /etc/init.d/S56moonraker_service restart
 /etc/init.d/S55klipper_service restart
