@@ -2,13 +2,11 @@
 
 ## Flash Cartographer with 5.1.0
 
-
-
 So in the Flashing Cartographer page, make sure you `git switch beta` for cartographer-klipper
 
 ```
 sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f $HOME/cartographer-klipper/firmware/v2-v3/survey/5.1.0/Survey_Cartographer_K1_USB_8kib_offset.bin -d $CATAPULT_DEV
-``
+```
 
 ## Change cartographer.conf
 
