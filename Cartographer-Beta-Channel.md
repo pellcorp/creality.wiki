@@ -5,9 +5,18 @@
 First of all, it is vital you are on the latest version of Simple AF so do this first:
 
 ```
+/usr/data/pellcorp/k1/installer.sh --klipper-repo klipper master
 /usr/data/pellcorp/k1/installer.sh --branch main
 /usr/data/pellcorp/k1/installer.sh --update
 ```
+
+## Make sure that you have a rescue usb key
+
+It is vital to make sure you have a way to [emergency factory reset](#emergency-factory-reset) the printer, if the worst happens.   There is a macro in Simple AF called `CHECK_USB_KEY` that will wait for you to plug a USB key in and tell you if it was able to be successfully mounted.   You should verify your USB key often just to make sure you have something if you need to unbrick your printer, simply type `CHECK_USB_KEY` or hit the button in Fluidd / Mainsail
+
+![image](https://github.com/user-attachments/assets/cdd90e6d-2d61-48fb-8624-818190604ac4)
+
+If you get the message: `INFO - USB Key was recognised and mounted correctly (/tmp/udisk/sda1)`, your USB is perfect to use for a factory reset.   If you get no message at all before the script ends (after 60 seconds), your USB is defective.   You can check the `messages` file in the logs section of your UI to get more details about why the usb key could not be mounted!
 
 ## Flash Cartographer with 5.1.0
 
