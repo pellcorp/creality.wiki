@@ -10,7 +10,7 @@ First of all, it is vital you are on the latest version of Simple AF so do this 
 /usr/data/pellcorp/k1/installer.sh --update
 ```
 
-**IMPORTANT:** For the beta currently only the default klipper repo is supported, no testing has been done for k1-carto-klipper, so it is vital you switch klipper forks before trying the printer (the first command above does this)
+**IMPORTANT:** For the beta currently only the default klipper repo is supported, no testing has been done for k1-carto-klipper, so it is vital you switch klipper forks before trying the beta (the first command above does this)
 
 ## Make sure that you have a rescue usb key
 
