@@ -8,7 +8,7 @@ You must make sure that the cable you are using is pinned correctly.  For both f
 
 **IMPORTANT:** The right angle and flat pack pin out is different to using a low profile carto, so the image above **does not apply** to low profile cartographers!
 
-**IMPORTANT:** You **cannot** use the firmware.cartographer3d.com, it will not flash the proper version of `5.0.0 K1` firmware for the K1.
+**IMPORTANT:** You **cannot** use the firmware.cartographer3d.com, it will not flash the proper version of `5.1.0 K1` firmware for the K1.
 
 The reason this cannot be done on K1, seems to be some incompatibility with pyserial and MIPS, and issue for this has been opened https://github.com/Arksine/katapult/issues/137 
 
@@ -45,7 +45,7 @@ virtualenv --system-site-packages $HOME/klippy-env
 $HOME/klippy-env/bin/pip3 install -r $HOME/klipper/scripts/klippy-requirements.txt
 ```
 
-# Flashing K1 Carto Touch V5.0.0 Firmware
+# Flashing K1 Carto Touch V5.1.0 Firmware
 
 This firmware is provided by Richard from Cartographer3d.com specifically for the K1, K1M and K1C.   It is critical that you flash your carto with this version of the Survey firmware over the official Survey Firmware on K1, K1M and K1C to avoid Timer Too Close errors for bed meshes.
 
@@ -80,7 +80,7 @@ Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F4330425
 
 ```
 CATAPULT_DEV=$(ls /dev/serial/by-id/usb-katapult*)
-sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f $HOME/cartographer-klipper/firmware/v2-v3/survey/5.0.0/Survey_Cartographer_K1_USB_8kib_offset.bin -d $CATAPULT_DEV
+sudo $HOME/klippy-env/bin/python $HOME/klipper/lib/canboot/flash_can.py -f $HOME/cartographer-klipper/firmware/v2-v3/survey/5.1.0/Survey_Cartographer_K1_USB_8kib_offset.bin -d $CATAPULT_DEV
 ```
 
 You should see output this this:
@@ -92,7 +92,7 @@ Protocol Version: 1.0.0
 Block Size: 64 bytes
 Application Start: 0x8002000
 MCU type: stm32f042x6
-Flashing '/home/ubuntu/cartographer-klipper/firmware/v2-v3/survey/5.0.0/Survey_Cartographer_K1_USB_8kib_offset.bin'...
+Flashing '/home/ubuntu/cartographer-klipper/firmware/v2-v3/survey/5.1.0/Survey_Cartographer_K1_USB_8kib_offset.bin'...
 
 [##################################################]
 
@@ -107,29 +107,6 @@ CAN Flash Success
 
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
 
-When you reconnect your carto to your printer it should show a version `CARTOGRAPHER 5.0.0 K1`:
+**WARNING:** Currently the K1 5.1.0 firmware will show the wrong version, but make sure it at least shows
 
-![image](https://github.com/user-attachments/assets/a10c7dde-8af1-42c2-b740-679ca68e76cb)
-
-# Flashing K1 Firmware via DFU Mode
-
-You need to bridge the boot pins before you plug your carto in via USB to your Linux session, make sure `lsusb` reports it being in DFU mode, it should show
-
-![image](https://github.com/user-attachments/assets/4d692bed-95fd-4368-974b-6955c8ce26c8)
-
-Then cd to the combined firmware directory 
-
-```
-cd $HOME/cartographer-klipper/firmware/v2-v3/combined-firmware/5.0.0
-```
-
-And run dfu-util to write the firmware:
-
-```
-sudo dfu-util -R -a 0 -s 0x08000000:leave -D Full_Survey_Cartographer_CrealityK1_USB_5_0_0.bin
-```
-
-![image](https://github.com/user-attachments/assets/d6a0f005-8199-44f6-9ce0-8841fa046dc1)
-
-
-**Source:** https://docs.cartographer3d.com/cartographer-probe/firmware/manual-methods/cartographer-with-input-shaper/update-via-dfu-mode
+![image](https://github.com/user-attachments/assets/cdb1ddd0-db5c-4d92-80ae-19a8c9e7513d)
