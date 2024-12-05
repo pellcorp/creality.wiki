@@ -10,6 +10,8 @@ First of all, it is vital you are on the latest version of Simple AF so do this 
 /usr/data/pellcorp/k1/installer.sh --update
 ```
 
+**IMPORTANT:** For the beta currently only the default klipper repo is supported, no testing has been done for k1-carto-klipper, so it is vital you witch klipper forks before trying the printer (the first command above does this)
+
 ## Make sure that you have a rescue usb key
 
 It is vital to make sure you have a way to [emergency factory reset](https://github.com/pellcorp/creality/wiki/Simple-AF-Cartographer#emergency-factory-reset) the printer, if the worst happens.   There is a macro in Simple AF called `CHECK_USB_KEY` that will wait for you to plug a USB key in and tell you if it was able to be successfully mounted.   You should verify your USB key often just to make sure you have something if you need to unbrick your printer, simply type `CHECK_USB_KEY` or hit the button in Fluidd / Mainsail
