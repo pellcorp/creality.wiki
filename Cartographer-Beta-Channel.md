@@ -73,7 +73,7 @@ is any issue with the printer configuration or your carto probe, its possible th
 6. Home All (`G28`)
 7. Make sure nozzle is centred on bed
 8. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
-9. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=1500 MAX=5000`
+9. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=1500 MAX=5000 SPEED=2`
 Upon completion *`SAVE_CONFIG`*
 
 After the save config you have to do the touch calibration.   
