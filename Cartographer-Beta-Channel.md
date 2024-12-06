@@ -91,6 +91,11 @@ Upon completion *`SAVE_CONFIG`*
 
 **Source:** https://docs.cartographer3d.com/cartographer-probe/survey-touch
 
+## Post Calibration steps
+
+- If you have a rear probe do the normal [axis twist calibration](Simple-AF-Cartographer#axis-twist-compensation)
+- Do the [first print calibration](https://github.com/pellcorp/creality/wiki/Simple-AF-Cartographer#first-print)
+
 # Switching back to Stable
 
 ## Flash Cartographer according to the normal process
