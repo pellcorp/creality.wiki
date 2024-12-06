@@ -49,7 +49,9 @@ Now you are on the beta
 
 # Beta Calibration
 
-**IMPORTANT:** Do NOT use `CALIBRATE_TOUCH` or `CALIBRATE_SCAN`, they are not compatible with the beta calibration process.  Please make sure to remove any scanner related config from the save config section at the bottom of printer.cfg and save and restart before re-calibrating.
+**IMPORTANT:** Do NOT use the guided macros `CALIBRATE_TOUCH` or `CALIBRATE_SCAN`, they are not compatible with the beta calibration process.  
+
+Please make sure to remove any scanner related config from the save config section at the bottom of printer.cfg and save and restart before re-calibrating.
 
 It is a good idea to heat the nozzle to 150c for this step first!
 
