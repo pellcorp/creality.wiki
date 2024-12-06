@@ -7,8 +7,11 @@ First of all, it is vital you are on the latest version of Simple AF so do this 
 ```
 /usr/data/pellcorp/k1/installer.sh --klipper-repo klipper master
 /usr/data/pellcorp/k1/installer.sh --branch main
+/usr/data/pellcorp/k1/config-helper.py --file cartotouch.cfg --replace-section-entry scanner calibration_method touch
 /usr/data/pellcorp/k1/installer.sh --update
 ```
+
+Please note for the beta we are switching calibration method back to touch mode, so you will need to follow the entire calibration process for touch mode!!!
 
 **IMPORTANT:** For the beta currently only the default klipper repo is supported, no testing has been done for k1-carto-klipper, so it is vital you switch klipper forks before trying the beta (the first command above does this)
 
