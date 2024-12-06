@@ -24,6 +24,8 @@ If you get the message: `INFO - USB Key was recognised and mounted correctly (/t
 
 https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-5.1.0-on-Ubuntu
 
+**IMPORTANT:** This is not optional, you **must** flash your cartographer with 5.1.0 firmware, you must NOT skip this step!!!
+
 ## Change cartographer.conf
 
 Change the channel from `stable` to `dev`
