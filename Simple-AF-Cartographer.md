@@ -430,20 +430,20 @@ https://blog.octoeverywhere.com/octoeverywhere-companion-remote-access-for-any-k
 
 # Moonraker Timelapse
 
-Simple-AF#moonraker-timelapse
+See [Moonraker Timelapse](Simple-AF#moonraker-timelapse)
 
 # Configuring Timezone
 
-Simple-AF#configuring-timezone
+See [Configuring Timezone](Simple-AF#configuring-timezone)
 
 # Updating
 
-Simple-AF#updating
+See [Updating](Simple-AF#updating)
 
 # Reinstalling
 
-Simple-AF#reinstalling
+See [Reinstalling](Simple-AF#reinstalling)
 
 # Emergency Factory Reset
 
-Simple-AF#emergency-factory-reset
+See [Emergency Factory Reset](Simple-AF#emergency-factory-reset)
