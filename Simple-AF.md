@@ -66,6 +66,12 @@ If you see these messages:
 ```
 It means you have not as yet properly restarted moonraker and/or klipper.    If in doubt just power cycle your machine.
 
+## Timelapse Camera config
+
+Because the single web cam is controlled via moonraker with the webcam.conf file, the Timelapse camera dropdown menu won't let you choose a camera, this is expected.
+
+![image](https://github.com/user-attachments/assets/95f85a07-04de-4a5e-97bd-9b81f1139ba8)
+
 ## Slicer Changes
 
 https://github.com/mainsail-crew/moonraker-timelapse/blob/main/docs/configuration.md#prusa-slicer--super-slicer
