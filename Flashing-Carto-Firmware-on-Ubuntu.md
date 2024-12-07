@@ -74,7 +74,7 @@ Entering bootloader on /dev/serial/by-id/usb-Cartographer_614e_16000C000F4330425
 ```
 **Note:** If the carto does not enter bootloader mode, it is possible you forgot to use sudo!
 
-**Note:** If your carto does show up in /dev/serial but won't enter bootloader mode, you will need to fix this with [DFU mode](flashing-k1-firmware-via-dfu-mode)
+**Note:** If your carto does show up in /dev/serial but won't enter bootloader mode, you will need to fix this with [DFU mode](#flashing-k1-firmware-via-dfu-mode)
 
 ## Flashing
 
