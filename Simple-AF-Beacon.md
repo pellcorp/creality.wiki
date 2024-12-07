@@ -233,9 +233,7 @@ https://ellis3dp.com/Print-Tuning-Guide/
 
 # Octoeverywhere Companion
 
-Octoeverywhere cannot be installed onto the K1 when running the Beacon, the stress placed on the system by running octoeverywhere is too great, however the octoeverywhere companion running on another device on the same WIFI network as the K1 works great.
-
-https://blog.octoeverywhere.com/octoeverywhere-companion-remote-access-for-any-klipper-printer/
+See [Octoeverywhere Companion](Simple-AF#octoeverywhere-companion)
 
 # Moonraker Timelapse
 
