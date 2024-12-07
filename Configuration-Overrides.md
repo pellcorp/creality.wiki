@@ -48,7 +48,6 @@ configuration, hopefully soon I will add the ability to specify a branch so you 
 **Important:** Set your new repository to be private unless you want to share settings with everyone else, or potentially sensitive
 information in the moonraker.conf, notifier.conf, etc.  Be really careful with using github keys in moonraker.conf update manager too, as these will be version controlled.   If possible put all your secrets in moonraker.secrets which is not saved to version control.
 
-
 ## Create a personal access token
 
 Click [here](https://github.com/settings/tokens?type=beta) to create a fine grained personal access token.  Create a fine grained token and limit its access to just your pellcorp-overrides repository.   Make sure that Contents read and write access.
@@ -82,3 +81,11 @@ export GITHUB_REPO=pellcorp-overrides
 If you want to setup the repository locally ignoring any local files in /usr/data/pellcorp-overrides, you can use the `--clean-repo` argument, instead of the `--repo` argument, which will rebase the local changes on top of the repo.
 
 **Note:** The `moonraker.secrets` file is not versioned controlled.
+
+## Troubleshooting
+
+### Support for password authentication was removed on August 13, 2021
+
+![image](https://github.com/user-attachments/assets/36deb77a-1150-48a1-9cb1-b7e3b111127d)
+
+This most likely means your personal access token is misconfigured, deleted, or expired
