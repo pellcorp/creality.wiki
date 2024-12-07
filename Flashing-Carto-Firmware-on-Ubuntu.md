@@ -2,6 +2,8 @@
 
 **IMPORTANT:** Do not follow these instructions unless you have a USB V3 Carto!!!!!!
 
+You might corrupt the katapult boot loader trying to use a Linux VM to flash the carto, I strongly recommend a live USB over a VM.
+
 You must make sure that the cable you are using is pinned correctly.  For both flat pack and right angle carto's the default cable that comes with your carto might not be pinned correctly.
 
 ![image](https://github.com/user-attachments/assets/724d42ed-1776-4db5-897e-330c5585c39d)
