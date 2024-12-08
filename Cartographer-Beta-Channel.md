@@ -63,7 +63,7 @@ Now you are on the beta
 
 **IMPORTANT:** Do NOT use the guided macros `CALIBRATE_TOUCH` or `CALIBRATE_SCAN`, they are not compatible with the beta calibration process.  
 
-1. Home X Y (G28 X Y)
+1. Home X Y (`G28 X Y`)
 2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
 3. Make sure nozzle is centred on bed
 4. Enable Force Move (via the button in the UI) and move your bed plate 2-3 mm away from the nozzle 
