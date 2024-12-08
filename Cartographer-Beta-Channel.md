@@ -123,6 +123,7 @@ Modify the `primary_branch` attribute and set it to `master`
 cd /usr/data/cartographer-klipper
 git fetch
 git switch master
+git reset --hard v1.1.0
 cd ~
 /usr/share/klippy-env/bin/python3 -m compileall /usr/data/klipper/klippy
 /etc/init.d/S56moonraker_service restart
