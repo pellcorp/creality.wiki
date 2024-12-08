@@ -98,6 +98,8 @@ Upon completion *`SAVE_CONFIG`*
 
 # Switching back to Stable
 
+**IMPORTANT:** If you wish to switch back to stable version of cartographer-klipper, these are the steps to follow.   You should **not** do this if you want to stay on the beta.
+
 ## Flash Cartographer according to the normal process
 
 https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu
