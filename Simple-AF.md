@@ -48,6 +48,12 @@ Octoeverywhere cannot be installed onto the K1 when running the Cartographer, th
 
 https://blog.octoeverywhere.com/octoeverywhere-companion-remote-access-for-any-klipper-printer/
 
+# Mobileraker companion
+
+It is also possible to install mobileraker companion on a separate device
+
+https://github.com/Clon1998/mobileraker_companion?tab=readme-ov-file#standalone-installation
+
 # Moonraker Timelapse
 
 Moonraker timelapse is installed but not enabled by default.  To enable it there are a few steps, you need to add the following include to printer.cfg:
