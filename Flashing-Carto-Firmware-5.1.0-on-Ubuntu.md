@@ -82,6 +82,7 @@ You need to switch to the beta in order to get access to the 5.1.0 K1 specific f
 cd $HOME/cartographer-klipper
 git fetch
 git switch beta
+git reset --hard origin/beta
 cd ~
 ```
 
