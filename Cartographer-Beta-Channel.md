@@ -96,9 +96,9 @@ Upon completion *`SAVE_CONFIG`*
 - If you have a rear probe do the normal [axis twist calibration](Simple-AF-Cartographer#axis-twist-compensation)
 - Do the [first print calibration](https://github.com/pellcorp/creality/wiki/Simple-AF-Cartographer#first-print)
 
-# Switching back to Stable
+# Returning back to Stable Cartographer
 
-**IMPORTANT:** If you wish to switch back to stable version of cartographer-klipper, these are the steps to follow.   You should **not** do this if you want to stay on the beta.
+If you wish to return to the stable branch of cartographer, you will need to reflash your cartographer to K1 5.0.0 and follow next steps to switch the cartographer git repository back to the master branch!
 
 ## Flash Cartographer according to the normal process
 
