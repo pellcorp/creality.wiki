@@ -48,11 +48,7 @@ cd ~
 /etc/init.d/S55klipper_service restart
 ```
 
-Now you are on the beta
-
-# Beta Calibration
-
-**IMPORTANT:** Do NOT use the guided macros `CALIBRATE_TOUCH` or `CALIBRATE_SCAN`, they are not compatible with the beta calibration process.  
+## Cleanup printer.cfg
 
 Please make sure to remove any scanner related config from the save config section at the bottom of printer.cfg and save and restart before re-calibrating.
 
@@ -60,6 +56,12 @@ So the follow sections must be removed:
 
 - `[scanner model default]`
 - `[scanner]`
+
+Now you are on the beta
+
+# Beta Calibration
+
+**IMPORTANT:** Do NOT use the guided macros `CALIBRATE_TOUCH` or `CALIBRATE_SCAN`, they are not compatible with the beta calibration process.  
 
 1. Home X Y (G28 X Y)
 2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
