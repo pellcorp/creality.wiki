@@ -275,6 +275,25 @@ If you get the message: `INFO - USB Key was recognised and mounted correctly (/t
 
 https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troubleshooting
 
+### Internal error during connect
+
+If you get the following error, it means that the cartographer is not connected to the printer.   This is either because its physically not connected, the wiring is wrong, the usb subsystem has disconnected the carto during a restart or the serial id is wrong
+
+![image](https://github.com/user-attachments/assets/ff02fb6f-88ed-4fd4-8cb1-f0cd483fe0fd)
+
+So from ssh run a `lsusb` and make sure you can see:
+
+![image](https://github.com/user-attachments/assets/3dffd671-7cb5-46f7-9156-a54d2d09a8b6)
+
+If you can, then verify that the serial id matches:
+
+![image](https://github.com/user-attachments/assets/29856ac7-7e91-4160-8e6d-cfe0a1badf84)
+
+Make sure it matches the `serial` in `cartotouch.cfg:
+
+![image](https://github.com/user-attachments/assets/e35ee394-5540-4c39-8551-cf3fe4b08f29)
+
+### Manual Cartographer Serial Device configuration
 <details>
 <summary>Manual Cartographer Serial Device configuration</summary>
 You may have to update the [scanner] section in the cartotouch.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
