@@ -116,6 +116,7 @@ CAN Flash Success
 
 **Note:** If the carto does not flash, it is possible you forgot to use sudo!
 
-**WARNING:** Currently the K1 5.1.0 firmware will show the wrong version, but make sure it at least shows
+When you reconnect your carto to your printer it should show a version `CARTOGRAPHER K1 5.1.0`:
 
-![image](https://github.com/user-attachments/assets/cdb1ddd0-db5c-4d92-80ae-19a8c9e7513d)
+![image](https://github.com/user-attachments/assets/c65f8a9a-ac1a-46b0-838f-6e693ed9f661)
+
