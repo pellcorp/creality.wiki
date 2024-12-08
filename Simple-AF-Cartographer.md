@@ -170,8 +170,8 @@ https://www.printables.com/model/1060868-cartographer-probe-nozzle-offset-tool
 
 # Cartographer Firmware
 
-You must have flashed your cartographer with `5.0.0 K1` survey firmware **before** starting the installation:
-![image](https://github.com/user-attachments/assets/0967087c-c874-4e74-94b6-8b8b77dc622c)
+You must have flashed your cartographer with `CARTOGRAPHER K1 5.1.0` survey firmware **before** starting the installation:
+![image](https://github.com/user-attachments/assets/c65f8a9a-ac1a-46b0-838f-6e693ed9f661)
 
 There is a guide for this [here](https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu)
 
@@ -277,11 +277,11 @@ If you get the message: `INFO - USB Key was recognised and mounted correctly (/t
 
 https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troubleshooting
 
-### Scanner is not connected
+### Error during probe mcu identification, check connection
 
 If you get the following error, it means that the cartographer is not connected to the printer.   This is either because its physically not connected, the wiring is wrong, the usb subsystem has disconnected the carto during a restart or the serial id is wrong
 
-![image](https://github.com/user-attachments/assets/789d4475-ed71-4e2c-b117-ef3719e5ef4d)
+![image](https://github.com/user-attachments/assets/fd69c578-636b-4fd2-ab0b-cebd27478e1e)
 
 So from ssh run a `lsusb` and make sure you can see:
 
@@ -343,7 +343,7 @@ It is a good idea to heat the nozzle to 150c for this step first!
 2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
 3. Make sure nozzle is centred on bed
 4. Enable Force Move (via the button in the UI) and move your bed plate 2-3 mm away from the nozzle 
-5. Run `CARTOGRAPHER_TOUCH METHOD=manual`
+5. Run `CARTOGRAPHER_CALIBRATE METHOD=manual`
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
@@ -357,7 +357,7 @@ is any issue with the printer configuration or your carto probe, its possible th
 6. Home All (`G28`)
 7. Make sure nozzle is centred on bed
 8. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
-9. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=1500 MAX=5000 STEP=100 VERIFY_SAMPLES=50 TARGET=0.08`
+9. Execute `CARTOGRAPHER_THRESHOLD_SCAN MIN=1500 MAX=5000`
 Upon completion *`SAVE_CONFIG`*
 
 After the save config you have to do the touch calibration.   
@@ -367,7 +367,7 @@ is any issue with the printer configuration or your carto probe, its possible th
 
 10. Home All (`G28`)
 11. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
-12. Execute `CARTOGRAPHER_TOUCH CALIBRATE=1`
+12. Execute `CARTOGRAPHER_CALIBRATE`
 Upon completion *`SAVE_CONFIG`*
 
 **Note:** If this fails after 3 tries, you should check to make sure there is not filament stuck to the bottom of your nozzle!
