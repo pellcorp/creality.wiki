@@ -115,6 +115,8 @@ When you reconnect your carto to your printer it should show a version `CARTOGRA
 
 # Flashing K1 Firmware via DFU Mode
 
+**IMPORTANT:** There is no 5.1.0 combined firmware as yet, so if you need to use DFU, you will need to flash 5.0.0 via dfu, and then use the normal method to flash katapult firmware, I will update the guide when that changes.
+
 You need to bridge the boot pins before you plug your carto in via USB to your Linux session, make sure `lsusb` reports it being in DFU mode, it should show
 
 ![image](https://github.com/user-attachments/assets/4d692bed-95fd-4368-974b-6955c8ce26c8)
