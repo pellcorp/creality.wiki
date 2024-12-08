@@ -56,6 +56,11 @@ Now you are on the beta
 
 Please make sure to remove any scanner related config from the save config section at the bottom of printer.cfg and save and restart before re-calibrating.
 
+So the follow sections must be removed:
+
+- `[scanner model default]`
+- `[scanner]`
+
 1. Home X Y (G28 X Y)
 2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
 3. Make sure nozzle is centred on bed
