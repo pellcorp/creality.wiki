@@ -277,6 +277,16 @@ If you get the message: `INFO - USB Key was recognised and mounted correctly (/t
 
 https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troubleshooting
 
+### Repo has diverged from remote 
+
+![image](https://github.com/user-attachments/assets/031220da-1683-40fa-8d8f-ea85b09a0860)
+
+You need to click RECOVER and then run from ssh:
+
+```
+/usr/data/cartographer-klipper/install.sh
+```
+
 ### Error during probe mcu identification, check connection
 
 If you get the following error, it means that the cartographer is not connected to the printer.   This is either because its physically not connected, the wiring is wrong, the usb subsystem has disconnected the carto during a restart or the serial id is wrong
