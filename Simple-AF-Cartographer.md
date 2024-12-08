@@ -279,7 +279,7 @@ https://docs.cartographer3d.com/cartographer-probe/survey-touch/survey-troublesh
 
 ### Repo has diverged from remote 
 
-![image](https://github.com/user-attachments/assets/031220da-1683-40fa-8d8f-ea85b09a0860)
+![image](https://github.com/user-attachments/assets/72cf5b71-afab-4ecf-b797-8c6c2faa5fdb)
 
 You need to click RECOVER and then run from ssh:
 
