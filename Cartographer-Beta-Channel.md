@@ -107,7 +107,7 @@ Upon completion *`SAVE_CONFIG`*
 
 You will need to follow the following steps to return to stable version of Cartographer
 
-- Reflash your cartographer with the 5.0.0 K1 specific firmware, you can find the docs https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu
+- Reflash your cartographer with the 5.1.0 K1 specific firmware, you can find the docs https://github.com/pellcorp/creality/wiki/Flashing-Carto-Firmware-on-Ubuntu
 - Follow the steps below to restore the cartographer-klippper git repo to master
 
 ## Change cartographer.conf
