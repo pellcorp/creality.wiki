@@ -115,7 +115,7 @@ You will need to follow the following steps to return to stable version of Carto
 Change the channel from `dev` to `stable`
 Modify the `primary_branch` attribute and set it to `master`
 
-![image](https://github.com/user-attachments/assets/93d83c70-d992-4ef1-bb57-497684cd96db)
+![image](https://github.com/user-attachments/assets/628173b2-b968-4c56-8449-5ed006533092)
 
 ## Login to your printer and run these commands:
 
