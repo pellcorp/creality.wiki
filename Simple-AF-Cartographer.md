@@ -347,6 +347,13 @@ This change will persist for updates, but not for a reinstall
 
 ## Calibration
 
+Please make sure to remove any scanner related config from the save config section at the bottom of printer.cfg and save and restart before re-calibrating.
+
+So the follow sections must be removed:
+
+- [scanner model default]
+- [scanner]
+
 It is a good idea to heat the nozzle to 150c for this step first!
 
 1. Home X Y (G28 X Y)
