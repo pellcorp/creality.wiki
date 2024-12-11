@@ -92,7 +92,7 @@ https://guilouz.github.io/Creality-Helper-Script-Wiki/firmwares/change-date-and-
 To update your installation with the latest fixes you should run:
 
 ```
-/usr/data/pellcorp/k1/installer.sh --update-repo
+/usr/data/pellcorp/k1/installer.sh --branch main
 /usr/data/pellcorp/k1/installer.sh --update
 ```
 
