@@ -106,6 +106,10 @@ A reinstall is only needed if you are switching probes or one or more github rep
 
 Refer to [Update or Reinstall - What gets overriden](Simple-AF-Update-or-Reinstall)
 
+# Git Backups for Configuration Overrides
+
+https://github.com/pellcorp/creality/wiki/Configuration-Overrides#git-backups-for-configuration-overrides
+
 # Emergency Factory Reset
 
 If the worst happens and you somehow get locked out (for instance for whatever reason the dropbear ssh session does not start or wifi config gets all screwy, it is possible to trigger a emergency factory reset.
