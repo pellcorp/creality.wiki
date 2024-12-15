@@ -297,6 +297,8 @@ So from ssh run a `lsusb` and make sure you can see:
 
 ![image](https://github.com/user-attachments/assets/3dffd671-7cb5-46f7-9156-a54d2d09a8b6)
 
+If you cannot see it in `lsusb`, then it very likely means either the carto is wired incorrectly, or if was working, it just means that an attempt to restart the carto failed because the K1 refused to recognise it, there is no recourse except to Reboot the printer via Fluidd / Mainsail in this case.
+
 If you can, then verify that the serial id matches:
 
 ![image](https://github.com/user-attachments/assets/29856ac7-7e91-4160-8e6d-cfe0a1badf84)
