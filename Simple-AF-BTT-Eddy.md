@@ -172,8 +172,8 @@ If you get the message: `INFO - USB Key was recognised and mounted correctly (/t
 
 ## Troubleshooting
 
-<details>
-<summary>Manual BTT Eddy Serial Device configuration</summary>
+### Manual BTT Eddy Serial Device configuration
+
 You may have to update the `[mcu eddy]` section in the btteddy.cfg with the correct btt eddy serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a btt eddy attached - skipping auto configuration`
 
 Open the `btteddy.cfg` in fluidd or mainsail and edit it there if needed.
@@ -196,7 +196,6 @@ serial: /dev/serial/by-id/usb-Klipper_rp2040_45503571288CBAF8-if00
 ```
 
 Restart klipper if you had to change the `serial` entry.
-</details>
 
 ## Calibration
 
