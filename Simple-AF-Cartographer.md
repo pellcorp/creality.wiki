@@ -308,8 +308,7 @@ Make sure it matches the `serial` in `cartotouch.cfg:
 ![image](https://github.com/user-attachments/assets/e35ee394-5540-4c39-8551-cf3fe4b08f29)
 
 ### Manual Cartographer Serial Device configuration
-<details>
-<summary>Manual Cartographer Serial Device configuration</summary>
+
 You may have to update the [scanner] section in the cartotouch.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
 
 Open the `cartotouch.cfg` in fluidd or mainsail and edit it there if needed.
@@ -332,7 +331,6 @@ serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
 ```
 
 Restart klipper if you had to change the `serial` entry.
-</details>
 
 ### Timer too close and microsteps
 
