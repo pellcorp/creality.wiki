@@ -195,6 +195,8 @@ So it should then look something like:
 serial: /dev/serial/by-id/usb-Klipper_rp2040_45503571288CBAF8-if00
 ```
 
+**NOTE:** The `/dev/serial/by-id/usb-Klipper_rp2040_45503571288CBAF8-if00` is just an example, you have to copy the serial value you got from running the `ls /dev/serial/by-id/usb-Klipper_rp2040*` command.
+
 Restart klipper if you had to change the `serial` entry.
 
 ## Calibration
