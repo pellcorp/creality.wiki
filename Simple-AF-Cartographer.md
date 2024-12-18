@@ -303,7 +303,7 @@ If you can, then verify that the serial id matches:
 
 ![image](https://github.com/user-attachments/assets/29856ac7-7e91-4160-8e6d-cfe0a1badf84)
 
-Make sure it matches the `serial` in `cartotouch.cfg:
+Make sure it matches the `serial` in `cartotouch.cfg`:
 
 ![image](https://github.com/user-attachments/assets/e35ee394-5540-4c39-8551-cf3fe4b08f29)
 
