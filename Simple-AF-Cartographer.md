@@ -60,11 +60,15 @@ defined for each of the bed type and filament type combinations.
 
 # Probe Installation
 
+## Nozzle Offset
+
+It is vital that you verify the model to nozzle tip distance is within the valid range of 2.6 to 3mm.  Anything out of this range will cause you problems when it comes time to doing the touch calibration, you can use this tool to verify:
+
+https://www.printables.com/model/1060868-cartographer-probe-nozzle-offset-tool
+
 ## K1M vs K1/K1C/K1SE
 
 On a K1M you can use the lidar cable either directly by repinning it, or via the pass through lidar port on the toolhead.  However you cannot use the lidar port on the toolhead for K1, K1C or K1SE.   The reason this does not work is because for Lidar on the K1M creality actually routes a completely separate USB cable from the mainboard.
-
-TODO - provide more details
 
 ## Default Side Mount
 
@@ -349,10 +353,12 @@ This change will persist for updates, but not for a reinstall
 
 Please make sure to remove any scanner related config from the save config section at the bottom of printer.cfg and save and restart before re-calibrating.
 
-So the follow sections must be removed:
+If you are recalibrating, the follow SAVE_CONFIG sections should be removed:
 
 - [scanner model default]
 - [scanner]
+
+**Important:** Please do not remove the `[scanner]` section defined at the end of printer.cfg above the save config section.
 
 It is a good idea to heat the nozzle to 150c for this step first!
 
