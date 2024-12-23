@@ -154,31 +154,14 @@ For beacon you cannot use more than `microsteps: 32`, the MCU cannot handle both
 
 ## Troubleshooting 
 
-<details>
-<summary>Manual Beacon Serial Device configuration</summary>
-You may have to update the [scanner] section in the beacon.cfg with the correct beacon serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a beacon attached - skipping auto configuration`
+# Manual Beacon Serial Device configuration
 
-Open the `beacon.cfg` in fluidd or mainsail and edit it there if needed.
 
-Find the serial device for the beacon, from the command line:
-```
-ls /dev/serial/by-id/usb-usb-Beacon_Beacon*
-```
-
-Then replace the `[scanner]` line from `beacon.cfg`:
+You can run the following command to fix your serial if you forgot to plug your beacon in during the installation or update:
 
 ```
-serial:/dev/serial/by-id/XXX   # change this line to have your beacon id.
+/usr/data/pellcorp/k1/installer.sh --fix-serial
 ```
-
-So it should then look something like:
-
-```
-serial: /dev/serial/by-id/usb-Beacon_Beacon_RevD_614e_160020001343303856303820-if00
-```
-
-Restart klipper if you had to change the `serial` entry.
-</details>
 
 ## Calibration
 
