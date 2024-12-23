@@ -315,28 +315,11 @@ Make sure it matches the `serial` in `cartotouch.cfg`:
 
 ### Manual Cartographer Serial Device configuration
 
-You may have to update the [scanner] section in the cartotouch.cfg with the correct cartographer serial device address.   If the installer was not able to determine the correct serial device, you will see a warning in the installer in that case: `WARNING: There does not seem to be a cartographer attached - skipping auto configuration`
-
-Open the `cartotouch.cfg` in fluidd or mainsail and edit it there if needed.
-
-Find the serial device for the cartographer, from the command line:
-```
-ls /dev/serial/by-id/usb-Cartographer*
-```
-
-Then replace the `[scanner]` line from `cartotouch.cfg`:
+You can run the following command to fix your serial if you forgot to plug your cartographer in during the installation or update:
 
 ```
-serial:/dev/serial/by-id/XXX   # change this line to have your cartographer id.
+/usr/data/pellcorp/k1/installer.sh --fix-serial
 ```
-
-So it should then look something like:
-
-```
-serial: /dev/serial/by-id/usb-Cartographer_614e_160020001343303856303820-if00
-```
-
-Restart klipper if you had to change the `serial` entry.
 
 ### Timer too close and microsteps
 
