@@ -102,7 +102,9 @@ Refer to [Update or Reinstall - What gets overriden](Simple-AF-Update-or-Reinsta
 
 # Reinstalling
 
-A reinstall is only needed if you are switching probes or one or more github repos have got into an inconsistent state, so you can force a reinstall with the `--reinstall` argument in place of the `--install` argument.  The difference to a `--install`, is a `--install` will only finish up a partial install that failed due to a network failure or the like.
+A reinstall is only needed if one or more github repos have got into an inconsistent state, so you can force a reinstall with the `--reinstall` argument in place of the `--install` argument.  The difference to a `--install`, is a `--install` will only finish up a partial install that failed due to a network failure or the like.
+
+**Note:** If you switch probes using --update you will have to manually clean up any save configuration for that probe before klipper will start.
 
 Refer to [Update or Reinstall - What gets overriden](Simple-AF-Update-or-Reinstall)
 
