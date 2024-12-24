@@ -189,7 +189,7 @@ You can run the following command to fix your serial if you forgot to plug your 
 ### Drive Current Calibration
 1. Home XY (`G28 X Y`)
 2. Make sure nozzle is centred on bed
-3. Enable Force Move (via the button in the UI) to move your printer so that that eddy is about **20mm** above the bed
+3. Run `SET_KINEMATIC_POSITION Z=0` and then move the nozzle so its 20mm from the bed
 4. Run `BTTEDDY_CALIBRATE_DRIVE_CURRENT`
 5. Run SAVE_CONFIG
 
@@ -199,7 +199,7 @@ You can run the following command to fix your serial if you forgot to plug your 
 
 6. Home X and Y (`G28 X Y`)
 7. Make sure nozzle is centred on bed
-8. Enable Force Move (via the button in the UI) to move your printer so that that the **nozzle** is about **2mm** above the bed.   
+8. Run `SET_KINEMATIC_POSITION Z=20` and then move the nozzle so its 2mm from the bed
 9. Run `BTTEDDY_CURRENT_CALIBRATE` (Triggers manual z offset calibration - paper test)
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
@@ -212,9 +212,9 @@ Upon completion *`SAVE_CONFIG`*
 
 ###  Temperature Compensation Calibration
 
-10. Home X and Y (`G28 X Y`)
+10. Home All (`G28`)
 11. Make sure nozzle is centred on bed
-12. Enable Force Move (via the button in the UI) to move your printer so that that the nozzle is about **2mm** above the bed
+12. Position the toolhead so the nozzle is approximately 2mm from the bed
 13. Run `BTTEDDY_TEMPERATURE_PROBE_CALIBRATE`
 Upon completion *`SAVE_CONFIG`*
 
