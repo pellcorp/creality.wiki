@@ -214,7 +214,6 @@ Upon completion *`SAVE_CONFIG`*
 
 10. Home All (`G28`)
 11. Make sure nozzle is centred on bed
-12. Position the toolhead so the nozzle is approximately 2mm from the bed
 13. Run `BTTEDDY_TEMPERATURE_PROBE_CALIBRATE`
 Upon completion *`SAVE_CONFIG`*
 
