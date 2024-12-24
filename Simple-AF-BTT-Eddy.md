@@ -219,6 +219,8 @@ Upon completion *`SAVE_CONFIG`*
 
 **WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
 
+**IMPORTANT:** Between each step, its really important to jog the toolhead up about 5mm so that the next calibration will succeed, otherwise you will get manual probe move failures, its a shame the btt eddy code does not z hop the nozzle between each manual probe.
+
 **Note:** If you are struggling to get over about 80c, you can end the calibration early with the `TEMPERATURE_PROBE_COMPLETE` macro, just know that if you end the calibration early and then you try to print really hot and the eddy gets hotted than the hottest temp you calibrated the eddy is going to read the bed wrong and cause issues for homing but especially bed meshes.
 
 **Source:** https://github.com/bigtreetech/Eddy?tab=readme-ov-file#5-temperature-compensation-calibration-eddy-usb-only
