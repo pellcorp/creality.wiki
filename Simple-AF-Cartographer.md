@@ -23,7 +23,7 @@ Thanks to Richard from https://cartographer3d.com and Zarboz from https://wattsk
 
 **SUPER IMPORTANT SUPER IMPORTANT SUPER IMPORTANT SUPER IMPORTANT SUPER IMPORTANT**
 
-**WARNING:** If you are not using a side mount you **must** make post installation config changes to cartotouch.cfg and cartographer-k1.cfg or cartographer-k1m.cfg before homing your printer or performing a bed mesh!  Ignoring these instructions can lead to significant damage to your build plate and/or probe.
+**WARNING:** If you are not using a side mount you **must** make post installation config changes to cartotouch.cfg and cartographer-k1.cfg or cartographer-k1m.cfg before homing your printer, using **screw tilt adjust** or doing a **bed mesh**!  Ignoring these instructions can lead to significant damage to your build plate and/or probe.
 
 See [probe installation](#probe-installation) for more details.
 
