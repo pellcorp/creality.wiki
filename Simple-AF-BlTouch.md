@@ -13,7 +13,7 @@ If you can't donate via go fund me directly, I have also added a kofi account.
 
 Come on over to the pellcorp discord server, here is the invite https://discord.gg/2uGDzyJ3WX
 
-The `#simple-af-support` channel has been setup for anyone wanting support for bltouch, crtouch or 3dtouch.
+The `#simple-af-bltouch` channel has been setup for anyone wanting support for bltouch, crtouch or 3dtouch.
 
 # What about CrTouch and 3dTouch
 
