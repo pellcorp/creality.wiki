@@ -1,4 +1,8 @@
+# Warnings
+
 **I AM NOT RESPONSIBLE FOR DAMAGE TO YOUR PRINTER - INSTALLING CUSTOM FIRMWARE IS A RISK**
+
+It is vital you do not walk away from your printer when its homing with the cartographer, there is a small risk that if it disconnects (for whatever reason) at the exact wrong time, the homing may not be cancelled and your carto will not prevent the nozzle from digging a hole into your bed!!!!!
 
 # Donations
 
