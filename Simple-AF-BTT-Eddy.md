@@ -47,26 +47,16 @@ END_PRINT
 
 # Probe Installation
 
+## Mount Options
+
+|Mount      |URL|Notes|
+|-----------|------------------------------------------------------------------------------------------------------------------|----------|
+|`Default`  |https://www.printables.com/model/1012524-btteddy-creality-k1-k1c-k1-max-mount||
+|`Pellcorp` |https://www.printables.com/model/965667-wip-k1-btt-eddy-rear-mount-v4||
+
 ## K1M vs K1/K1C/K1SE
 
 On a K1M you can use the lidar cable either directly by repinning it, or via the pass through lidar port on the toolhead.  However you cannot use the lidar port on the toolhead for K1, K1C or K1SE.   The reason this does not work is because for Lidar on the K1M creality actually routes a completely separate USB cable from the mainboard.
-
-TODO - provide more details
-
-## Side Mount
-
-The configuration assumes you are using this mount from ZeroDotCmd: https://www.printables.com/model/1012524-btteddy-creality-k1-k1c-k1-max-mount which mounts where the lidar normally goes, and you can skip axis twist calibration as its not required.
-
-## Rear Mount
-
-Previously the recommended mount is my rear mount, I do not recommend this anymore, as it requires axis twist, but the mount is:
-https://www.printables.com/model/965667-wip-k1-btt-eddy-rear-mount-v4
-
-You will need to enable the alternative config in `btteddy.cfg` and btteddy-k1.cfg or btteddy-k1m.cfg after installation.
-
-If you want a cable bracket for stock then grab ZIMZ excellent cable bracket from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
-
-Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
 
 # BTT Eddy Firmware
 
@@ -128,8 +118,10 @@ If you have pellcorp-overrides in github but not stored locally, [you need to re
 To run the script, you must specify the probe you want to use.
 
 ```
-/usr/data/pellcorp/k1/installer.sh --install btteddy
+/usr/data/pellcorp/k1/installer.sh --install btteddy --mount Mount
 ```
+
+**Note:** For `Mount` you need to specify the mount option your have used, please refer to [Mount Options](#mount-options), or `Default` if you are using a different mount.   If you are using a non-supported mount you will need to adjust your configuration after installation before trying to perform a bed mesh or Screws Tilt Calculate!
 
 <details>
 <summary>RPC failed; curl 18 transfer closed</summary>
