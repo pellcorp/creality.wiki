@@ -268,7 +268,7 @@ It is a good idea to heat the nozzle to 150c for this step first!
 1. Home X Y (G28 X Y)
 2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
 3. Make sure nozzle is centred on bed
-4. Run `SET_KINEMATIC_POSITION Z=250` and then move the nozzle so its approx 2mm from the bed.
+4. Run `SET_KINEMATIC_POSITION Z=50` and then move the nozzle so its approx 2mm from the bed.
 5. Run `CARTOGRAPHER_CALIBRATE METHOD=manual`
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
