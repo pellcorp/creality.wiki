@@ -146,7 +146,7 @@ To run the script, you must use the following command:
 /usr/data/pellcorp/k1/installer.sh --install cartotouch --mount Mount
 ```
 
-**Note:** For `Mount` you need to specify the mount option your have used, or `Default` if you are using a different mount, and you will need to adjust your configuration after installation before trying to perform a bed mesh or Screws Tilt Calculate!
+**Note:** For `Mount` you need to specify the mount option your have used (refer to [Mount Options](#mount-options), or `Default` if you are using a different mount, and you will need to adjust your configuration after installation before trying to perform a bed mesh or Screws Tilt Calculate!
 
 <details>
 <summary>RPC failed; curl 18 transfer closed</summary>
