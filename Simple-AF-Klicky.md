@@ -37,6 +37,15 @@ START_PRINT EXTRUDER_TEMP=[nozzle_temperature_initial_layer] BED_TEMP=[bed_tempe
 END_PRINT
 ```
 
+## Custom Bed Mesh Profile
+
+If you want to select a specific predefined bed mesh profile, you can pass in an additional `START_PRINT` parameter:
+
+You can either hard code it to a particular model, like `BED_MESH_PROFILE=myprofile` or you can specify a profile based on orca slicer variables, such as `BED_MESH_PROFILE="[curr_bed_type]_[filament_type]"`, but you have to make sure you have all the possible profiles
+defined for each of the bed type and filament type combinations.
+
+![image](https://github.com/user-attachments/assets/ffb02d5c-5ec0-4401-bfe9-b83a3d2f8c46)
+
 # Probe Installation
 
 # Installation
