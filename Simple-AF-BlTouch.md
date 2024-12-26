@@ -43,32 +43,12 @@ END_PRINT
 
 # Probe Installation
 
-## Bltouch Rear Mounted
+## Mount Options
 
-The Simple AF installer assumes you are using a rear mounted bltouch, and this mount: https://www.printables.com/model/666186-creality-k1-bltouch-adapter
-
-|File                |Section |Key     |Value|
-|--------------------|--------|--------|-----|
-|bltouch.cfg      |bltouch |x_offset|0.0|
-|                    |        |y_offset|25.25|
-|bltouch-k1.cfg |bed_mesh|mesh_min|5,30|
-|                    |        |mesh_max|210,209|
-|bltouch-k1m.cfg|bed_mesh|mesh_min|5,30|
-|                    |        |mesh_max|285,280|
-
-## CR-Touch Side mount
-
-If you have a CR-Touch you can try this side mount:
-https://www.printables.com/model/1073375-cr-touch-mount-k1-k1maxk1c-zero-y-offset
-
-|File                |Section |Key     |Value|
-|--------------------|--------|--------|-----|
-|bltouch.cfg      |bltouch |x_offset|-37.0|
-|                    |        |y_offset|0.0|
-|bltouch-k1.cfg |bed_mesh|mesh_min|3,5|
-|                    |        |mesh_max|192,215|
-|bltouch-k1m.cfg|bed_mesh|mesh_min|TBD|
-|                    |        |mesh_max|TBD|
+|Mount      |URL|Notes|
+|-----------|------------------------------------------------------------------------------------------------------------------|----------|
+|`Default`    |https://www.printables.com/model/666186-creality-k1-bltouch-adapter||
+|`CrTouch` |https://www.printables.com/model/1073375-cr-touch-mount-k1-k1maxk1c-zero-y-offset||
 
 ## Wiring
 
@@ -150,8 +130,12 @@ If you have pellcorp-overrides in github but not stored locally, [you need to re
 To run the script, you must specify the probe you want to use.
 
 ```
-/usr/data/pellcorp/k1/installer.sh --install bltouch
+/usr/data/pellcorp/k1/installer.sh --install bltouch --mount Mount
 ```
+
+**Note:** For `Mount` you need to specify the mount option your have used, please refer to [Mount Options](#mount-options).   
+
+If you are using a non-supported mount you should skip the `--mount` option and adjust your configuration after installation before trying to perform a bed mesh or Screws Tilt Calculate!
 
 <details>
 <summary>RPC failed; curl 18 transfer closed</summary>
