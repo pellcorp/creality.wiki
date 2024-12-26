@@ -41,9 +41,18 @@ END_PRINT
 
 ## Mount Options
 
-|Mount      |URL|Notes|
-|-----------|----------------------------------------------------------------------|----------------|
-|`Default`  |https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix|Assumes V2 Probe|
+|Mount       |URL|Notes|
+|------------|----------------------------------------------------------------------|
+|`Default`   |https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix|
+|`D3vilBooty`|https://github.com/tlace17/K1-Linear-Rail-Gantry/blob/main/STLs/Probe%20Mounts/Rail%20Carriage%20Microprobe%20Mount.stl|
+
+**Important:** All mount options assume a V2 microprobe is being used, after the installation you may need to modify `microprobe.cfg` to 
+switch the pin config:
+
+```
+#pin: ^nozzle_mcu: PA9  # MicroProbe V1 users should use this line to trigger on high
+pin: ^!nozzle_mcu: PA9  # MicroProbe V2 users should use this line to trigger on low
+```
 
 ## Wiring
 
