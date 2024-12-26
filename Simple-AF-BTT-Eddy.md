@@ -121,7 +121,9 @@ To run the script, you must specify the probe you want to use.
 /usr/data/pellcorp/k1/installer.sh --install btteddy --mount Mount
 ```
 
-**Note:** For `Mount` you need to specify the mount option your have used, please refer to [Mount Options](#mount-options), or `Default` if you are using a different mount.   If you are using a non-supported mount you will need to adjust your configuration after installation before trying to perform a bed mesh or Screws Tilt Calculate!
+**Note:** For `Mount` you need to specify the mount option your have used, please refer to [Mount Options](#mount-options).   
+
+If you are using a non-supported mount you should skip the `--mount` option and adjust your configuration after installation before trying to perform a bed mesh or Screws Tilt Calculate!
 
 <details>
 <summary>RPC failed; curl 18 transfer closed</summary>
