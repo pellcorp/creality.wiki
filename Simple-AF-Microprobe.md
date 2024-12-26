@@ -41,7 +41,7 @@ END_PRINT
 
 ## Mount Options
 
-|Mount       |URL|Notes|
+|Mount       |URL|
 |------------|----------------------------------------------------------------------|
 |`Default`   |https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix|
 |`D3vilBooty`|https://github.com/tlace17/K1-Linear-Rail-Gantry/blob/main/STLs/Probe%20Mounts/Rail%20Carriage%20Microprobe%20Mount.stl|
