@@ -187,7 +187,7 @@ You can run the following command to fix your serial if you forgot to plug your 
 ### Drive Current Calibration
 1. Home XY (`G28 X Y`)
 2. Make sure nozzle is centred on bed
-3. Run `SET_KINEMATIC_POSITION Z=0` and then move the nozzle so its 20mm from the bed
+3. Run `SET_KINEMATIC_POSITION Z=250` and then move the nozzle so its 20mm from the bed
 4. Run `BTTEDDY_CALIBRATE_DRIVE_CURRENT`
 5. Run SAVE_CONFIG
 
