@@ -39,7 +39,13 @@ END_PRINT
 
 # Probe Installation
 
-The configuration assumes you are using a V2 probe with this mount https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix
+## Mount Options
+
+|Mount      |URL|Notes|
+|-----------|----------------------------------------------------------------------|----------------|
+|`Default`  |https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix|Assumes V2 Probe|
+
+## Wiring
 
 The probe and the TOUCH port on the Nozzle MCU board both mate with a 5-pin Molex Picoblade connector. A 5-pin cable is needed to connect the probe to the TOUCH port.
 
@@ -117,8 +123,12 @@ If you have pellcorp-overrides in github but not stored locally, [you need to re
 To run the script, you must specify the probe you want to use.
 
 ```
-/usr/data/pellcorp/k1/installer.sh --install microprobe
+/usr/data/pellcorp/k1/installer.sh --install microprobe --mount Mount
 ```
+
+**Note:** For `Mount` you need to specify the mount option your have used, please refer to [Mount Options](#mount-options).   
+
+If you are using a non-supported mount you should skip the `--mount` option and adjust your configuration after installation before trying to perform a bed mesh or Screws Tilt Calculate!
 
 <details>
 <summary>RPC failed; curl 18 transfer closed</summary>
