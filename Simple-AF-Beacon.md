@@ -43,7 +43,19 @@ END_PRINT
 
 # Probe Installation
 
-TODO
+|Mount      |Beacon|URL|Notes|
+|-----------|-----------|------------------------------------------------------------------------------------------------------------------|----------|
+|`PurcellV4`    |RevH Standard|https://www.printables.com/model/1071641-beacon-probe-mounts-for-creality-k1-series||
+
+## Nozzle Offset
+
+It is vital that you verify the model to nozzle tip distance is within the valid range of 2.6 to 3mm.  Anything out of this range will cause you problems when it comes time to doing the touch calibration, you can use this tool to verify:
+
+https://www.printables.com/model/1060868-cartographer-probe-nozzle-offset-tool
+
+## K1M vs K1/K1C/K1SE
+
+On a K1M you can use the lidar cable either directly by repinning it, or via the pass through lidar port on the toolhead.  However you cannot use the lidar port on the toolhead for K1, K1C or K1SE.   The reason this does not work is because for Lidar on the K1M creality actually routes a completely separate USB cable from the mainboard.
 
 # Beacon Firmware
 
@@ -102,8 +114,12 @@ If you have pellcorp-overrides in github but not stored locally, [you need to re
 To run the script, you must use the following command:
 
 ```
-/usr/data/pellcorp/k1/installer.sh --install beacon
+/usr/data/pellcorp/k1/installer.sh --install beacon --mount Mount
 ```
+
+**Note:** For `Mount` you need to specify the mount option your have used, please refer to [Mount Options](#mount-options).  
+
+If you are using a non-supported mount you should skip the `--mount` option and adjust your configuration after installation before trying to perform a bed mesh or Screws Tilt Calculate!
 
 <details>
 <summary>RPC failed; curl 18 transfer closed</summary>
