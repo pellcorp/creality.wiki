@@ -62,6 +62,16 @@ defined for each of the bed type and filament type combinations.
 
 # Probe Installation
 
+## Mount Options
+
+|Mount      |Carto|URL|Notes|
+|-----------|-----------|------------------------------------------------------------------------------------------------------------------|----------|
+|Default    |Right Angle|https://www.printables.com/model/1037606-cartographer-3d-right-angle-k1-series-mount||
+|D3vilStock |Flat Pack  |https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer||
+|D3vilBooty |Right Angle|https://github.com/tlace17/K1-Linear-Rail-Gantry/blob/main/STLs/Probe%20Mounts/Rail%20Carriage%20Carto%20Mount.stl|May require shimming for correct nozzle offset|
+|SkeletorMK7|Low Profile|https://www.printables.com/model/833769-the-skeletor-collection-a-creality-k1k1-maxk1c-coo                        ||
+|PurcellV5  |Right Angle|https://www.printables.com/model/1071493-cartographer-probe-side-mount-options-for-creality                       ||
+
 ## Nozzle Offset
 
 It is vital that you verify the model to nozzle tip distance is within the valid range of 2.6 to 3mm.  Anything out of this range will cause you problems when it comes time to doing the touch calibration, you can use this tool to verify:
@@ -71,108 +81,6 @@ https://www.printables.com/model/1060868-cartographer-probe-nozzle-offset-tool
 ## K1M vs K1/K1C/K1SE
 
 On a K1M you can use the lidar cable either directly by repinning it, or via the pass through lidar port on the toolhead.  However you cannot use the lidar port on the toolhead for K1, K1C or K1SE.   The reason this does not work is because for Lidar on the K1M creality actually routes a completely separate USB cable from the mainboard.
-
-## Default Side Mount
-
-The configuration assumes you are using this mount from ZeroDotCmd: https://www.printables.com/model/1037606-cartographer-3d-right-angle-k1-series-mount which mounts where the lidar normally goes, and you can skip axis twist calibration as its not required.   **This mount requires the right angle cartographer, not the flat pack!**
-
-**IMPORTANT:** Make sure to use a flathead/flush screw heads so they don't protrude towards the bed. It is recommended to snip the soldered pins sticking through the coil plate so they are closer to the coil plate.
-
-<details>
-<summary>Configuration Changes Required</summary>
-
-**WARNING:** The following configuration changes are used for this mount, but they are also the defaults so if you have this mount you should not need to change anything.   Please note that I do not have a K1M printer, so especially for screw tilt adjust these are guesses.
-
-|File                |Section |Key     |Value|
-|--------------------|--------|--------|-----|
-|printer.cfg         |stepper_y|position_max|226 (K1) or 306 (K1M)|
-|cartotouch.cfg      |scanner |x_offset|-16.0|
-|                    |        |y_offset|0.0|
-|cartographer-k1.cfg |bed_mesh|mesh_min|10,10|
-|                    |        |mesh_max|210,215|
-|                    |screws_tilt_adjust|screw1|42,20|
-|                    |                  |screw2|211,20|
-|                    |                  |screw3|211,190|
-|                    |                  |screw4|42,190|
-|cartographer-k1m.cfg|bed_mesh|mesh_min|10,10|
-|cartographer-k1m.cfg|        |mesh_max|290,280|
-|                    |screws_tilt_adjust|screw1|35,23|
-|                    |                  |screw2|294,23|
-|                    |                  |screw3|264,272|
-|                    |                  |screw4|64,272|
-</details>
-
-## D3vil Design Mount 
-
-If you have a flat pack cartographer, then you need to use the D3vil Design:
-https://www.printables.com/model/684338-k1-k1max-eddy-current-mount-cartographer
-
-For the default mount which uses a flat pack, you will need to follow the [Assembly Manual](https://docs.google.com/document/d/1iOOGeqHqNmlJenYUOr2cGRdccpGq-NLx-ezH2wCMzag/edit?usp=sharing), this is not required for the right angle carto if using the Zero mount (see below)
-
-<details>
-<summary>Configuration Changes Required</summary>
-
-**WARNING:** The following configuration changes are used for this mount.  Please note that I do not have a K1M printer, so especially for screw tilt adjust these are guesses.
-
-|File                |Section |Key     |Value|
-|--------------------|--------|--------|-----|
-|printer.cfg         |stepper_y|position_max|210 (K1) or 290 (K1M)|
-|cartotouch.cfg      |scanner |x_offset|0.0|
-|                    |        |y_offset|16.86|
-|cartographer-k1.cfg |bed_mesh|mesh_min|10,25|
-|                    |        |mesh_max|210,210|
-|                    |screws_tilt_adjust|screw1|25,3|
-|                    |                  |screw2|195,3|
-|                    |                  |screw3|195,173|
-|                    |                  |screw4|25,173|
-|cartographer-k1m.cfg|bed_mesh|mesh_min|10,22|
-|                    |        |mesh_max|290,280|
-|                    |screws_tilt_adjust|screw1|19,6|
-|                    |                  |screw2|278,6|
-|                    |                  |screw3|248,255|
-|                    |                  |screw4|48,255|
-</details>
-
-### Cable Bracket
-
-If you want a cable bracket for stock then grab it from here https://www.printables.com/model/783379-zimz-clippy-cartographer-cable-holder
-
-Alternatively you could try this: https://www.printables.com/model/893452-cartographer-cable-guide-for-k1k1-max
-
-## Booty Gantry Mount 
-
-You can get the booty gantry mount from here:
-https://github.com/tlace17/K1-Linear-Rail-Gantry/tree/main/STLs/Probe%20Mounts
-
-If you are using the booty gantry mount, please make sure you verify that the nozzle to coil offset is between 2.5mm and 3.0mm, you may need
-to shim it to get it within range!   At least a 0.5mm spacer might be required to move the Carto closer to the bed.
-
-To verify the nozzle offset of the carto you can use this model recommended by the cartographer team:
-https://www.printables.com/model/1060868-cartographer-probe-nozzle-offset-tool
-
-<details>
-<summary>Configuration Changes Required</summary>
-
-**WARNING:** The following configuration changes are used for this mount.  Please note that I do not have a Booty Gantry or a K1M, so especially for screw tilt adjust these are guesses.
-
-|File                |Section |Key     |Value|
-|--------------------|--------|--------|-----|
-|printer.cfg         |stepper_y|position_max|210 (K1) or 290 (K1M)|
-|cartotouch.cfg      |scanner |x_offset|0.0|
-|                    |        |y_offset|20.0|
-|cartographer-k1.cfg |bed_mesh|mesh_min|20,20|
-|                    |        |mesh_max|200,200|
-|                    |screws_tilt_adjust|screw1|25,0|
-|                    |                  |screw2|195,0|
-|                    |                  |screw3|195,170|
-|                    |                  |screw4|25,170|
-|cartographer-k1m.cfg|bed_mesh|mesh_min|20,20|
-|                    |        |mesh_max|280,280|
-|                    |screws_tilt_adjust|screw1|19,3|
-|                    |                  |screw2|278,3|
-|                    |                  |screw3|248,252|
-|                    |                  |screw4|48,252|
-</details>
 
 # Cartographer Firmware
 
@@ -235,8 +143,10 @@ If you have pellcorp-overrides in github but not stored locally, [you need to re
 To run the script, you must use the following command:
 
 ```
-/usr/data/pellcorp/k1/installer.sh --install cartotouch
+/usr/data/pellcorp/k1/installer.sh --install cartotouch --mount Mount
 ```
+
+**Note:** For `Mount` you need to specify the mount option your have used, or `Default` if you are using a different mount, and you will need to adjust your configuration after installation before trying to perform a bed mesh or Screws Tilt Calculate!
 
 <details>
 <summary>RPC failed; curl 18 transfer closed</summary>
