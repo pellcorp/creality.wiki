@@ -237,15 +237,6 @@ You can run the following command to fix your serial if you forgot to plug your 
 
 For cartographer you cannot use more than `microsteps: 32`, the MCU cannot handle both more microsteps and cartographer, it puts too much pressure on the system and it will throw timer too close during bed meshes.
 
-If even after this change, you continue to experience timer too close during normal printing, you can switch to a testing branch for suppressing timer too close, there are plans to make this the version of klipper we use, early in 2025.
-
-```
-/usr/data/pellcorp/k1/installer.sh --branch main
-/usr/data/pellcorp/k1/installer.sh --klipper-repo klipper jp_timer_too_close
-```
-
-This change will persist for updates, but not for a reinstall
-
 ## Calibration
 
 Please make sure to remove any scanner related config from the save config section at the bottom of printer.cfg and save and restart before re-calibrating.
