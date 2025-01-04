@@ -179,6 +179,13 @@ You can run the following command to fix your serial if you forgot to plug your 
 /usr/data/pellcorp/k1/installer.sh --fix-serial
 ```
 
+## 'BeaconProbe' object has no attribute '_mcu_freq'
+
+This indicates the beacon was disconnected during homing or some other operation, you need to reboot 
+
+![image](https://github.com/user-attachments/assets/27267a9d-d0fe-4ee1-a851-a6ad09f0a998)
+
+
 ## Calibration
 
 1. Home X Y (`G28 X Y`)
