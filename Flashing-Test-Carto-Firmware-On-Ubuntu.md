@@ -46,8 +46,6 @@ $HOME/klippy-env/bin/pip3 install -r $HOME/klipper/scripts/klippy-requirements.t
 
 # Flashing Carto Touch V5.1.1 Firmware
 
-It is critical that you flash your cartographer with this version of the Survey firmware over the official Survey Firmware on K1, K1M and K1C to avoid Timer Too Close errors for bed meshes.
-
 ## Connect Cartographer via USB
 
 Plug the cartographer into your computer and make sure it shows up if you type `lsusb` you should find an entry something like this:
