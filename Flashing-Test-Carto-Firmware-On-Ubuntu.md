@@ -109,27 +109,4 @@ CAN Flash Success
 
 When you reconnect your carto to your printer it should show a version `CARTOGRAPHER 5.1.1`:
 
-![image](https://github.com/user-attachments/assets/c65f8a9a-ac1a-46b0-838f-6e693ed9f661)
-
-# Flashing K1 Firmware via DFU Mode
-
-You need to bridge the boot pins before you plug your carto in via USB to your Linux session, make sure `lsusb` reports it being in DFU mode, it should show
-
-![image](https://github.com/user-attachments/assets/4d692bed-95fd-4368-974b-6955c8ce26c8)
-
-Then cd to the combined firmware directory 
-
-```
-cd $HOME/cartographer-klipper/firmware/v2-v3/combined-firmware/5.1.0
-```
-
-And run dfu-util to write the firmware:
-
-```
-sudo dfu-util -R -a 0 -s 0x08000000:leave -D Full_Survey_Cartographer_CrealityK1_USB_5_1_0.bin
-```
-
-![image](https://github.com/user-attachments/assets/d6a0f005-8199-44f6-9ce0-8841fa046dc1)
-
-
-**Source:** https://docs.cartographer3d.com/cartographer-probe/firmware/manual-methods/cartographer-with-input-shaper/update-via-dfu-mode
+![image](https://github.com/user-attachments/assets/3b1af1a7-e781-4b2e-bb89-0cefed3fa647)
