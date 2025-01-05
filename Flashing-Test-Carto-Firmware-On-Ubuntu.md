@@ -31,11 +31,10 @@ sudo apt-get update
 sudo apt-get install virtualenv python3-dev python3-pip libffi-dev build-essential git dfu-util
 ```
 
-# Clone Klipper and Cartographer-Klipper
+# Clone Klipper
 
 ```
 git clone "https://github.com/Klipper3d/klipper" $HOME/klipper
-git clone "https://github.com/Cartographer3D/cartographer-klipper.git" $HOME/cartographer-klipper
 ```
 
 # Setup Klipper Virtual Env
