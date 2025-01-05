@@ -235,7 +235,7 @@ You can run the following command to fix your serial if you forgot to plug your 
 
 ### Timer too close and microsteps
 
-For cartographer you cannot use more than `microsteps: 32`, the MCU cannot handle both more microsteps and cartographer, it puts too much pressure on the system and it will throw timer too close during bed meshes.
+For cartographer you cannot use more than `microsteps: 32`, the MCU cannot handle both more microsteps and cartographer, it puts too much pressure on the system and it cause stuttering during bed meshes.
 
 ## Calibration
 
