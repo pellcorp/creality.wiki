@@ -40,7 +40,7 @@ END_PRINT
 
 # Probe Installation
 
-**WARNING:** If you use a different probe mount you must make sure the bottom of the btt eddy is between 2.6mm and 3mm from the tip of the nozzle, so if the nozzle is touching the bed (when both are cold), the bottom of the eddy should be at least 2.6mm above the bed and no more than 3mm.
+**WARNING:** If you use a different probe mount you must make sure the bottom of the btt eddy is between 2.5mm and 3mm from the tip of the nozzle, so if the nozzle is touching the bed (when both are cold), the bottom of the eddy should be at least 2.5mm above the bed and no more than 3mm.
 
 ## Mount Options
 
