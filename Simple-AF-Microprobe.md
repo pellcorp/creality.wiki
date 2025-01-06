@@ -44,7 +44,7 @@ END_PRINT
 |Mount       |URL|
 |------------|----------------------------------------------------------------------|
 |`Default`   |https://www.printables.com/model/867527-k1-biqu-microprobe-mount-remix|
-|`D3vilBooty`|https://github.com/tlace17/K1-Linear-Rail-Gantry/blob/main/STLs/Probe%20Mounts/Rail%20Carriage%20Microprobe%20Mount.stl|
+|`BootyGantry`|https://github.com/tlace17/K1-Linear-Rail-Gantry/blob/main/STLs/Probe%20Mounts/Rail%20Carriage%20Microprobe%20Mount.stl|
 
 **Important:** All mount options assume a V2 microprobe is being used, after the installation you may need to modify `microprobe.cfg` to 
 switch the pin config:
