@@ -8,7 +8,7 @@
 
 - [Flashing Beacon](Flashing-Beacon-Firmware-on-Ubuntu)
 
-[Simple AF BTT Eddy](Simple-AF-BTT-Eddy) **DUE TO BE REMOVED**
+[Simple AF BTT Eddy](Simple-AF-BTT-Eddy) **PROBLEMATIC**
 
 - [Flashing BTT Eddy](Flashing-BTT-Eddy-on-Ubuntu)
 
