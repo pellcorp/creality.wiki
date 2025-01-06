@@ -1,6 +1,6 @@
 **I AM NOT RESPONSIBLE FOR DAMAGE TO YOUR PRINTER - INSTALLING CUSTOM FIRMWARE IS A RISK**
 
-**WARNING: The klipper implementation for the BTT eddy is an abomination, I have done my best to work around the myriad of bugs and stupidity in the code, but there is only so much I can devote to this stupid probe.   I strongly suggest you consider a Cartographer, Beacon, BlTouch or BTT Microprobe instead.**
+**WARNING: The klipper implementation for the BTT eddy is an abomination, it is very finicky to get setup and requires some patience, a lot of patience :-(** 
 
 # Where can I get help?
 
