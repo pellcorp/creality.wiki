@@ -194,7 +194,7 @@ You can run the following command to fix your serial if you forgot to plug your 
 
 6. Home X and Y (`G28 X Y`)
 7. Make sure nozzle is centred on bed
-8. Run `SET_KINEMATIC_POSITION Z=20` and then move the nozzle so its approximately 2mm from the bed
+8. Run `SET_KINEMATIC_POSITION Z=200` and then move the nozzle so its approximately 2mm from the bed
 9. Run `BTTEDDY_CURRENT_CALIBRATE` (Triggers manual z offset calibration - paper test)
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
