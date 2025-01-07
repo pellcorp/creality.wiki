@@ -205,15 +205,9 @@ Upon completion *`SAVE_CONFIG`*
 
 ###  Temperature Compensation Calibration
 
-The BTTEDDY_TEMPERATURE_PROBE_CALIBRATE is not setup to do this, but its actually recommended to heat-soak the bed with the toolhead
-at least 50mm above the bed before actually starting the calibration.   The reason for this is that the bed changing shape as it heats
-will throw out the temp calibrations enough that the results are basically useless.   It is **vital** you move the toolhead **before** heating the bed so it does not preheat the eddy!
-
 10. Home All (`G28`)
 11. Make sure nozzle is centred on bed
-12. Position nozzle 50mm above bed
-13. Preheat bed to desired target temp for at least 10 minutes 
-14. Run `BTTEDDY_TEMPERATURE_PROBE_CALIBRATE`
+12. Run `BTTEDDY_TEMPERATURE_PROBE_CALIBRATE`
 Upon completion *`SAVE_CONFIG`*
 
 **WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
@@ -224,8 +218,7 @@ Upon completion *`SAVE_CONFIG`*
 
 ## Axis Twist Compensation
 
-Next it is highly recommended to perform axis twist compensation **if you are using a rear mount**  before doing anything else, this will affect the quality of
-your bed mesh, so best to do it before.
+Next it is highly recommended to perform axis twist compensation **if you are using a rear mount**  before doing anything else, this will affect the quality of your bed mesh, so best to do it before.
 
 1. Home All (`G28`)
 2. Run `AXIS_TWIST_COMPENSATION_CALIBRATE`
