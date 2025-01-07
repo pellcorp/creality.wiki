@@ -186,6 +186,8 @@ You can run the following command to fix your serial if you forgot to plug your 
 4. Run `BTTEDDY_CALIBRATE_DRIVE_CURRENT`
 5. Run SAVE_CONFIG
 
+**Note:** The `SET_KINEMATIC_POSITION Z=200` command is to get Klipper to believe the toolhead is 200mm above the bed, if your bed is all the way to the bottom, then Z=200 may not be enough, you may need to play around with the Z value to get able to bring the bed back up near the toolhead.
+
 **Source:** https://github.com/bigtreetech/Eddy?tab=readme-ov-file#2-drive-current-calibration
 
 ### Mapping Eddy Readings To Nozzle Heights
