@@ -258,7 +258,7 @@ It is a good idea to heat the nozzle to 150c for this step first!
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
-**Note:** The `SET_KINEMATIC_POSITION Z=200` command is to get Klipper to believe the toolhead is 200mm above the bed, if your bed is all the way to the bottom, then Z=200 may not be enough, you may need to play around with the Z value to get able to bring the bed back up near the toolhead.
+**Note:** The `SET_KINEMATIC_POSITION Z=200` command is to get Klipper to believe the toolhead is 200mm above the bed, if your bed is all the way to the bottom, then Z=200 may not be enough, you may need to play around with the Z value to be able to bring the bed back up near the toolhead.
 
 **WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
 
