@@ -126,6 +126,15 @@ When you reconnect your carto to your printer it should show a version `CARTOGRA
 
 # Flashing K1 Firmware via DFU Mode
 
+You will need to temporarily switch to the beta branch to get the 5.1.0 combined dfu firmware:
+
+```
+cd $HOME/cartographer-klipper
+git fetch
+git switch beta
+git reset --hard origin/beta
+```
+
 You need to bridge the boot pins before you plug your carto in via USB to your Linux session, make sure `lsusb` reports it being in DFU mode, it should show
 
 ![image](https://github.com/user-attachments/assets/4d692bed-95fd-4368-974b-6955c8ce26c8)
@@ -133,7 +142,7 @@ You need to bridge the boot pins before you plug your carto in via USB to your L
 Then cd to the combined firmware directory 
 
 ```
-cd $HOME/cartographer-klipper/firmware/v2-v3/combined-firmware/5.1.0
+cd $HOME/cartographer-klipper/firmware/v2-v3/survey/combined-firmware/5.1.0
 ```
 
 And run dfu-util to write the firmware:
