@@ -142,7 +142,7 @@ You need to bridge the boot pins before you plug your carto in via USB to your L
 Then cd to the combined firmware directory 
 
 ```
-cd $HOME/cartographer-klipper/firmware/v2-v3/survey/combined-firmware/5.1.0
+cd $HOME/cartographer-klipper/firmware/v2-v3/combined-firmware/5.1.0
 ```
 
 And run dfu-util to write the firmware:
