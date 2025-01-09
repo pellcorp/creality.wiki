@@ -253,9 +253,12 @@ It is a good idea to heat the nozzle to 150c for this step first!
 1. Home X Y (`G28 X Y`)
 2. Heat Nozzle to 150c (`M109 S150`) so that any filament can be removed from nozzle
 3. Make sure nozzle is centred on bed
-4. Run `CARTOGRAPHER_CALIBRATE METHOD=manual`
+4. Run `SET_KINEMATIC_POSITION Z=200` and then move the nozzle so its approximately 2mm from the bed.
+5. Run `CARTOGRAPHER_CALIBRATE METHOD=manual`
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
+
+**Note:** The `SET_KINEMATIC_POSITION Z=200` command is to get Klipper to believe the toolhead is 200mm above the bed, if your bed is all the way to the bottom, then `Z=200` may not be enough, you may need to play around with the Z value to be able to bring the bed back up near the toolhead.
 
 **WARNING:** Do not use a metal feeler gauge for this step, it could interfere with calibration!!!
 
