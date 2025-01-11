@@ -189,10 +189,7 @@ This indicates the beacon was disconnected during homing or some other operation
 ## Calibration
 
 1. Home X Y (`G28 X Y`)
-2. Centre nozzle on bed:
-  - For K1 it would be something like `G0 X110 Y110`
-  - For K1M it would be something like `G0 X150 Y150`
-3. Run `BEACON_CALIBRATE`
+2. Run `BEACON_CALIBRATE`
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
 
