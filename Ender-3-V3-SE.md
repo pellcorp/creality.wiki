@@ -92,5 +92,5 @@ I did not have the right bolts in a couple of cases, but I think my replacements
 
 For dialing in z-offset and checking if the levelling is working, these models are helpful
 
-https://www.printables.com/model/812388-official-ender-3-v3-se-bed-level-test
-https://www.printables.com/model/801723-ender-3-v3-se-bed-level-v1
+- https://www.printables.com/model/812388-official-ender-3-v3-se-bed-level-test
+- https://www.printables.com/model/801723-ender-3-v3-se-bed-level-v1
