@@ -189,9 +189,12 @@ This indicates the beacon was disconnected during homing or some other operation
 ## Calibration
 
 1. Home X Y (`G28 X Y`)
-2. Run `BEACON_CALIBRATE`
+2. Run SET_KINEMATIC_POSITION Z=200 and then move the nozzle so its approximately 2mm from the bed.
+3. Run `BEACON_CALIBRATE`
 Follow the [Paper Test Method](https://www.klipper3d.org/Bed_Level.html#the-paper-test)
 Upon completion *`SAVE_CONFIG`*
+
+**Note:** The SET_KINEMATIC_POSITION Z=200 command is to get Klipper to believe the toolhead is 200mm above the bed, if your bed is all the way to the bottom, then Z=200 may not be enough, you may need to play around with the Z value to be able to bring the bed back up near the toolhead.
 
 **Source:** https://docs.beacon3d.com/quickstart/#6-calibrate-beacon
 
