@@ -1,1 +1,1 @@
-The main wiki page for Simple AF is now located [here](https://github.com/pellcorp/creality/wiki/Simple-AF)
+The wiki has moved to https://pellcorp.github.io/creality-wiki/
