@@ -1,1 +1,1 @@
-You are probably looking for [Simple AF](Simple-AF)
+The wiki has moved to [https://github.com/pellcorp/creality-wiki](https://github.com/pellcorp/creality-wiki)
