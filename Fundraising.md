@@ -1,1 +1,1 @@
-The wiki has moved to https://github.com/pellcorp/creality-wiki
+The wiki has moved to https://pellcorp.github.io/creality-wiki/
