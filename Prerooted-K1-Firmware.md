@@ -12,7 +12,7 @@ https://github.com/pellcorp/downloads/blob/main/creality/k1/firmware/CR4CU220812
 
 Why not try Simple AF:
 
-https://github.com/pellcorp/creality/wiki/Simple-AF
+https://pellcorp.github.io/creality-wiki/
 
 # How did I make it
 
