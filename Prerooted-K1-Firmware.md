@@ -9,6 +9,16 @@
 
 https://github.com/pellcorp/downloads/blob/main/creality/k1/firmware/CR4CU220812S11_ota_img_V7.1.3.3.46.img
 
+## Configure WIFI via USB?
+
+https://pellcorp.github.io/creality-wiki/configure_wifi/
+
+## Emergency Factory Reset
+
+https://pellcorp.github.io/creality-wiki/emergency_factory_reset/
+
+Only USB option is available because GrumpyScreen is not installed!
+
 # What's Next
 
 Why not try Simple AF:
