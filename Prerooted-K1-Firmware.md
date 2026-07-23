@@ -16,4 +16,4 @@ https://pellcorp.github.io/creality-wiki/
 
 # How did I make it
 
-https://github.com/pellcorp/creality/tree/main/firmware
+https://github.com/pellcorp/creality-firmware
